@@ -39,25 +39,59 @@ try {
   if (cross.length) data.cross = cross;
 } catch (e) { data.errors.push('elhasel: ' + e.message); }
 
-// 3) WFP food prices via HDX (latest month, median across markets)
+// 3) WFP food prices via HDX: latest month per commodity, per-market prices, change vs previous month
+const CAT = { 'cereals and tubers': 'حبوب ودقيق', 'meat, fish and eggs': 'لحوم', 'milk and dairy': 'ألبان', 'oil and fats': 'زيوت', 'pulses and nuts': 'بقوليات', 'vegetables and fruits': 'خضروات', 'miscellaneous food': 'سكر وملح' };
+function parseCsv(t) { const out = []; let row = [], f = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; } else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n') { row.push(f.replace(/\r$/, '')); out.push(row); row = []; f = ''; } else f += c; } if (f || row.length) { row.push(f); out.push(row); } return out; }
 try {
   const pkg = JSON.parse(await get('https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-sudan')).result;
   const res = pkg.resources.find((r) => /food_prices_sdn\.csv$/.test(r.url));
-  const csv = await get(res.url);
-  const rows = csv.trim().split('\n'); const head = rows[0].split(',');
-  const ix = (n) => head.indexOf(n);
+  const rows = parseCsv(await get(res.url)); const head = rows[0]; const ix = (n) => head.indexOf(n);
   const recs = [];
-  for (const line of rows.slice(2)) { // row 1 is HXL tags
-    const c = line.split(',');
-    if (c.length < head.length) continue;
-    recs.push({ date: c[ix('date')], market: c[ix('market')], commodity: c[ix('commodity')], unit: c[ix('unit')], pricetype: c[ix('pricetype')], cur: c[ix('currency')], price: Number(c[ix('price')]) });
+  for (const c of rows.slice(2)) { if (c.length < head.length) continue; recs.push({ date: c[ix('date')], admin1: c[ix('admin1')], market: c[ix('market')], cat: c[ix('category')], commodity: c[ix('commodity')], unit: c[ix('unit')], pricetype: c[ix('pricetype')], cur: c[ix('currency')], price: Number(c[ix('price')]) }); }
+  const ok = recs.filter((r) => r.cur === 'SDG' && r.pricetype === 'Retail' && r.cat !== 'non-food' && r.price > 0);
+  const groups = {};
+  for (const r of ok) (groups[r.commodity + '|' + r.unit] ||= []).push(r);
+  const med = (a) => { a = [...a].sort((x, y) => x - y); return a.length % 2 ? a[Math.floor(a.length / 2)] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2; };
+  const items = []; let lastAll = '';
+  for (const [k, g] of Object.entries(groups)) {
+    const dates = [...new Set(g.map((r) => r.date))].sort(); const last = dates[dates.length - 1]; if (last > lastAll) lastAll = last;
+    if (dates.length === 0 || last < '2026-01-01') continue;
+    const cur = g.filter((r) => r.date === last); const prev = dates.length > 1 ? g.filter((r) => r.date === dates[dates.length - 2]) : [];
+    const [commodity, unit] = k.split('|');
+    const prices = cur.map((r) => r.price);
+    const hist = dates.slice(-6).map((d) => ({ month: d.slice(0, 7), median: med(g.filter((r) => r.date === d).map((r) => r.price)) }));
+    items.push({ commodity, unit, category: CAT[cur[0].cat] || 'أخرى', month: last, median: med(prices), min: Math.min(...prices), max: Math.max(...prices), markets: cur.length, prev_median: prev.length ? med(prev.map((r) => r.price)) : null, prev_month: prev.length ? dates[dates.length - 2].slice(0, 7) : null, by_market: cur.map((r) => ({ market: r.market, state: r.admin1, price: r.price })).sort((a, b) => a.price - b.price), history: hist });
   }
-  const dates = [...new Set(recs.map((r) => r.date))].sort(); const last = dates[dates.length - 1];
-  const by = {};
-  for (const r of recs.filter((r) => r.date === last && r.cur === 'SDG' && !/Exchange|food aid/.test(r.commodity) && r.pricetype === 'Retail')) (by[r.commodity + '|' + r.unit] ||= []).push(r.price);
-  const items = Object.entries(by).filter(([, v]) => v.length >= 3).map(([k, v]) => { v.sort((a, b) => a - b); const [commodity, unit] = k.split('|'); return { commodity, unit, median: v[Math.floor(v.length / 2)], min: v[0], max: v[v.length - 1], markets: v.length }; });
-  data.goods = { source: 'برنامج الأغذية العالمي (WFP) عبر HDX', url: 'https://data.humdata.org/dataset/wfp-food-prices-for-sudan', month: last, dataset_modified: pkg.last_modified, license: 'CC BY-IGO', fetched_at: now, items };
+  data.goods = { source: 'برنامج الأغذية العالمي (WFP) عبر HDX', url: 'https://data.humdata.org/dataset/wfp-food-prices-for-sudan', month: lastAll, dataset_modified: pkg.last_modified, license: 'CC BY-IGO', fetched_at: now, items };
 } catch (e) { data.errors.push('wfp: ' + e.message); }
+
+// Recent commodity reports. Preserve each report, its unit/context and original date.
+try {
+  const html = await get('https://elhasel.com/prices');
+  const section = html.match(/<section[^>]*id="p-goods"[\s\S]*?<\/section>/)?.[0];
+  if (!section) throw new Error('goods section missing');
+  const clean = t => strip(t).replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
+  const items = [];
+  for (const a of section.matchAll(/<article\b[\s\S]*?<\/article>/g)) {
+    const name = clean(a[0].match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1] || '');
+    const groups = [];
+    for (const group of a[0].matchAll(/<span class="pcard__what">([\s\S]*?)<\/details>/g)) {
+      const context = clean(group[1].split('</span>')[0]);
+      const status = clean(group[1].match(/<span class="pstatus[^>]*>([\s\S]*?)<\/span>/)?.[1] || '');
+      const reports = [];
+      for (const r of group[1].matchAll(/<li><a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>([\s\S]*?)<\/li>/g)) {
+        const nums = clean(r[3].match(/class="preports__nums">([\s\S]*?)<\/span>/)?.[1] || '');
+        const date = clean(r[3].match(/class="preports__when">([\s\S]*?)<\/span>/)?.[1] || '');
+        const quote = clean(r[3].match(/<q[^>]*>([\s\S]*?)<\/q>/)?.[1] || '');
+        if (nums && /^https:\/\//.test(r[1])) reports.push({ source: clean(r[2]), url: r[1].replace(/&amp;/g, '&'), price_text: nums, date_text: date, quote });
+      }
+      if (reports.length) groups.push({ context, status, reports });
+    }
+    if (groups.length) items.push({name, category: /البنزين|الجازولين|غاز/.test(name) ? 'وقود وغاز' : 'خبز وسلع', groups});
+  }
+  if (!items.length) throw new Error('no commodity reports');
+  data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items };
+} catch(e) { data.reports = old.reports || null; data.errors.push('reports: ' + e.message); }
 
 fs.writeFileSync(OUT, JSON.stringify(data, null, 1));
 console.log(JSON.stringify({ errors: data.errors, parallel: data.parallel, official: data.official, cross: data.cross, goodsMonth: data.goods?.month, n: data.goods?.items.length }, null, 1));
