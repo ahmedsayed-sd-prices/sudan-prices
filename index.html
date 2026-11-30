@@ -4,90 +4,147 @@
 <title>أسعار اليوم - السودان</title>
 <meta name="theme-color" content="#0b5d3b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f5;color:#14211b;line-height:1.5}
-header{background:#0b5d3b;color:#fff;padding:14px 16px}h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
-nav.tabs{position:sticky;top:0;z-index:5;background:#f4f6f5;padding:8px 10px 4px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid #dde3e0}
-nav.tabs button{flex:0 0 auto;background:#fff;color:#0b5d3b;border:1px solid #b9dcc9;border-radius:20px;padding:5px 14px;font-size:14px}
-nav.tabs button.on{background:#0b5d3b;color:#fff}
-.search{padding:6px 10px 8px;background:#f4f6f5;border-bottom:1px solid #dde3e0;position:sticky;top:41px;z-index:5}
-.search input{width:100%;font:inherit;padding:8px 12px;border:1px solid #b9c7c0;border-radius:10px;background:#fff}
+:root{--bg:#f4f6f5;--card:#fff;--tx:#14211b;--mut:#666;--bd:#eee;--ac:#0b5d3b;--soft:#e6f2ec;--inp:#fff}
+html[data-t=dark]{--bg:#101614;--card:#18211e;--tx:#e6efe9;--mut:#9aaba3;--bd:#2a3732;--ac:#4cc58a;--soft:#1f3329;--inp:#0f1513}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{background:#0b5d3b;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
+.hb{display:flex;gap:6px}.hb button{background:#ffffff26;padding:6px 10px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 10px 4px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--bd)}
+nav.tabs button{flex:0 0 auto;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:20px;padding:5px 14px;font-size:14px}
+nav.tabs button.on{background:var(--ac);color:var(--bg)}
+.search{padding:6px 10px 8px;background:var(--bg);border-bottom:1px solid var(--bd)}
+input,select{font:inherit;color:var(--tx);background:var(--inp);border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.search input{width:100%}
 main{max-width:720px;margin:0 auto;padding:12px}
-section{background:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 3px #0001}
-h2{margin:0 0 8px;font-size:17px;color:#0b5d3b}h3{margin:12px 0 4px;font-size:15px;color:#0b5d3b;border-bottom:1px solid #e3ece7;padding-bottom:3px}
-.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #eee;align-items:flex-start}.row:first-of-type{border-top:0}
-.big{font-size:21px;font-weight:700;white-space:nowrap}.meta{font-size:12px;color:#666}.meta a{color:#0b5d3b}
-.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#e6f2ec;color:#0b5d3b;margin-inline-start:4px}.tag.o{background:#fdf0d8;color:#8a5a00}.tag.c{background:#e8eefc;color:#2a4a9a}.tag.m{background:#eee;color:#555}
-.up{color:#a33}.down{color:#0b7a3b}
-#upd{display:none;background:#e6f2ec;color:#0b3d27;padding:10px 14px;font-size:14px;border-bottom:1px solid #b9dcc9}#upd ul{margin:4px 18px 6px;padding:0}#upd button{margin-inline-end:6px}#banner{display:none;background:#fff3cd;color:#664d03;padding:8px 14px;font-size:13px}
-.note{font-size:12px;color:#555;margin-top:6px}footer{font-size:12px;color:#666;padding:4px 14px 24px;text-align:center}
-button{font:inherit;background:#0b5d3b;color:#fff;border:0;border-radius:8px;padding:6px 12px}
+section{background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 3px #0001}
+h2{margin:0 0 8px;font-size:17px;color:var(--ac)}h3{margin:12px 0 4px;font-size:15px;color:var(--ac);border-bottom:1px solid var(--bd);padding-bottom:3px}
+.row{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--bd);align-items:flex-start}.row:first-of-type{border-top:0}
+.rb{flex:1;min-width:0}
+.big{font-size:21px;font-weight:700;white-space:nowrap}.meta{font-size:12px;color:var(--mut)}.meta a,.rep a,a{color:var(--ac)}
+.star{background:none;color:#c9a227;font-size:20px;padding:0 2px;line-height:1}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--soft);color:var(--ac);margin-inline-start:4px}.tag.o{background:#fdf0d8;color:#8a5a00}.tag.c{background:#e8eefc;color:#2a4a9a}.tag.m{background:var(--bd);color:var(--mut)}.tag.s{background:#fde3e3;color:#a02020}
+.up{color:#c0392b}.down{color:#2e9e5b}
+#upd{display:none;background:var(--soft);color:var(--tx);padding:10px 14px;font-size:14px;border-bottom:1px solid var(--bd)}#upd ul{margin:4px 18px 6px;padding:0}#upd button{margin-inline-end:6px}
+#banner,#alertb{display:none;background:#fff3cd;color:#664d03;padding:8px 14px;font-size:13px}#alertb{background:#fde3e3;color:#7a1c1c;font-size:14px;font-weight:600}
+.note{font-size:12px;color:var(--mut);margin-top:6px}footer{font-size:12px;color:var(--mut);padding:4px 14px 24px;text-align:center}
+button{font:inherit;background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
 .n{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-details{margin:2px 0}summary{cursor:pointer;font-size:13px;color:#0b5d3b}
-.mk{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-top:1px dashed #eee}
-.rep{font-size:12px;color:#555;padding:4px 0;border-top:1px dashed #eee}.rep a{color:#0b5d3b}.rep q{display:block;color:#777;font-size:12px}
-.empty{color:#777;font-size:14px;padding:8px}
+details{margin:2px 0}summary{cursor:pointer;font-size:13px;color:var(--ac)}
+.mk{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-top:1px dashed var(--bd)}
+.rep{font-size:12px;color:var(--mut);padding:4px 0;border-top:1px dashed var(--bd)}.rep q{display:block;font-size:12px}
+.empty{color:var(--mut);font-size:14px;padding:8px}
+.f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.f input{width:120px}
+svg.ch{width:100%;height:110px;display:block;margin-top:4px}
+.cmp{background:var(--soft);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px}
 </style></head><body>
-<header><h1>أسعار اليوم - السودان</h1><p>الدولار والعملات والذهب والسلع. كل رقم معه مصدره ووقته.</p></header>
+<header><div><h1>أسعار اليوم - السودان</h1><p id="stamp">الدولار والعملات والذهب والسلع. كل رقم معه مصدره ووقته.</p></div><div class="hb"><button id="sh" title="مشاركة">مشاركة</button><button id="th" title="الوضع الليلي">◐</button></div></header>
 <div id="upd"></div>
+<div id="alertb"></div>
 <div id="banner"></div>
 <nav class="tabs" id="tabs">
 <button data-cat="all" class="on">الكل</button>
+<button data-cat="fav">★ المفضلة</button>
 <button data-cat="fx">العملات</button>
+<button data-cat="conv">محوّل</button>
 <button data-cat="gold">الذهب</button>
 <button data-cat="goods">السلع الغذائية</button>
 <button data-cat="reports">الوقود والخبز</button>
 </nav>
-<div class="search"><input id="q" type="search" placeholder="ابحث: دولار، ذهب، دقيق، بنزين..."></div>
+<div class="search"><input id="q" type="search" placeholder="ابحث: دولار، ذهب، دقيق، بنزين، عيش..."></div>
 <main id="app"><section>جاري التحميل...</section></main>
 <footer><button id="r">تحديث</button><p>معلومات للاطلاع فقط وليست عرض بيع أو شراء. الأسعار تختلف بين المدن والتجار.</p></footer>
 <script>
 const $=s=>document.querySelector(s),fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
 const tz='Africa/Khartoum';
 const when=iso=>iso?new Date(iso).toLocaleString('ar-EG',{timeZone:tz,dateStyle:'medium',timeStyle:'short'}):'غير معروف';
+const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);if(isNaN(m))return'';if(m<2)return'الآن';if(m<60)return'قبل '+m+' دقيقة';const h=Math.round(m/60);if(h<48)return'قبل '+h+' ساعة';return'قبل '+Math.round(h/24)+' يوم'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 const GOODS={'Millet':'دخن','Sorghum':'ذرة رفيعة (عيش)','Sorghum (food aid)':'ذرة رفيعة (إغاثة)','Wheat flour':'دقيق قمح','Meat (beef)':'لحم بقري','Meat (goat)':'لحم ماعز','Milk (powder)':'لبن بودرة','Salt (iodised)':'ملح ميودد','Sugar':'سكر','Oil (vegetable)':'زيت طعام','Onions':'بصل','Tomatoes (dried)':'طماطم مجففة','Beans (fava, egyptian)':'فول مصري'};
+const SYN={'Sorghum':'عيش ذرة مديدة','Sorghum (food aid)':'عيش ذرة اغاثة','Wheat flour':'دقيق طحين قمح','Meat (beef)':'لحمة بقر ضان','Meat (goat)':'لحمة ماعز','Milk (powder)':'حليب لبن','Salt (iodised)':'ملح','Oil (vegetable)':'زيت زيت طعام','Beans (fava, egyptian)':'فول بصاريا'};
 const UNIT={'KG':'كيلو','L':'لتر','3 KG':'3 كيلو','3.5 KG':'3.5 كيلو'};
 const MKT={'Wad Medani':'ود مدني','Damazin':'الدمازين','Zalingi':'زالنجي','Eddein':'الضعين','Kassala':'كسلا','Khartoum':'الخرطوم','Al Fashir':'الفاشر','El Obeid':'الأبيض','Dongola':'دنقلا','Port Sudan':'بورتسودان','Singa':'سنجة','Kadugli':'كادوقلي','El Geneina':'الجنينة','Kosti':'كوستي'};
 const ST={'Al Gezira':'الجزيرة','Blue Nile':'النيل الأزرق','Central Darfur':'وسط دارفور','Eastern Darfur':'شرق دارفور','Kassala':'كسلا','Khartoum':'الخرطوم','North Darfur':'شمال دارفور','North Kordofan':'شمال كردفان','Northern':'الشمالية','Red Sea':'البحر الأحمر','Sennar':'سنار','South Kordofan':'جنوب كردفان','West Darfur':'غرب دارفور','White Nile':'النيل الأبيض'};
 const CATORD=['حبوب ودقيق','بقوليات','لحوم','ألبان','زيوت','خضروات','سكر وملح','أخرى'];
-let data=null,gold=null;
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let data=null,gold=null,favs=new Set(store.get('favs',[])),conv=store.get('conv',{amt:100,cur:'USD',dir:'toSDG'}),gcalc=store.get('gcalc',{k:21,g:1}),alertCfg=store.get('alert',null);
 async function loadData(){try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();localStorage.setItem('data',JSON.stringify(data));data._stale=false}catch{const s=localStorage.getItem('data');if(s){data=JSON.parse(s);data._stale=true}else{const r=await fetch('data.json');data=await r.json();data._stale=true}}}
 async function loadGold(){try{const r=await fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();gold={usd:j.price,at:j.updatedAt,fetched:new Date().toISOString(),live:true};localStorage.setItem('gold',JSON.stringify(gold))}catch{const s=localStorage.getItem('gold');gold=s?{...JSON.parse(s),live:false}:null}}
+const row=(k,s,left,big)=>`<div class="row" data-k="${esc(k)}" data-s="${esc(s)}"><button class="star" data-k="${esc(k)}" aria-label="مفضلة">${favs.has(k)?'★':'☆'}</button><div class="rb">${left}</div><div class="big n">${big}</div></div>`;
+const fresh=iso=>{const h=(Date.now()-new Date(iso))/36e5;return `<span class="tag ${h>9?'s':'m'}">${ago(iso)}${h>9?' - متأخر':''}</span>`};
+function spark(pts,fmtv){ // pts [{l,v}] ascending
+ if(pts.length<2)return '';const W=300,H=100,P=8,vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),rg=(mx-mn)||1;
+ const X=i=>P+i*(W-2*P)/(pts.length-1),Y=v=>H-P-(v-mn)/rg*(H-2*P);
+ const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="direction:ltr"><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.5" fill="var(--ac)"/>`).join('')}</svg><div class="meta n" style="display:flex;justify-content:space-between;direction:ltr"><span>${esc(pts[0].l)}: ${fmtv(pts[0].v)}</span><span>${esc(pts[pts.length-1].l)}: ${fmtv(pts[pts.length-1].v)}</span></div>`}
+const rates=()=>{const p=data.parallel||[],o=data.official||[];return {par:p,off:o.find(x=>x.id==='cbos-quoted'),bank:o.find(x=>x.id==='banks-median')}};
 function fxSection(){
- const d=data,p=d.parallel||[],o=d.official||[],c=d.cross||[];
+ const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=d.cross||[];
  let h=`<section data-cat="fx"><h2>العملات</h2><h3>الدولار - السوق الموازي <span class="tag o">غير رسمي</span></h3>`;
  if(!p.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of p)h+=`<div class="row" data-s="${esc(x.name)} دولار موازي"><div><b>${esc(x.name)}</b><div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}</span> · `:''}${esc(x.note||'')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div></div><div class="big n">${fmt(x.sell)}</div></div>`;
+ for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}</span> · `:''}${esc(x.note||'')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.sell));
  if(p.length>1){const s=p.map(x=>x.sell);h+=`<div class="note">المصادر تختلف قليلاً. لا نحسب متوسطاً. الفرق بينها: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}
  h+=`<h3>الدولار - الرسمي والبنوك <span class="tag">رسمي</span></h3>`;
  if(!o.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of o)h+=`<div class="row" data-s="${esc(x.name)} دولار رسمي بنك"><div><b>${esc(x.name)}</b><div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div></div><div class="big n">${fmt(x.rate)}</div></div>`;
+ for(const x of o)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}<div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
  h+=`<div class="note">موقع بنك السودان المركزي نفسه لا ينشر سعراً يومياً مقروءاً. الرسمي هنا منقول عبر موقع وسيط، فتأكد من البنك قبل أي معاملة.</div>`;
+ if(p.length&&(off||bank)){h+=`<div class="cmp"><b>الفرق بين الموازي والرسمي <span class="tag c">محسوب</span></b>`;
+  for(const x of p){if(off)h+=`<div>${esc(x.name)}: أعلى من الرسمي بـ <span class="n">${fmt(x.sell-off.rate)}</span> جنيه (<span class="n">${fmt((x.sell/off.rate-1)*100,0)}٪</span>)</div>`;
+   if(bank)h+=`<div>${esc(x.name)}: أعلى من وسيط البنوك بـ <span class="n">${fmt(x.sell-bank.rate)}</span> جنيه (<span class="n">${fmt((x.sell/bank.rate-1)*100,0)}٪</span>)</div>`}
+  h+=`</div>`}
+ // history
+ const hist=(d.history||[]);
+ h+=`<h3>تاريخ سعر الدولار الموازي <span class="tag m">من تسجيلنا</span></h3>`;
+ const ser=['bazaar','elhasel'].map(k=>[k,hist.filter(e=>e[k]).map(e=>({l:new Date(e.t).toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'short'}),v:e[k]}))]);
+ let any=false;for(const [k,pts] of ser){if(pts.length>1){any=true;h+=`<div class="meta">${k==='bazaar'?'بازار':'الحاصل'} (${pts.length} قراءة)</div>${spark(pts,v=>fmt(v))}`}}
+ if(!any)h+=`<div class="meta">بدأ تسجيل التاريخ من تحديثاتنا فقط (كل 3 ساعات تقريباً). لا نخترع أرقاماً قديمة. يظهر الرسم بعد قراءتين على الأقل.</div>`;
+ // alert
+ const a=alertCfg||{dir:'above',val:'',src:'bazaar'};
+ h+=`<h3>تنبيه سعر</h3><div class="f"><span>نبهني عندما يكون الدولار (${p.length?'':''}<select id="al-s">${p.map(x=>`<option value="${esc(x.id)}" ${a.src===x.id?'selected':''}>${esc(x.name.split(' ')[0])}</option>`).join('')}</select>)</span><select id="al-d"><option value="above" ${a.dir==='above'?'selected':''}>أعلى من</option><option value="below" ${a.dir==='below'?'selected':''}>أقل من</option></select><input id="al-v" type="number" inputmode="numeric" value="${esc(a.val)}" placeholder="مثلاً 12500"><button id="al-b">حفظ</button><button id="al-x" style="background:var(--bd);color:var(--tx)">حذف</button></div><div class="note">التنبيه يظهر عند فتح التطبيق فقط. لا توجد إشعارات في الخلفية.</div>`;
  if(c.length){h+=`<h3>العملات الأخرى (سوق موازي)</h3>`;
- for(const x of c)h+=`<div class="row" data-s="${esc(x.name)} ${esc(x.code)}"><div><b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span><div class="meta">${link(x.url,'elhasel.com')} · ${when(x.fetched_at)}</div></div><div class="big n">${fmt(x.rate,2)}</div></div>`}
- h+=`</section>`;return h;
+  for(const x of c)h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span> ${fresh(x.fetched_at)}<div class="meta">${link(x.url,'elhasel.com')} · ${when(x.fetched_at)}</div>`,fmt(x.rate,2))}
+ return h+`</section>`;
+}
+function convSection(){
+ const {par:p,off,bank}=rates(),c=data.cross||[];
+ const curs=[{code:'USD',name:'الدولار الأمريكي'},...c.map(x=>({code:x.code,name:x.name}))];
+ let h=`<section data-cat="conv"><h2>محوّل العملات <span class="tag c">محسوب</span></h2><div class="f"><input id="cv-a" type="number" inputmode="decimal" value="${esc(conv.amt)}"><select id="cv-c">${curs.map(x=>`<option value="${x.code}" ${conv.cur===x.code?'selected':''}>${esc(x.name)} (${x.code})</option>`).join('')}</select><select id="cv-d"><option value="toSDG" ${conv.dir==='toSDG'?'selected':''}>إلى جنيه سوداني</option><option value="fromSDG" ${conv.dir==='fromSDG'?'selected':''}>من جنيه سوداني</option></select></div><div id="cv-o">`;
+ h+=convOut(p,off,bank,c)+`</div><div class="note">حساب مباشر من الأسعار أعلاه، بلا رسوم أو فروق صرف. السعر الفعلي عند الصراف يختلف.</div></section>`;return h;
+}
+function convOut(p,off,bank,c){
+ const a=Number(conv.amt)||0,L=[];
+ if(conv.cur==='USD'){for(const x of p)L.push(['موازي - '+x.name,x.sell]);if(off)L.push(['رسمي (كما نقله الحاصل)',off.rate]);if(bank)L.push(['وسيط البنوك',bank.rate])}
+ else{const x=c.find(z=>z.code===conv.cur);if(x)L.push(['موازي - الحاصل',x.rate])}
+ if(!L.length)return '<div class="meta">لا توجد أسعار.</div>';
+ return L.map(([n,r])=>`<div class="row" style="border-top:1px solid var(--bd)"><div class="rb"><b>${esc(n)}</b><div class="meta n">1 ${esc(conv.cur)} = ${fmt(r,2)} جنيه</div></div><div class="big n">${conv.dir==='toSDG'?fmt(a*r)+' جنيه':fmt(a/r,2)+' '+esc(conv.cur)}</div></div>`).join('');
 }
 function goldSection(){
  const p=data.parallel||[];let h=`<section data-cat="gold"><h2>الذهب <span class="tag c">محسوب</span></h2>`;
- if(gold){const g24=gold.usd/31.1035,g21=g24*.875;
-  h+=`<div class="row" data-s="ذهب اونصة عالمي"><div><b>الأونصة عالمياً (XAU)</b><div class="meta">المصدر: ${link('https://gold-api.com','gold-api.com')} · ${gold.live?'مباشر':'آخر قيمة محفوظة'} · ${when(gold.at)}</div></div><div class="big n">$${fmt(gold.usd,2)}</div></div>`;
-  h+=`<div class="row" data-s="ذهب عيار 21 دولار"><div><b>جرام عيار 21 بالدولار</b><div class="meta">= سعر الأونصة ÷ 31.1035 × 21/24</div></div><div class="big n">$${fmt(g21,2)}</div></div>`;
-  for(const x of p)h+=`<div class="row" data-s="ذهب عيار 21 جنيه"><div><b>جرام عيار 21 بالجنيه</b><div class="meta">بسعر دولار ${esc(x.name)} (${fmt(x.sell)})</div></div><div class="big n">${fmt(g21*x.sell)}</div></div>`;
+ if(gold){const g24=gold.usd/31.1035;
+  h+=row('gold:oz','ذهب اونصة عالمي',`<b>الأونصة عالمياً (XAU)</b> ${fresh(gold.at)}<div class="meta">المصدر: ${link('https://gold-api.com','gold-api.com')} · ${gold.live?'مباشر':'آخر قيمة محفوظة'} · ${when(gold.at)}</div>`,'$'+fmt(gold.usd,2));
+  h+=`<h3>جرام الذهب بحسب العيار</h3>`;
+  for(const k of [24,22,21,18]){const gk=g24*k/24;
+   h+=row('gold:'+k,'ذهب عيار '+k+' جرام',`<b>جرام عيار ${k}</b><div class="meta n">= الأونصة ÷ 31.1035 × ${k}/24 · ${p.map(x=>esc(x.name.split(' ')[0])+': '+fmt(gk*x.sell)+' جنيه').join(' · ')}</div>`,'$'+fmt(gk,2))}
+  const gk=g24*gcalc.k/24;
+  h+=`<h3>احسب وزنك</h3><div class="f"><input id="gc-g" type="number" inputmode="decimal" value="${esc(gcalc.g)}" style="width:90px"><span>جرام عيار</span><select id="gc-k">${[24,22,21,18].map(k=>`<option ${gcalc.k===k?'selected':''}>${k}</option>`).join('')}</select></div><div id="gc-o">${gcOut(gk,p)}</div>`;
   h+=`<div class="note">هذا حساب من السعر العالمي وسعر الدولار الموازي، وليس سعر محل الصاغة. الصاغة يضيفون مصنعية وفرقاً.</div>`}
  else h+=`<div class="meta">لا توجد قراءة. تحتاج اتصالاً مرة واحدة.</div>`;
  return h+`</section>`;
 }
+const gcOut=(gk,p)=>{const g=Number(gcalc.g)||0;return `<div class="meta n">بالدولار: $${fmt(g*gk,2)}</div>`+p.map(x=>`<div class="row"><div class="rb"><b>بسعر ${esc(x.name.split(' ')[0])}</b></div><div class="big n">${fmt(g*gk*x.sell)} جنيه</div></div>`).join('')};
 function goodsSection(){
  const g=data.goods;if(!g)return '';
- let h=`<section data-cat="goods"><h2>السلع الغذائية <span class="tag m">شهرية</span></h2><div class="meta">الوسيط بين ${g.items.reduce((a,i)=>Math.max(a,i.markets),0)} سوقاً في الولايات، تجزئة، شهر ${esc(g.month.slice(0,7))}. المصدر: ${link(g.url,g.source)} · ترخيص ${esc(g.license)} · جُلب: ${when(g.fetched_at)}. بيانات شهرية وليست يومية.</div>`;
+ const ageD=Math.round((Date.now()-new Date(g.month))/864e5);
+ let h=`<section data-cat="goods"><h2>السلع الغذائية <span class="tag m">شهرية</span></h2><div class="meta">الوسيط بين ${g.items.reduce((a,i)=>Math.max(a,i.markets),0)} سوقاً في الولايات، تجزئة، شهر ${esc(g.month.slice(0,7))} <span class="tag ${ageD>45?'s':'m'}">آخر مشاهدة قبل ${ageD} يوم</span>. المصدر: ${link(g.url,g.source)} · ترخيص ${esc(g.license)} · جُلب: ${when(g.fetched_at)}. بيانات شهرية وليست يومية.</div>`;
  const cats=[...new Set(g.items.map(i=>i.category))].sort((a,b)=>CATORD.indexOf(a)-CATORD.indexOf(b));
  for(const c of cats){h+=`<h3>${esc(c)}</h3>`;
   for(const i of g.items.filter(x=>x.category===c)){
    const ar=GOODS[i.commodity]||i.commodity;let ch='';
    if(i.prev_median){const p=(i.median-i.prev_median)/i.prev_median*100;ch=` <span class="${p>0.5?'up':p<-0.5?'down':'meta'} n">${p>0?'+':''}${fmt(p,1)}٪</span> <span class="meta">عن ${esc(i.prev_month)}</span>`}
    const mk=i.by_market.map(m=>`<div class="mk"><span>${esc(MKT[m.market]||m.market)} <span class="meta">${esc(ST[m.state]||m.state)}</span></span><span class="n">${fmt(m.price)}</span></div>`).join('');
-   h+=`<div class="row" data-s="${esc(ar)} ${esc(c)} ${esc(i.commodity)}"><div><b>${esc(ar)}</b> <span class="meta">/ ${esc(UNIT[i.unit]||i.unit)}</span><div class="meta">أقل <span class="n">${fmt(i.min)}</span> · أعلى <span class="n">${fmt(i.max)}</span> · ${i.markets} سوق${ch}</div><details><summary>السعر في كل سوق (${i.markets})</summary>${mk}</details></div><div class="big n">${fmt(i.median)}</div></div>`}}
+   const hs=spark((i.history||[]).map(x=>({l:x.month,v:x.median})),v=>fmt(v));
+   h+=row('good:'+i.commodity,ar+' '+c+' '+i.commodity+' '+(SYN[i.commodity]||''),`<b>${esc(ar)}</b> <span class="meta">/ ${esc(UNIT[i.unit]||i.unit)}</span><div class="meta">أقل <span class="n">${fmt(i.min)}</span> · أعلى <span class="n">${fmt(i.max)}</span> · ${i.markets} سوق${ch}</div>${hs?`<details><summary>تغيّر السعر (آخر ${i.history.length} أشهر)</summary>${hs}</details>`:''}<details><summary>السعر في كل سوق (${i.markets})</summary>${mk}</details>`,fmt(i.median))}}
  h+=`<div class="note">الوسيط هو الرقم الأوسط بين الأسواق وليس متوسطاً حسابياً. السعر في مدينتك قد يختلف؛ افتح "السعر في كل سوق" لترى سوقك.</div></section>`;return h;
 }
 function reportsSection(){
@@ -96,33 +153,73 @@ function reportsSection(){
  for(const it of r.items){h+=`<h3>${esc(it.name)}</h3>`;
   for(const g of it.groups){
    const reps=g.reports.map(x=>`<div class="rep">${link(x.url,x.source)} · <span class="n">${esc(x.price_text)}</span> · ${esc(x.date_text)}${x.quote?`<q>${esc(x.quote)}</q>`:''}</div>`).join('');
-   h+=`<div class="row" data-s="${esc(it.name)} ${esc(g.context)}"><div><b>${esc(g.context)}</b> <span class="tag m">${esc(g.status)}</span><details><summary>${g.reports.length>1?g.reports.length+' تقارير':'التقرير'}</summary>${reps}</details></div><div class="big n">${esc(g.reports[0].price_text.replace(/^بيع /,''))}</div></div>`}}
+   h+=row('rep:'+it.name+'|'+g.context,it.name+' '+g.context,`<b>${esc(it.name)}</b> <span class="meta">${esc(g.context)}</span> <span class="tag m">${esc(g.status)}</span><details><summary>${g.reports.length>1?g.reports.length+' تقارير':'التقرير'}</summary>${reps}</details>`,esc(g.reports[0].price_text.replace(/^بيع /,'')))}}
  h+=`<div class="note">هذه تقارير منشورة وليست أسعاراً رسمية. قد تكون لوحدة أو مدينة محددة كما هو مكتوب.</div></section>`;return h;
 }
 function render(){
  if(!data)return;
- $('#app').innerHTML=fxSection()+goldSection()+goodsSection()+reportsSection();
+ const main=fxSection()+convSection()+goldSection()+goodsSection()+reportsSection();
+ const t=document.createElement('div');t.innerHTML=main;
+ const fr=[...t.querySelectorAll('.row[data-k]')].filter(r=>favs.has(r.dataset.k)).map(r=>r.outerHTML).join('');
+ const fav=`<section data-cat="fav"><h2>★ المفضلة</h2>${fr||'<div class="empty">اضغط ☆ بجانب أي سعر ليظهر هنا.</div>'}</section>`;
+ $('#app').innerHTML=fav+main;
  const b=$('#banner');const off=!navigator.onLine||data._stale;b.style.display=off?'block':'none';b.textContent=off?'أنت غير متصل أو الشبكة ضعيفة. تظهر آخر أرقام محفوظة وكل رقم معه وقت جلبه.':'';
- applyFilter();
+ const lag=(Date.now()-new Date(data.generated_at))/36e5;
+ $('#stamp').textContent='آخر تحديث للبيانات: '+ago(data.generated_at)+(lag>9?' (التحديث التلقائي متأخر)':'');
+ checkAlert();bind();applyFilter();
+}
+function checkAlert(){const e=$('#alertb');e.style.display='none';if(!alertCfg||!data)return;const x=(data.parallel||[]).find(z=>z.id===alertCfg.src);if(!x)return;const v=Number(alertCfg.val);const hit=alertCfg.dir==='above'?x.sell>v:x.sell<v;if(hit){e.style.display='block';e.textContent=`تنبيه: الدولار (${x.name.split(' ')[0]}) ${fmt(x.sell)} وهو ${alertCfg.dir==='above'?'أعلى':'أقل'} من ${fmt(v)}`}}
+function bind(){
+ const g=id=>document.getElementById(id);
+ const cv=()=>{conv={amt:g('cv-a').value,cur:g('cv-c').value,dir:g('cv-d').value};store.set('conv',conv);const {par,off,bank}=rates();g('cv-o').innerHTML=convOut(par,off,bank,data.cross||[])};
+ ['cv-a','cv-c','cv-d'].forEach(i=>{const e=g(i);if(e){e.oninput=cv;e.onchange=()=>{cv();if(i!=='cv-a')render()}}});
+ const gc=()=>{gcalc={k:Number(g('gc-k').value),g:g('gc-g').value};store.set('gcalc',gcalc);g('gc-o').innerHTML=gcOut(gold.usd/31.1035*gcalc.k/24,data.parallel||[])};
+ if(g('gc-g')){g('gc-g').oninput=gc;g('gc-k').onchange=gc}
+ if(g('al-b')){g('al-b').onclick=()=>{const v=g('al-v').value;if(!v)return;alertCfg={src:g('al-s').value,dir:g('al-d').value,val:v};store.set('alert',alertCfg);checkAlert()};g('al-x').onclick=()=>{alertCfg=null;localStorage.removeItem('alert');g('al-v').value='';checkAlert()}}
 }
 let cat='all',q='';
 function applyFilter(){
  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.cat===cat));
+ const toks=norm(q).split(/\s+/).filter(Boolean);
  document.querySelectorAll('section[data-cat]').forEach(s=>{
-  let vis=cat==='all'||s.dataset.cat===cat;
-  if(vis&&q){let any=false;s.querySelectorAll('[data-s]').forEach(r=>{const m=r.dataset.s.toLowerCase().includes(q);r.style.display=m?'':'none';if(m)any=true});vis=any}
+  let vis=cat==='all'?s.dataset.cat!=='fav':s.dataset.cat===cat;
+  if(vis&&toks.length){let any=false;s.querySelectorAll('[data-s]').forEach(r=>{const t=norm(r.dataset.s);const m=toks.every(k=>t.includes(k));r.style.display=m?'':'none';if(m)any=true});vis=any}
   else if(vis)s.querySelectorAll('[data-s]').forEach(r=>r.style.display='');
   s.style.display=vis?'':'none'});
- let any=[...document.querySelectorAll('section[data-cat]')].some(s=>s.style.display!=='none');
+ const any=[...document.querySelectorAll('section[data-cat]')].some(s=>s.style.display!=='none');
  let e=$('#nores');if(!any){if(!e){e=document.createElement('div');e.id='nores';e.className='empty';$('#app').appendChild(e)}e.textContent='لا توجد نتائج مطابقة.'}else if(e)e.remove();
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;applyFilter()});
-$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();applyFilter()});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();applyFilter()});
+$('#app').addEventListener('click',e=>{const s=e.target.closest('.star');if(!s)return;const k=s.dataset.k;favs.has(k)?favs.delete(k):favs.add(k);store.set('favs',[...favs]);render()});
+// theme
+const setT=t=>{document.documentElement.dataset.t=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#101614':'#0b5d3b'};
+setT(store.get('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#th').onclick=()=>{const t=document.documentElement.dataset.t==='dark'?'light':'dark';store.set('theme',t);setT(t)};
+// share as image
+function shareImg(){
+ const {par,off,bank}=rates(),c=data.cross||[],W=1080;const L=[];
+ for(const x of par)L.push([x.name,fmt(x.sell)]);
+ if(off)L.push(['الرسمي (كما نقله الحاصل)',fmt(off.rate)]);if(bank)L.push(['وسيط البنوك',fmt(bank.rate)]);
+ for(const k of ['SAR','AED','EGP','EUR']){const x=c.find(z=>z.code===k);if(x)L.push([x.name+' (موازي)',fmt(x.rate,2)])}
+ if(gold){const g21=gold.usd/31.1035*.875;L.push(['جرام عيار 21 بالدولار (محسوب)','$'+fmt(g21,2)])}
+ const H=300+L.length*90+130,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.direction='rtl';x.textAlign='right';
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#0b5d3b';x.fillRect(0,0,W,170);
+ x.fillStyle='#fff';x.font='bold 60px sans-serif';x.fillText('أسعار اليوم - السودان',W-50,85);x.font='30px sans-serif';x.fillText(new Date().toLocaleDateString('ar-EG',{timeZone:tz,dateStyle:'full'}),W-50,135);
+ x.fillStyle='#14211b';let y=260;
+ for(const [n,v] of L){x.textAlign='right';x.font='34px sans-serif';x.fillStyle='#14211b';x.fillText(n,W-50,y);x.textAlign='left';x.font='bold 44px sans-serif';x.fillText(v,50,y);x.strokeStyle='#e3ece7';x.beginPath();x.moveTo(50,y+30);x.lineTo(W-50,y+30);x.stroke();y+=90}
+ x.textAlign='right';x.fillStyle='#666';x.font='26px sans-serif';x.fillText('المصادر: bazaar.sd و elhasel.com و gold-api.com. جنيه سوداني. للاطلاع فقط.',W-50,y+40);x.fillText('ahmedsayed-sd-prices.github.io/sudan-prices',W-50,y+80);
+ return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+$('#sh').onclick=async()=>{try{const b=await shareImg();const f=new File([b],'asaar-alyoum.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'أسعار اليوم - السودان'});
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='asaar-alyoum.png';a.click()}}catch(e){}};
+window.__shareImg=shareImg;
 async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.11.30.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.11.30.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
