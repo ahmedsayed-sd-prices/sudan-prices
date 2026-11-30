@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أسعار اليوم - السودان</title>
+<meta name="theme-color" content="#0b5d3b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f5;color:#14211b;line-height:1.5}
+header{background:#0b5d3b;color:#fff;padding:14px 16px}h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
+main{max-width:720px;margin:0 auto;padding:12px}
+section{background:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px;box-shadow:0 1px 3px #0001}
+h2{margin:0 0 8px;font-size:17px;color:#0b5d3b}h3{margin:10px 0 4px;font-size:14px;color:#555}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #eee;align-items:flex-start}.row:first-of-type{border-top:0}
+.big{font-size:22px;font-weight:700;white-space:nowrap}.meta{font-size:12px;color:#666}.meta a{color:#0b5d3b}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#e6f2ec;color:#0b5d3b;margin-inline-start:4px}.tag.o{background:#fdf0d8;color:#8a5a00}.tag.c{background:#e8eefc;color:#2a4a9a}
+#banner{display:none;background:#fff3cd;color:#664d03;padding:8px 14px;font-size:13px}
+.note{font-size:12px;color:#555;margin-top:6px}footer{font-size:12px;color:#666;padding:4px 14px 24px;text-align:center}
+button{font:inherit;background:#0b5d3b;color:#fff;border:0;border-radius:8px;padding:6px 12px}
+.n{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+</style></head><body>
+<header><h1>أسعار اليوم - السودان</h1><p>الدولار والعملات والذهب وأهم السلع. كل رقم معه المصدر والوقت.</p></header>
+<div id="banner"></div>
+<main id="app"><section>جاري التحميل...</section></main>
+<footer><button id="r">تحديث</button><p>معلومات للاطلاع فقط وليست عرض بيع أو شراء. الأسعار تختلف بين المدن والتجار.</p></footer>
+<script>
+const $=s=>document.querySelector(s),fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
+const tz='Africa/Khartoum';
+const when=iso=>iso?new Date(iso).toLocaleString('ar-EG',{timeZone:tz,dateStyle:'medium',timeStyle:'short'}):'غير معروف';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const GOODS={'Millet':'دخن','Sorghum':'ذرة رفيعة (عيش)','Wheat flour':'دقيق القمح','Milk (powder)':'لبن بودرة','Salt (iodised)':'ملح','Sugar':'سكر','Oil (vegetable)':'زيت طعام','Onions':'بصل','Tomatoes (dried)':'طماطم مجففة (شرائح)'};
+const UNIT={'KG':'كيلو','L':'لتر','3 KG':'3 كيلو','3.5 KG':'3.5 كيلو'};
+let data=null,gold=null;
+async function loadData(){try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();localStorage.setItem('data',JSON.stringify(data));data._stale=false}catch{const s=localStorage.getItem('data');if(s){data=JSON.parse(s);data._stale=true}else{const r=await fetch('data.json');data=await r.json();data._stale=true}}}
+async function loadGold(){try{const r=await fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();gold={usd:j.price,at:j.updatedAt,fetched:new Date().toISOString(),live:true};localStorage.setItem('gold',JSON.stringify(gold))}catch{const s=localStorage.getItem('gold');gold=s?{...JSON.parse(s),live:false}:null}}
+function render(){
+ const d=data,p=d.parallel||[],o=d.official||[],c=d.cross||[],g=d.goods;
+ let h='';
+ h+=`<section><h2>الدولار مقابل الجنيه السوداني</h2><h3>السوق الموازي <span class="tag o">غير رسمي</span></h3>`;
+ for(const x of p)h+=`<div class="row"><div><b>${esc(x.name)}</b><div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}</span> · `:''}${esc(x.note||'')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div></div><div class="big n">${fmt(x.sell)}</div></div>`;
+ if(p.length>1){const s=p.map(x=>x.sell);h+=`<div class="note">المصادر تختلف قليلاً. لا نحسب متوسطاً. الفرق بينها: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}
+ h+=`<h3>الرسمي والبنوك <span class="tag">رسمي</span></h3>`;
+ if(!o.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
+ for(const x of o)h+=`<div class="row"><div><b>${esc(x.name)}</b><div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div></div><div class="big n">${fmt(x.rate)}</div></div>`;
+ h+=`<div class="note">موقع بنك السودان المركزي نفسه لا ينشر سعراً يومياً مقروءاً. الرسمي هنا منقول عبر موقع وسيط، فتأكد من البنك قبل أي معاملة.</div></section>`;
+ h+=`<section><h2>العملات الأخرى (سوق موازي)</h2>`;
+ for(const x of c)h+=`<div class="row"><div><b>${esc(x.name)}</b><div class="meta">${link(x.url,'elhasel.com')} · ${when(x.fetched_at)}</div></div><div class="big n">${fmt(x.rate,2)}</div></div>`;
+ h+=`</section>`;
+ h+=`<section><h2>الذهب <span class="tag c">محسوب</span></h2>`;
+ if(gold){const g24=gold.usd/31.1035,g21=g24*.875;
+  h+=`<div class="row"><div><b>الأونصة عالمياً (XAU)</b><div class="meta">المصدر: ${link('https://gold-api.com','gold-api.com')} · ${gold.live?'مباشر':'آخر قيمة محفوظة'} · ${when(gold.at)}</div></div><div class="big n">$${fmt(gold.usd,2)}</div></div>`;
+  h+=`<div class="row"><div><b>جرام عيار 21 بالدولار</b><div class="meta">= سعر الأونصة ÷ 31.1035 × 21/24</div></div><div class="big n">$${fmt(g21,2)}</div></div>`;
+  for(const x of p)h+=`<div class="row"><div><b>جرام عيار 21 بالجنيه</b><div class="meta">بسعر دولار ${esc(x.name)} (${fmt(x.sell)})</div></div><div class="big n">${fmt(g21*x.sell)}</div></div>`;
+  h+=`<div class="note">هذا حساب من السعر العالمي وسعر الدولار الموازي، وليس سعر محل الصاغة. الصاغة يضيفون مصنعية وفرقاً.</div>`}
+ else h+=`<div class="meta">لا توجد قراءة. تحتاج اتصالاً مرة واحدة.</div>`;
+ h+=`</section>`;
+ if(g){h+=`<section><h2>السلع (متوسط الأسواق)</h2><div class="meta">الوسيط بين أسواق عدة ولايات، تجزئة، شهر ${esc(g.month.slice(0,7))}. المصدر: ${link(g.url,g.source)} · ترخيص ${esc(g.license)} · جُلب: ${when(g.fetched_at)}. بيانات شهرية وليست يومية.</div>`;
+  for(const i of g.items)h+=`<div class="row"><div><b>${esc(GOODS[i.commodity]||i.commodity)}</b> <span class="meta">/ ${esc(UNIT[i.unit]||i.unit)}</span><div class="meta">أقل <span class="n">${fmt(i.min)}</span> · أعلى <span class="n">${fmt(i.max)}</span> · ${i.markets} سوق</div></div><div class="big n">${fmt(i.median)}</div></div>`;
+  h+=`<div class="note">الوقود واللحوم وغيرها غير معروضة لأنه لا يوجد مصدر منشور حديث مقروء لها.</div></section>`}
+ $('#app').innerHTML=h;
+ const b=$('#banner');const off=!navigator.onLine||d._stale;b.style.display=off?'block':'none';b.textContent=off?'أنت غير متصل أو الشبكة ضعيفة. تظهر آخر أرقام محفوظة وكل رقم معه وقت جلبه.':'';
+}
+async function run(){await Promise.all([loadData(),loadGold()]);render()}
+$('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
