@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-11-30T16:22:03.977Z",
+ "generated_at": "2026-11-30T19:24:20.948Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12207,
+   "sell": 12165,
    "buy": null,
-   "fetched_at": "2026-11-30T16:22:03.977Z",
+   "fetched_at": "2026-11-30T19:24:20.948Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 12360,
-   "buy": 12200,
-   "fetched_at": "2026-11-30T16:22:03.977Z",
-   "note": "آخر سعر عندهم قبل ساعتين الدولار"
+   "sell": 12250,
+   "buy": 11800,
+   "fetched_at": "2026-11-30T19:24:20.948Z",
+   "note": "آخر سعر عندهم قبل 58 دقيقة"
   }
  ],
  "official": [
@@ -27,72 +27,72 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   }
  ],
  "cross": [
   {
    "code": "SAR",
    "name": "الريال السعودي",
-   "rate": 3296,
+   "rate": 3265.62,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
-   "rate": 3365.46,
+   "rate": 3335.51,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 220,
+   "rate": 224,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
-   "rate": 13558.43,
+   "rate": 13396.76,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
-   "rate": 3395.6,
+   "rate": 3365.38,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
-   "rate": 39086.28,
+   "rate": 38212.43,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
-   "rate": 31702.06,
+   "rate": 30657.31,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
-   "rate": 1084.44,
+   "rate": 1050.01,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T16:22:03.977Z"
+   "fetched_at": "2026-11-30T19:24:20.948Z"
   }
  ],
  "goods": {
@@ -101,7 +101,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-11-30T16:22:03.977Z",
+  "fetched_at": "2026-11-30T19:24:20.948Z",
   "items": [
    {
     "commodity": "Millet",
@@ -1418,12 +1418,25 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-11-30T16:22:03.977Z",
+  "fetched_at": "2026-11-30T19:24:20.948Z",
   "items": [
    {
     "name": "البنزين",
     "category": "وقود وغاز",
     "groups": [
+     {
+      "context": "سعر السوق للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882568",
+        "price_text": "بيع 65,000",
+        "date_text": "30 نوفمبر في 8:07 م",
+        "quote": "وارتفع سعر جالون البنزين، وفق البيانات الواردة، من نحو 19 ألف جنيه في تلك الفترة إلى 65 ألف جنيه."
+       }
+      ]
+     },
      {
       "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
       "status": "آخر سعر معروف",
@@ -1459,8 +1472,15 @@
      },
      {
       "context": "سعر السوق كوستي، للجالون",
-      "status": "تقرير واحد",
+      "status": "المصادر مختلفة",
       "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882543",
+        "price_text": "بيع 150,000",
+        "date_text": "30 نوفمبر في 7:30 م",
+        "quote": "وسط ارتفاع أسعار الوقود في الأسواق غير الرسمية إلى 150 ألف جنيه للجالون"
+       },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d8%aa%d8%ae%d9%86%d9%82-%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d9%88%d8%aa%d8%b9%d8%b7%d9%84-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5%d9%84%d8%a7",
@@ -1499,6 +1519,19 @@
         "price_text": "350,000 – 400,000",
         "date_text": "23 نوفمبر في 11:13 م",
         "quote": "سعر عبوة الجازولين (التي تضم 4 غالونات) في السوق السوداء يتراوح بين 350 ألفاً و400 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882061",
+        "price_text": "بيع 14,500",
+        "date_text": "30 نوفمبر في 1:40 ص",
+        "quote": "متوسط سعر لتر الجازولين في ولاية الخرطوم، والبالغ 14,500 جنيه"
        }
       ]
      },
@@ -1549,7 +1582,7 @@
     "groups": [
      {
       "context": "السعر المعلن للقطعة",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "المشهد السوداني",
@@ -1605,6 +1638,19 @@
         "quote": "فيما ارتفع سعر الرغيفة (الخبز) من 400 جنيه إلى 500 جنيه"
        }
       ]
+     },
+     {
+      "context": "سعر السوق كوستي، للقطعة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882543",
+        "price_text": "بيع 1,000",
+        "date_text": "30 نوفمبر في 7:30 م",
+        "quote": "فيما وصل سعر قطعة الخبز إلى 1,000 جنيه"
+       }
+      ]
      }
     ]
    },
@@ -1612,6 +1658,26 @@
     "name": "الدقيق",
     "category": "خبز وسلع",
     "groups": [
+     {
+      "context": "سعر السوق للجوال",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572437",
+        "price_text": "بيع 243,000",
+        "date_text": "30 نوفمبر في 8:26 م",
+        "quote": "السعر الجديد لجوال الدقيق زنة 50 كيلوجرامًا بـ 243 ألف جنيه"
+       },
+       {
+        "source": "alaraby.co.uk",
+        "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1",
+        "price_text": "بيع 210,000",
+        "date_text": "23 نوفمبر في 11:13 م",
+        "quote": "فيما سجل جوال الدقيق زنة 25 كيلوغراماً 210 آلاف جنيه"
+       }
+      ]
+     },
      {
       "context": "سعر السوق لـ 50",
       "status": "تقرير واحد",
@@ -1626,22 +1692,28 @@
       ]
      },
      {
-      "context": "سعر السوق للجوال",
+      "context": "سعر السوق الخرطوم، لـ 25",
       "status": "تقرير واحد",
       "reports": [
        {
         "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572039",
-        "price_text": "بيع 430,000",
-        "date_text": "29 نوفمبر في 6:14 م",
-        "quote": "حيث حددت سعر جوال الدقيق زنة 50 كيلوغراما بـ430 ألف جنيه"
-       },
+        "url": "https://alsudantoday.com/business/economic-news/572233",
+        "price_text": "بيع 234,000",
+        "date_text": "30 نوفمبر في 9:08 ص",
+        "quote": "فيما سجل الدقيق زنة 25 كيلو 234,000 جنيه،"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
        {
-        "source": "alaraby.co.uk",
-        "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1",
-        "price_text": "بيع 210,000",
-        "date_text": "23 نوفمبر في 11:13 م",
-        "quote": "فيما سجل جوال الدقيق زنة 25 كيلوغراماً 210 آلاف جنيه"
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181381/",
+        "price_text": "بيع 114,000",
+        "date_text": "30 نوفمبر في 8:45 ص",
+        "quote": "بلغ سعر دقيق السامولينا المعبأ 114,000 جنيه"
        }
       ]
      },
@@ -1655,19 +1727,6 @@
         "price_text": "بيع 430,000",
         "date_text": "29 نوفمبر في 7:47 م",
         "quote": "وحددت تكلفة جوال الدقيق زنة 50 كيلوغراماً عند 430,000 جنيه"
-       }
-      ]
-     },
-     {
-      "context": "سعر السوق الخرطوم، لـ 25",
-      "status": "تقرير واحد",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1881953",
-        "price_text": "214,000 – 223,000",
-        "date_text": "29 نوفمبر في 7:47 م",
-        "quote": "وتراوحت أسعار العبوات زنة 25 كيلوغراماً بين 214,000 و223,000 جنيه"
        }
       ]
      },
@@ -1777,6 +1836,19 @@
       ]
      },
      {
+      "context": "سعر السوق الخرطوم، لـ 50",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/business/economic-news/572233",
+        "price_text": "بيع 475,000",
+        "date_text": "30 نوفمبر في 9:08 ص",
+        "quote": "بلغ سعر جوال السكر زنة 50 كيلو نحو 475,000 جنيه،"
+       }
+      ]
+     },
+     {
       "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
       "status": "آخر سعر معروف",
       "reports": [
@@ -1872,6 +1944,13 @@
    "t": "2026-11-30T16:22:03.977Z",
    "bazaar": 12207,
    "elhasel": 12360,
+   "official": 4886,
+   "banks": 4534
+  },
+  {
+   "t": "2026-11-30T19:24:20.948Z",
+   "bazaar": 12165,
+   "elhasel": 12250,
    "official": 4886,
    "banks": 4534
   }
