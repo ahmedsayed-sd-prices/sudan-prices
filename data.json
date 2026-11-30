@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T06:34:22.141Z",
+ "generated_at": "2026-11-30T09:18:58.797Z",
  "errors": [],
  "parallel": [
   {
@@ -8,7 +8,7 @@
    "url": "https://bazaar.sd/exchange-rate",
    "sell": 12152,
    "buy": null,
-   "fetched_at": "2026-11-30T06:34:22.141Z",
+   "fetched_at": "2026-11-30T09:18:58.797Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
@@ -17,8 +17,8 @@
    "url": "https://elhasel.com/prices",
    "sell": 12360,
    "buy": 12200,
-   "fetched_at": "2026-11-30T06:34:22.141Z",
-   "note": "آخر سعر عندهم قبل 10 ساعات"
+   "fetched_at": "2026-11-30T09:18:58.797Z",
+   "note": "آخر سعر عندهم قبل 13 ساعة"
   }
  ],
  "official": [
@@ -27,14 +27,14 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   }
  ],
  "cross": [
@@ -43,56 +43,56 @@
    "name": "الريال السعودي",
    "rate": 3296,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3365.46,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 220,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13558.43,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3395.6,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 39086.28,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 31702.06,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1084.44,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T06:34:22.141Z"
+   "fetched_at": "2026-11-30T09:18:58.797Z"
   }
  ],
  "goods": {
@@ -101,79 +101,1742 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-11-30T06:34:22.141Z",
+  "fetched_at": "2026-11-30T09:18:58.797Z",
   "items": [
    {
     "commodity": "Millet",
     "unit": "3.5 KG",
+    "category": "حبوب ودقيق",
+    "month": "2026-10-15",
     "median": 23313,
     "min": 12935,
     "max": 35956,
-    "markets": 13
+    "markets": 13,
+    "prev_median": 16750,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 12935
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 13650
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 14250
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 16000
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 20000
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 20031
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 23313
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 24667
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 27250
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 27438
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 28208
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 32875
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 35956
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 7375
+     },
+     {
+      "month": "2026-06",
+      "median": 8594
+     },
+     {
+      "month": "2026-07",
+      "median": 10656.5
+     },
+     {
+      "month": "2026-08",
+      "median": 11625
+     },
+     {
+      "month": "2026-09",
+      "median": 16750
+     },
+     {
+      "month": "2026-10",
+      "median": 23313
+     }
+    ]
    },
    {
     "commodity": "Sorghum",
     "unit": "3 KG",
+    "category": "حبوب ودقيق",
+    "month": "2026-10-15",
     "median": 17000,
     "min": 9375,
     "max": 25333,
-    "markets": 13
+    "markets": 13,
+    "prev_median": 10636,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 9375
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 9625
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 9688
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 10333
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 10500
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 14625
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 17000
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 17125
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 17625
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 22563
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 22811
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 23219
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 25333
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 4563
+     },
+     {
+      "month": "2026-06",
+      "median": 5547
+     },
+     {
+      "month": "2026-07",
+      "median": 6994
+     },
+     {
+      "month": "2026-08",
+      "median": 7625
+     },
+     {
+      "month": "2026-09",
+      "median": 10636
+     },
+     {
+      "month": "2026-10",
+      "median": 17000
+     }
+    ]
    },
    {
-    "commodity": "Wheat flour",
+    "commodity": "Sorghum (food aid)",
+    "unit": "3 KG",
+    "category": "حبوب ودقيق",
+    "month": "2026-10-15",
+    "median": 11479,
+    "min": 8875,
+    "max": 13625,
+    "markets": 4,
+    "prev_median": 8948.5,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 8875
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 10333
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 12625
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 13625
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 3167
+     },
+     {
+      "month": "2026-06",
+      "median": 3779
+     },
+     {
+      "month": "2026-07",
+      "median": 4411
+     },
+     {
+      "month": "2026-08",
+      "median": 5594
+     },
+     {
+      "month": "2026-09",
+      "median": 8948.5
+     },
+     {
+      "month": "2026-10",
+      "median": 11479
+     }
+    ]
+   },
+   {
+    "commodity": "Meat (beef)",
     "unit": "KG",
-    "median": 6813,
-    "min": 5525,
-    "max": 9975,
-    "markets": 13
+    "category": "لحوم",
+    "month": "2026-10-15",
+    "median": 39000,
+    "min": 8500,
+    "max": 52875,
+    "markets": 13,
+    "prev_median": 40000,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 8500
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 15500
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 18875
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 37625
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 38125
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 39000
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 39000
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 39250
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 41500
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 42250
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 46250
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 48550
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 52875
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 28500
+     },
+     {
+      "month": "2026-06",
+      "median": 33469
+     },
+     {
+      "month": "2026-07",
+      "median": 36500
+     },
+     {
+      "month": "2026-08",
+      "median": 37250
+     },
+     {
+      "month": "2026-09",
+      "median": 40000
+     },
+     {
+      "month": "2026-10",
+      "median": 39000
+     }
+    ]
+   },
+   {
+    "commodity": "Meat (goat)",
+    "unit": "KG",
+    "category": "لحوم",
+    "month": "2026-10-15",
+    "median": 58250,
+    "min": 14500,
+    "max": 75125,
+    "markets": 13,
+    "prev_median": 58750,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 14500
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 23625
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 24375
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 50000
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 51563
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 57250
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 58250
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 60313
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 62563
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 63750
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 66250
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 67813
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 75125
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 39500
+     },
+     {
+      "month": "2026-06",
+      "median": 42750
+     },
+     {
+      "month": "2026-07",
+      "median": 48375
+     },
+     {
+      "month": "2026-08",
+      "median": 51938
+     },
+     {
+      "month": "2026-09",
+      "median": 58750
+     },
+     {
+      "month": "2026-10",
+      "median": 58250
+     }
+    ]
    },
    {
     "commodity": "Milk (powder)",
     "unit": "KG",
-    "median": 59875,
+    "category": "ألبان",
+    "month": "2026-10-15",
+    "median": 59625,
     "min": 31938,
     "max": 65625,
-    "markets": 12
-   },
-   {
-    "commodity": "Salt (iodised)",
-    "unit": "KG",
-    "median": 3900,
-    "min": 1531,
-    "max": 15313,
-    "markets": 13
+    "markets": 12,
+    "prev_median": 47094,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 31938
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 35083
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 46250
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 55000
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 57500
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 59375
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 59875
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 60125
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 61000
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 61325
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 62813
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 65625
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 27125
+     },
+     {
+      "month": "2026-06",
+      "median": 31000
+     },
+     {
+      "month": "2026-07",
+      "median": 35688
+     },
+     {
+      "month": "2026-08",
+      "median": 37250
+     },
+     {
+      "month": "2026-09",
+      "median": 47094
+     },
+     {
+      "month": "2026-10",
+      "median": 59625
+     }
+    ]
    },
    {
     "commodity": "Sugar",
     "unit": "KG",
+    "category": "سكر وملح",
+    "month": "2026-10-15",
     "median": 8563,
     "min": 6000,
     "max": 10250,
-    "markets": 13
+    "markets": 13,
+    "prev_median": 7506,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 6000
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 7250
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 7438
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 7500
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 8250
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 8344
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 8563
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 8594
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 8625
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 8800
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 8925
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 8969
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 10250
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 4083
+     },
+     {
+      "month": "2026-06",
+      "median": 4781.5
+     },
+     {
+      "month": "2026-07",
+      "median": 5045.5
+     },
+     {
+      "month": "2026-08",
+      "median": 5881
+     },
+     {
+      "month": "2026-09",
+      "median": 7506
+     },
+     {
+      "month": "2026-10",
+      "median": 8563
+     }
+    ]
    },
    {
     "commodity": "Oil (vegetable)",
     "unit": "L",
+    "category": "زيوت",
+    "month": "2026-10-15",
     "median": 28250,
     "min": 11344,
     "max": 44656,
-    "markets": 13
+    "markets": 13,
+    "prev_median": 23219,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 11344
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 15563
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 16000
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 19500
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 23000
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 27375
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 28250
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 29625
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 30250
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 30500
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 31650
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 34281
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 44656
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 11000
+     },
+     {
+      "month": "2026-06",
+      "median": 12869
+     },
+     {
+      "month": "2026-07",
+      "median": 15656.5
+     },
+     {
+      "month": "2026-08",
+      "median": 18083
+     },
+     {
+      "month": "2026-09",
+      "median": 23219
+     },
+     {
+      "month": "2026-10",
+      "median": 28250
+     }
+    ]
    },
    {
     "commodity": "Onions",
     "unit": "KG",
+    "category": "خضروات",
+    "month": "2026-10-15",
     "median": 4291,
     "min": 1269,
     "max": 10031,
-    "markets": 13
+    "markets": 13,
+    "prev_median": 3625,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 1269
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 2500
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 2681
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 3000
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 3125
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 3338
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 4291
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 5100
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 5188
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 5600
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 6188
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 9775
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 10031
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 1445
+     },
+     {
+      "month": "2026-06",
+      "median": 1886
+     },
+     {
+      "month": "2026-07",
+      "median": 2300
+     },
+     {
+      "month": "2026-08",
+      "median": 2750
+     },
+     {
+      "month": "2026-09",
+      "median": 3625
+     },
+     {
+      "month": "2026-10",
+      "median": 4291
+     }
+    ]
    },
    {
     "commodity": "Tomatoes (dried)",
     "unit": "KG",
-    "median": 23250,
+    "category": "خضروات",
+    "month": "2026-10-15",
+    "median": 21469,
     "min": 12425,
     "max": 33975,
-    "markets": 12
+    "markets": 12,
+    "prev_median": 19578,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 12425
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 14000
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 15000
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 18650
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 19250
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 19688
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 23250
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 23750
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 25000
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 25688
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 33063
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 33975
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 12000
+     },
+     {
+      "month": "2026-06",
+      "median": 13395
+     },
+     {
+      "month": "2026-07",
+      "median": 14719
+     },
+     {
+      "month": "2026-08",
+      "median": 16364.5
+     },
+     {
+      "month": "2026-09",
+      "median": 19578
+     },
+     {
+      "month": "2026-10",
+      "median": 21469
+     }
+    ]
+   },
+   {
+    "commodity": "Salt (iodised)",
+    "unit": "KG",
+    "category": "سكر وملح",
+    "month": "2026-10-15",
+    "median": 3900,
+    "min": 1531,
+    "max": 15313,
+    "markets": 13,
+    "prev_median": 2875,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 1531
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 1875
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 2000
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 2000
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 3281
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 3750
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 3900
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 4625
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 6456
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 6750
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 9000
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 9406
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 15313
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 1909.5
+     },
+     {
+      "month": "2026-06",
+      "median": 1937.5
+     },
+     {
+      "month": "2026-07",
+      "median": 1931.5
+     },
+     {
+      "month": "2026-08",
+      "median": 2188
+     },
+     {
+      "month": "2026-09",
+      "median": 2875
+     },
+     {
+      "month": "2026-10",
+      "median": 3900
+     }
+    ]
+   },
+   {
+    "commodity": "Beans (fava, egyptian)",
+    "unit": "KG",
+    "category": "بقوليات",
+    "month": "2026-10-15",
+    "median": 15000,
+    "min": 7656,
+    "max": 20375,
+    "markets": 13,
+    "prev_median": 11991,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 7656
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 9250
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 9444
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 13688
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 14000
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 14938
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 15000
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 15000
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 15175
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 16100
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 16906
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 17000
+     },
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 20375
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 7875
+     },
+     {
+      "month": "2026-06",
+      "median": 8153
+     },
+     {
+      "month": "2026-07",
+      "median": 9031
+     },
+     {
+      "month": "2026-08",
+      "median": 10625
+     },
+     {
+      "month": "2026-09",
+      "median": 11991
+     },
+     {
+      "month": "2026-10",
+      "median": 15000
+     }
+    ]
+   },
+   {
+    "commodity": "Wheat flour",
+    "unit": "KG",
+    "category": "حبوب ودقيق",
+    "month": "2026-10-15",
+    "median": 6813,
+    "min": 5525,
+    "max": 9975,
+    "markets": 13,
+    "prev_median": 5375,
+    "prev_month": "2026-09",
+    "by_market": [
+     {
+      "market": "Kadugli",
+      "state": "South Kordofan",
+      "price": 5525
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 6319
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 6375
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 6394
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 6688
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 6781
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 6813
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 6875
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 7125
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 7500
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 8000
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 8269
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 9975
+     }
+    ],
+    "history": [
+     {
+      "month": "2026-05",
+      "median": 3378
+     },
+     {
+      "month": "2026-06",
+      "median": 3687.5
+     },
+     {
+      "month": "2026-07",
+      "median": 4312.5
+     },
+     {
+      "month": "2026-08",
+      "median": 3756.5
+     },
+     {
+      "month": "2026-09",
+      "median": 5375
+     },
+     {
+      "month": "2026-10",
+      "median": 6813
+     }
+    ]
+   }
+  ]
+ },
+ "reports": {
+  "source": "الحاصل، نقلاً عن التقارير الأصلية",
+  "url": "https://elhasel.com/prices",
+  "fetched_at": "2026-11-30T09:18:58.797Z",
+  "items": [
+   {
+    "name": "البنزين",
+    "category": "وقود وغاز",
+    "groups": [
+     {
+      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/570915",
+        "price_text": "بيع 51,000",
+        "date_text": "26 نوفمبر في 10:41 ص",
+        "quote": "فيما بلغ سعر البنزين 51 ألف جنيه في محطات الوقود بالخرطوم"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق كتم، للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1879228",
+        "price_text": "بيع 90,000",
+        "date_text": "24 نوفمبر في 4:31 م",
+        "quote": "بلغ سعر جالون البنزين 90 ألف جنيه"
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d9%83%d8%a8%d9%8a%d8%b1-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d9%81%d9%8a-%d9%83%d8%aa%d9%85-%d8%a8%d8%b4%d9%85%d8%a7%d9%84",
+        "price_text": "بيع 90,000",
+        "date_text": "24 نوفمبر في 12:10 م",
+        "quote": "بلغ سعر جالون البنزين 90 ألف جنيه"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "الجازولين",
+    "category": "وقود وغاز",
+    "groups": [
+     {
+      "context": "سعر السوق للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/570915",
+        "price_text": "بيع 49,000",
+        "date_text": "26 نوفمبر في 10:41 ص",
+        "quote": "ووصل سعر جالون الديزل إلى 49 ألف جنيه في بعض الولايات"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق لـ 4",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "alaraby.co.uk",
+        "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1",
+        "price_text": "350,000 – 400,000",
+        "date_text": "23 نوفمبر في 11:13 م",
+        "quote": "سعر عبوة الجازولين (التي تضم 4 غالونات) في السوق السوداء يتراوح بين 350 ألفاً و400 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق كتم، للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1879228",
+        "price_text": "بيع 70,000",
+        "date_text": "24 نوفمبر في 4:31 م",
+        "quote": "والجازولين 70 ألف جنيه"
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d9%83%d8%a8%d9%8a%d8%b1-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d9%81%d9%8a-%d9%83%d8%aa%d9%85-%d8%a8%d8%b4%d9%85%d8%a7%d9%84",
+        "price_text": "بيع 70,000",
+        "date_text": "24 نوفمبر في 12:10 م",
+        "quote": "جالون الجازولين 70 ألف جنيه"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "غاز الطبخ",
+    "category": "وقود وغاز",
+    "groups": [
+     {
+      "context": "السعر المعلن للأسطوانة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "alaraby.co.uk",
+        "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1",
+        "price_text": "بيع 216,000",
+        "date_text": "23 نوفمبر في 11:13 م",
+        "quote": "عقب صدور قرارات رسمية تحدد سعر الأسطوانة بـ 216 ألف جنيه"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "الخبز",
+    "category": "خبز وسلع",
+    "groups": [
+     {
+      "context": "السعر المعلن للقطعة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181254/",
+        "price_text": "بيع 250",
+        "date_text": "28 نوفمبر في 6:54 م",
+        "quote": "الإبقاء على سعر قطعة الخبز عند 250 جنيهًا"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق للقطعة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "sudanile.com",
+        "url": "https://sudanile.com/%d8%a3%d9%88-%d9%82%d9%84-%d8%b3%d8%aa%d9%85%d8%a6%d8%a9-%d9%88%d8%b3%d8%a8%d8%b9%d8%a9-%d9%88%d8%b3%d8%aa%d9%8a%d9%86-%d8%ac%d9%86%d9%8a%d9%87%d8%a7%d9%8b-%d9%87%d8%b0%d8%a7-%d9%87%d9%88-%d8%b3%d8%b9/",
+        "price_text": "بيع 666.6",
+        "date_text": "27 نوفمبر في 5:21 ص",
+        "quote": "666.6 جنيه لقطعة الخبز!"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، للقطعة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "algomhor.com",
+        "url": "https://www.algomhor.com/517252",
+        "price_text": "بيع 700",
+        "date_text": "24 نوفمبر في 1:00 م",
+        "quote": "قطعة الخبز بـ700 جنيه.. الجوع يطارد طالبات السودان داخل الفصول الدراسية"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق كتم، للقطعة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1879228",
+        "price_text": "بيع 500",
+        "date_text": "24 نوفمبر في 4:31 م",
+        "quote": "كما ارتفع سعر الرغيفة من 400 إلى 500 جنيه"
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d9%83%d8%a8%d9%8a%d8%b1-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d9%81%d9%8a-%d9%83%d8%aa%d9%85-%d8%a8%d8%b4%d9%85%d8%a7%d9%84",
+        "price_text": "بيع 500",
+        "date_text": "24 نوفمبر في 12:10 م",
+        "quote": "فيما ارتفع سعر الرغيفة (الخبز) من 400 جنيه إلى 500 جنيه"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "الدقيق",
+    "category": "خبز وسلع",
+    "groups": [
+     {
+      "context": "سعر السوق لـ 50",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "سودان تربيون",
+        "url": "https://sudantribune.net/article/321797",
+        "price_text": "بيع 430,000",
+        "date_text": "29 نوفمبر في 10:30 م",
+        "quote": "إذ حُدد سعر الجوال زنة 50 كيلوغراماً بـ430 ألف جنيه، مقارنة بنحو 427 ألف جنيه،"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق للجوال",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572039",
+        "price_text": "بيع 430,000",
+        "date_text": "29 نوفمبر في 6:14 م",
+        "quote": "حيث حددت سعر جوال الدقيق زنة 50 كيلوغراما بـ430 ألف جنيه"
+       },
+       {
+        "source": "alaraby.co.uk",
+        "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1",
+        "price_text": "بيع 210,000",
+        "date_text": "23 نوفمبر في 11:13 م",
+        "quote": "فيما سجل جوال الدقيق زنة 25 كيلوغراماً 210 آلاف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، لـ 50",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1881953",
+        "price_text": "بيع 430,000",
+        "date_text": "29 نوفمبر في 7:47 م",
+        "quote": "وحددت تكلفة جوال الدقيق زنة 50 كيلوغراماً عند 430,000 جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، لـ 25",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1881953",
+        "price_text": "214,000 – 223,000",
+        "date_text": "29 نوفمبر في 7:47 م",
+        "quote": "وتراوحت أسعار العبوات زنة 25 كيلوغراماً بين 214,000 و223,000 جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الدويم، للجوال",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/571533",
+        "price_text": "بيع 340,000",
+        "date_text": "28 نوفمبر في 2:55 ص",
+        "quote": "قفزت أسعار دقيق المخابز بمدينة الدويم بولاية النيل الأبيض من 250 ألف جنيه إلى 340 ألف جنيه للجوال"
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%82%d9%8a%d9%82-%d8%a8%d8%a7%d9%84%d8%af%d9%88%d9%8a%d9%85-%d9%85%d9%86-250-340-%d8%a3%d9%84%d9%81-%d8%ac",
+        "price_text": "250,000 – 340,000",
+        "date_text": "28 نوفمبر في 2:05 ص",
+        "quote": "قفزت أسعار دقيق المخابز بمدينة الدويم بولاية النيل الأبيض من 250 ألف جنيه إلى 340 ألف جنيه للجوال، بزيادة بلغت 90 ألف جنيه، أي ما يعادل 36%، وسط مخاوف من انعكاس الزيادة على أسعار الخبز وأحجام الأرغفة، وتفاقم الأوضاع المعيشية للمواطنين."
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الدويم، للكيلو",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/571533",
+        "price_text": "بيع 14,000",
+        "date_text": "28 نوفمبر في 2:55 ص",
+        "quote": "عن ارتفاع سعر كيلو الدقيق إلى 14 ألف جنيه"
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%82%d9%8a%d9%82-%d8%a8%d8%a7%d9%84%d8%af%d9%88%d9%8a%d9%85-%d9%85%d9%86-250-340-%d8%a3%d9%84%d9%81-%d8%ac",
+        "price_text": "بيع 14,000",
+        "date_text": "28 نوفمبر في 2:05 ص",
+        "quote": "إذ كشفت المواطنة أميمة عبد الرحمن عن ارتفاع سعر كيلو الدقيق إلى 14 ألف جنيه، مشيرة إلى أن الزيادات طالت مختلف أنواع الدقيق، الأمر الذي يزيد من الأعباء المعيشية على المواطنين، وعبرت عن معاناتها بالقول: \"والله غلبنا النسوي\" ."
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق كتم، للجوال",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1879228",
+        "price_text": "بيع 170,000",
+        "date_text": "24 نوفمبر في 4:31 م",
+        "quote": "وجوال الدقيق بوزن 25 كيلوغراماً 170 ألف جنيه."
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d9%83%d8%a8%d9%8a%d8%b1-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d9%81%d9%8a-%d9%83%d8%aa%d9%85-%d8%a8%d8%b4%d9%85%d8%a7%d9%84",
+        "price_text": "بيع 170,000",
+        "date_text": "24 نوفمبر في 12:10 م",
+        "quote": "جوال الدقيق (25 كيلوغراماً) إلى 170 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق نيالا، للجوال",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1881817",
+        "price_text": "بيع 175,000",
+        "date_text": "29 نوفمبر في 6:52 م",
+        "quote": "سجل جوال الدقيق، بوزن 25 كيلوغراماً، 175,000 جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق نيالا، لـ 25",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "دارفور24",
+        "url": "https://darfur24.com/2026/11/29/%d8%b1%d9%83%d9%88%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d9%86%d9%8a%d8%a7%d9%84%d8%a7-%d9%85%d8%b9-%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3/",
+        "price_text": "بيع 175,000",
+        "date_text": "29 نوفمبر في 11:55 ص",
+        "quote": "والدقيق زنة 25 كيلوغرامًا 175 ألفًا"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "السكر",
+    "category": "خبز وسلع",
+    "groups": [
+     {
+      "context": "سعر السوق للجوال",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "alaraby.co.uk",
+        "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1",
+        "price_text": "بيع 460,000",
+        "date_text": "23 نوفمبر في 11:13 م",
+        "quote": "بلغ سعر جوال السكر زنة 50 كيلوغراماً نحو 460 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1880487",
+        "price_text": "بيع 460,000",
+        "date_text": "26 نوفمبر في 5:15 م",
+        "quote": "سجل السكر 460.000 جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق كتم، للجوال",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1879228",
+        "price_text": "بيع 400,000",
+        "date_text": "24 نوفمبر في 4:31 م",
+        "quote": "بلغ سعر جوال السكر 400 ألف جنيه سوداني"
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d9%83%d8%a8%d9%8a%d8%b1-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d9%81%d9%8a-%d9%83%d8%aa%d9%85-%d8%a8%d8%b4%d9%85%d8%a7%d9%84",
+        "price_text": "بيع 400,000",
+        "date_text": "24 نوفمبر في 12:10 م",
+        "quote": "سعر جوال السكر ارتفع إلى 400 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق نيالا، للجوال",
+      "status": "مؤكد: مصدران مستقلان",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1881817",
+        "price_text": "بيع 470,000",
+        "date_text": "29 نوفمبر في 6:52 م",
+        "quote": "وبلغ سعر جوال السكر نحو 470,000 جنيه نقداً"
+       },
+       {
+        "source": "دارفور24",
+        "url": "https://darfur24.com/2026/11/29/%d8%b1%d9%83%d9%88%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d9%86%d9%8a%d8%a7%d9%84%d8%a7-%d9%85%d8%b9-%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3/",
+        "price_text": "بيع 470,000",
+        "date_text": "29 نوفمبر في 11:55 ص",
+        "quote": "سجّل جوال السكر نحو 470 ألف جنيه نقدًا"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق نيالا، الوحدة غير مذكورة في المصدر",
+      "status": "مؤكد: مصدران مستقلان",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1881817",
+        "price_text": "بيع 700,000",
+        "date_text": "29 نوفمبر في 6:52 م",
+        "quote": "مقابل 700,000 جنيه عبر «بنكك»"
+       },
+       {
+        "source": "دارفور24",
+        "url": "https://darfur24.com/2026/11/29/%d8%b1%d9%83%d9%88%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d9%88%d8%a7%d9%82-%d9%86%d9%8a%d8%a7%d9%84%d8%a7-%d9%85%d8%b9-%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3/",
+        "price_text": "بيع 700,000",
+        "date_text": "29 نوفمبر في 11:55 ص",
+        "quote": "و700 ألف عبر تطبيق «بنكك»"
+       }
+      ]
+     }
+    ]
    }
   ]
  }
