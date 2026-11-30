@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-11-30T13:40:54.012Z",
+ "generated_at": "2026-11-30T16:22:03.977Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12155,
+   "sell": 12207,
    "buy": null,
-   "fetched_at": "2026-11-30T13:40:54.012Z",
+   "fetched_at": "2026-11-30T16:22:03.977Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
@@ -17,8 +17,8 @@
    "url": "https://elhasel.com/prices",
    "sell": 12360,
    "buy": 12200,
-   "fetched_at": "2026-11-30T13:40:54.012Z",
-   "note": "آخر سعر عندهم قبل 17 ساعة"
+   "fetched_at": "2026-11-30T16:22:03.977Z",
+   "note": "آخر سعر عندهم قبل ساعتين الدولار"
   }
  ],
  "official": [
@@ -27,14 +27,14 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   }
  ],
  "cross": [
@@ -43,56 +43,56 @@
    "name": "الريال السعودي",
    "rate": 3296,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3365.46,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 220,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13558.43,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3395.6,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 39086.28,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 31702.06,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1084.44,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-11-30T13:40:54.012Z"
+   "fetched_at": "2026-11-30T16:22:03.977Z"
   }
  ],
  "goods": {
@@ -101,7 +101,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-11-30T13:40:54.012Z",
+  "fetched_at": "2026-11-30T16:22:03.977Z",
   "items": [
    {
     "commodity": "Millet",
@@ -1418,7 +1418,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-11-30T13:40:54.012Z",
+  "fetched_at": "2026-11-30T16:22:03.977Z",
   "items": [
    {
     "name": "البنزين",
@@ -1454,6 +1454,19 @@
         "price_text": "بيع 90,000",
         "date_text": "24 نوفمبر في 12:10 م",
         "quote": "بلغ سعر جالون البنزين 90 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق كوستي، للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d8%aa%d8%ae%d9%86%d9%82-%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d9%88%d8%aa%d8%b9%d8%b7%d9%84-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5%d9%84%d8%a7",
+        "price_text": "120 – 150,000",
+        "date_text": "30 نوفمبر في 4:00 م",
+        "quote": "حيث تراوح سعر الجالون بين 120 و150 ألف جنيه"
        }
       ]
      }
@@ -1851,6 +1864,13 @@
   {
    "t": "2026-11-30T13:40:54.012Z",
    "bazaar": 12155,
+   "elhasel": 12360,
+   "official": 4886,
+   "banks": 4534
+  },
+  {
+   "t": "2026-11-30T16:22:03.977Z",
+   "bazaar": 12207,
    "elhasel": 12360,
    "official": 4886,
    "banks": 4534
