@@ -1,0 +1,18 @@
+{
+ "web": {
+  "version": "2026.11.30",
+  "released": "2026-11-30",
+  "changelog_ar": [
+   "النسخة الأولى: أسعار الدولار والعملات والذهب والسلع مع المصدر ووقت كل رقم",
+   "تحديث تلقائي للأسعار كل 3 ساعات"
+  ]
+ },
+ "apk": {
+  "code": 2,
+  "version": "1.1",
+  "url": "https://ahmedsayed-sd-prices.github.io/sudan-prices/app/asaar-alyoum.apk",
+  "changelog_ar": [
+   "إشعار داخل التطبيق عند وجود تحديث"
+  ]
+ }
+}
