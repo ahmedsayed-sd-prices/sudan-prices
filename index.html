@@ -12,12 +12,13 @@ h2{margin:0 0 8px;font-size:17px;color:#0b5d3b}h3{margin:10px 0 4px;font-size:14
 .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #eee;align-items:flex-start}.row:first-of-type{border-top:0}
 .big{font-size:22px;font-weight:700;white-space:nowrap}.meta{font-size:12px;color:#666}.meta a{color:#0b5d3b}
 .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#e6f2ec;color:#0b5d3b;margin-inline-start:4px}.tag.o{background:#fdf0d8;color:#8a5a00}.tag.c{background:#e8eefc;color:#2a4a9a}
-#banner{display:none;background:#fff3cd;color:#664d03;padding:8px 14px;font-size:13px}
+#upd{display:none;background:#e6f2ec;color:#0b3d27;padding:10px 14px;font-size:14px;border-bottom:1px solid #b9dcc9}#upd ul{margin:4px 18px 6px;padding:0}#upd button{margin-inline-end:6px}#banner{display:none;background:#fff3cd;color:#664d03;padding:8px 14px;font-size:13px}
 .note{font-size:12px;color:#555;margin-top:6px}footer{font-size:12px;color:#666;padding:4px 14px 24px;text-align:center}
 button{font:inherit;background:#0b5d3b;color:#fff;border:0;border-radius:8px;padding:6px 12px}
 .n{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 </style></head><body>
 <header><h1>أسعار اليوم - السودان</h1><p>الدولار والعملات والذهب وأهم السلع. كل رقم معه المصدر والوقت.</p></header>
+<div id="upd"></div>
 <div id="banner"></div>
 <main id="app"><section>جاري التحميل...</section></main>
 <footer><button id="r">تحديث</button><p>معلومات للاطلاع فقط وليست عرض بيع أو شراء. الأسعار تختلف بين المدن والتجار.</p></footer>
@@ -61,5 +62,20 @@ function render(){
 }
 async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
+
+/* updates: version.json is the update manifest. WV = version of this loaded code. */
+const WV='2026.11.30',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+async function checkUpdate(){
+ try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
+  const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  let html='';
+  if(m.web.version!==WV){html=`<b>يوجد تحديث جديد</b>${li(m.web.changelog_ar)}<button id="u1">حدّث الآن</button>`;box.innerHTML=html;box.style.display='block';
+   $('#u1').onclick=async()=>{try{for(const k of await caches.keys())await caches.delete(k);const r=await navigator.serviceWorker.getRegistrations();for(const x of r)await x.unregister()}catch(e){}location.reload()};return}
+  if(NATIVE&&m.apk&&m.apk.code>NATIVE){html=`<b>تحديث للتطبيق (${esc(m.apk.version)})</b>${li(m.apk.changelog_ar)}<button id="u2">تحميل التحديث</button><div class="meta">أندرويد لا يسمح بالتثبيت الصامت: بعد التحميل اضغط على الملف ثم "تثبيت".</div>`;box.innerHTML=html;box.style.display='block';$('#u2').onclick=()=>{location.href=m.apk.url};return}
+  if(seen&&seen!==WV){box.innerHTML=`<b>تم التحديث</b>${li(m.web.changelog_ar)}<button id="u3">تمام</button>`;box.style.display='block';$('#u3').onclick=()=>{box.style.display='none'}}
+  localStorage.setItem('seenVersion',WV);
+ }catch(e){}
+}
+checkUpdate();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
