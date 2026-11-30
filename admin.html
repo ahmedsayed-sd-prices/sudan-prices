@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحديث الأسعار</title>
+<style>body{font-family:system-ui,Tahoma;margin:12px;max-width:640px}input{width:100%;padding:6px;margin:2px 0 8px}fieldset{margin-bottom:12px}button{padding:8px 14px}</style></head><body>
+<h2>تحديث يدوي للدولار الموازي</h2><p>أدخل الرقم كما نُشر في مصدر معروف مع رابطه. بعد التنزيل استبدل ملف data.json في الموقع.</p>
+<div id="f"></div><button onclick="add()">+ مصدر</button> <button onclick="dl()">تنزيل data.json</button>
+<script>
+let d;fetch('data.json').then(r=>r.json()).then(j=>{d=j;draw()});
+function draw(){f.innerHTML=d.parallel.map((x,i)=>`<fieldset><label>الاسم<input value="${x.name}" onchange="d.parallel[${i}].name=this.value"></label><label>سعر البيع<input type="number" value="${x.sell}" onchange="d.parallel[${i}].sell=+this.value;d.parallel[${i}].fetched_at=new Date().toISOString()"></label><label>رابط المصدر<input value="${x.url}" onchange="d.parallel[${i}].url=this.value"></label></fieldset>`).join('')}
+function add(){d.parallel.push({id:'m'+Date.now(),name:'',url:'https://',sell:0,buy:null,fetched_at:new Date().toISOString(),note:'إدخال يدوي'});draw()}
+function dl(){d.generated_at=new Date().toISOString();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download='data.json';a.click()}
+</script></body></html>
