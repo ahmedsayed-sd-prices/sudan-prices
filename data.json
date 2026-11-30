@@ -1,0 +1,180 @@
+{
+ "generated_at": "2026-11-30T06:34:22.141Z",
+ "errors": [],
+ "parallel": [
+  {
+   "id": "bazaar",
+   "name": "بازار (السوق الموازي)",
+   "url": "https://bazaar.sd/exchange-rate",
+   "sell": 12152,
+   "buy": null,
+   "fetched_at": "2026-11-30T06:34:22.141Z",
+   "note": "يتحدث كل 5 دقائق حسب الموقع"
+  },
+  {
+   "id": "elhasel",
+   "name": "الحاصل (تقرير مجمّع)",
+   "url": "https://elhasel.com/prices",
+   "sell": 12360,
+   "buy": 12200,
+   "fetched_at": "2026-11-30T06:34:22.141Z",
+   "note": "آخر سعر عندهم قبل 10 ساعات"
+  }
+ ],
+ "official": [
+  {
+   "id": "cbos-quoted",
+   "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
+   "url": "https://elhasel.com/prices",
+   "rate": 4886,
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  },
+  {
+   "id": "banks-median",
+   "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
+   "url": "https://elhasel.com/prices",
+   "rate": 4534,
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  }
+ ],
+ "cross": [
+  {
+   "code": "SAR",
+   "name": "الريال السعودي",
+   "rate": 3296,
+   "url": "https://elhasel.com/prices",
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  },
+  {
+   "code": "AED",
+   "name": "الدرهم الإماراتي",
+   "rate": 3365.46,
+   "url": "https://elhasel.com/prices",
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  },
+  {
+   "code": "EGP",
+   "name": "الجنيه المصري",
+   "rate": 220,
+   "url": "https://elhasel.com/prices",
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  },
+  {
+   "code": "EUR",
+   "name": "اليورو",
+   "rate": 13558.43,
+   "url": "https://elhasel.com/prices",
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  },
+  {
+   "code": "QAR",
+   "name": "الريال القطري",
+   "rate": 3395.6,
+   "url": "https://elhasel.com/prices",
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  },
+  {
+   "code": "KWD",
+   "name": "الدينار الكويتي",
+   "rate": 39086.28,
+   "url": "https://elhasel.com/prices",
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  },
+  {
+   "code": "OMR",
+   "name": "الريال العماني",
+   "rate": 31702.06,
+   "url": "https://elhasel.com/prices",
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  },
+  {
+   "code": "LYD",
+   "name": "الدينار الليبي",
+   "rate": 1084.44,
+   "url": "https://elhasel.com/prices",
+   "fetched_at": "2026-11-30T06:34:22.141Z"
+  }
+ ],
+ "goods": {
+  "source": "برنامج الأغذية العالمي (WFP) عبر HDX",
+  "url": "https://data.humdata.org/dataset/wfp-food-prices-for-sudan",
+  "month": "2026-10-15",
+  "dataset_modified": "2026-11-15T09:05:18.412229",
+  "license": "CC BY-IGO",
+  "fetched_at": "2026-11-30T06:34:22.141Z",
+  "items": [
+   {
+    "commodity": "Millet",
+    "unit": "3.5 KG",
+    "median": 23313,
+    "min": 12935,
+    "max": 35956,
+    "markets": 13
+   },
+   {
+    "commodity": "Sorghum",
+    "unit": "3 KG",
+    "median": 17000,
+    "min": 9375,
+    "max": 25333,
+    "markets": 13
+   },
+   {
+    "commodity": "Wheat flour",
+    "unit": "KG",
+    "median": 6813,
+    "min": 5525,
+    "max": 9975,
+    "markets": 13
+   },
+   {
+    "commodity": "Milk (powder)",
+    "unit": "KG",
+    "median": 59875,
+    "min": 31938,
+    "max": 65625,
+    "markets": 12
+   },
+   {
+    "commodity": "Salt (iodised)",
+    "unit": "KG",
+    "median": 3900,
+    "min": 1531,
+    "max": 15313,
+    "markets": 13
+   },
+   {
+    "commodity": "Sugar",
+    "unit": "KG",
+    "median": 8563,
+    "min": 6000,
+    "max": 10250,
+    "markets": 13
+   },
+   {
+    "commodity": "Oil (vegetable)",
+    "unit": "L",
+    "median": 28250,
+    "min": 11344,
+    "max": 44656,
+    "markets": 13
+   },
+   {
+    "commodity": "Onions",
+    "unit": "KG",
+    "median": 4291,
+    "min": 1269,
+    "max": 10031,
+    "markets": 13
+   },
+   {
+    "commodity": "Tomatoes (dried)",
+    "unit": "KG",
+    "median": 23250,
+    "min": 12425,
+    "max": 33975,
+    "markets": 12
+   }
+  ]
+ }
+}
