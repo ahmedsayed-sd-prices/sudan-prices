@@ -93,5 +93,16 @@ try {
   data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items };
 } catch(e) { data.reports = old.reports || null; data.errors.push('reports: ' + e.message); }
 
+// Rate history: one point per run, only from values read in this run (no backfill, nothing invented).
+{
+  const h = Array.isArray(old.history) ? old.history.slice() : [];
+  const bz = data.parallel.find((x) => x.id === 'bazaar'), eh = data.parallel.find((x) => x.id === 'elhasel');
+  const of = data.official.find((x) => x.id === 'cbos-quoted'), bm = data.official.find((x) => x.id === 'banks-median');
+  const pt = { t: now, bazaar: bz && bz.fetched_at === now ? bz.sell : null, elhasel: eh && eh.fetched_at === now ? eh.sell : null, official: of && of.fetched_at === now ? of.rate : null, banks: bm && bm.fetched_at === now ? bm.rate : null };
+  const last = h[h.length - 1];
+  if (pt.bazaar || pt.elhasel) { if (!last || Date.parse(now) - Date.parse(last.t) > 20 * 60 * 1000) h.push(pt); }
+  data.history = h.slice(-700);
+}
+
 fs.writeFileSync(OUT, JSON.stringify(data, null, 1));
 console.log(JSON.stringify({ errors: data.errors, parallel: data.parallel, official: data.official, cross: data.cross, goodsMonth: data.goods?.month, n: data.goods?.items.length }, null, 1));
