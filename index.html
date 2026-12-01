@@ -150,12 +150,16 @@ const gcOut=(gk,p)=>{const g=Number(gcalc.g)||0;return `<div class="meta n">با
 const chgPct=i=>i.prev_median?(i.median-i.prev_median)/i.prev_median*100:null;
 const priceOf=i=>{if(!mkSel)return null;const m=i.by_market.find(z=>z.market===mkSel);return m?m.price:null};
 function goodRow(i,showCat){
- const ar=GOODS[i.commodity]||i.commodity,pm=priceOf(i),c=chgPct(i);let ch='';
- if(c!==null)ch=` <span class="${c>0.5?'up':c<-0.5?'down':'meta'} n">${c>0?'+':''}${fmt(c,1)}٪</span> <span class="meta">عن ${esc(i.prev_month)} (الوسيط)</span>`;
+ const ar=GOODS[i.commodity]||i.commodity,pm=priceOf(i);let ch='';
+ const mh=mkSel&&i.market_history?i.market_history[mkSel]:null;
+ let c=chgPct(i),cLbl=i.prev_month+' (الوسيط الوطني)';
+ if(pm!==null&&mh&&mh.length>1){const pv=mh[mh.length-2];c=(pm-pv.price)/pv.price*100;cLbl=pv.month+' في سوقك'}
+ if(c!==null&&isFinite(c))ch=` <span class="${c>0.5?'up':c<-0.5?'down':'meta'} n">${c>0?'+':''}${fmt(c,1)}٪</span> <span class="meta">عن ${esc(cLbl)}</span>`;
  let mt='';if(mkSel)mt=pm!==null?`<span class="tag">سوق ${esc(MKT[mkSel]||mkSel)}</span> الوسيط <span class="n">${fmt(i.median)}</span> · `:`<span class="tag s">لا يوجد في سوقك - الوسيط</span> `;
  const mk=i.by_market.map(m=>`<div class="mk" ${m.market===mkSel?'style="font-weight:700"':''}><span>${esc(MKT[m.market]||m.market)} <span class="meta">${esc(ST[m.state]||m.state)}</span></span><span class="n">${fmt(m.price)}</span></div>`).join('');
- const hs=spark((i.history||[]).map(x=>({l:x.month,v:x.median})),v=>fmt(v));
- return row('good:'+i.commodity,ar+' '+i.category+' '+i.commodity+' '+(SYN[i.commodity]||''),`<b>${esc(ar)}</b> <span class="meta">/ ${esc(UNIT[i.unit]||i.unit)}${showCat?' · '+esc(i.category):''}</span><div class="meta">${mt}أقل <span class="n">${fmt(i.min)}</span> · أعلى <span class="n">${fmt(i.max)}</span> · ${i.markets} سوق${ch}</div>${hs?`<details><summary>تغيّر السعر (آخر ${i.history.length} أشهر)</summary>${hs}</details>`:''}<details><summary>السعر في كل سوق (${i.markets})</summary>${mk}</details>`,fmt(pm!==null?pm:i.median));
+ const hh=(mh&&mh.length>1)?mh:(i.history||[]);
+ const hs=spark(hh.map(x=>({l:x.month,v:x.median!==undefined?x.median:x.price})),v=>fmt(v));
+ return row('good:'+i.commodity,ar+' '+i.category+' '+i.commodity+' '+(SYN[i.commodity]||''),`<b>${esc(ar)}</b> <span class="meta">/ ${esc(UNIT[i.unit]||i.unit)}${showCat?' · '+esc(i.category):''}</span><div class="meta">${mt}أقل <span class="n">${fmt(i.min)}</span> · أعلى <span class="n">${fmt(i.max)}</span> · ${i.markets} سوق${ch}</div>${hs?`<details><summary>تغيّر السعر الشهري${hh===mh?' في '+esc(MKT[mkSel]||mkSel):''}</summary>${hs}</details>`:''}<details><summary>السعر في كل سوق (${i.markets})</summary>${mk}</details>`,fmt(pm!==null?pm:i.median));
 }
 function goodsSection(){
  const g=data.goods;if(!g)return '';
@@ -292,7 +296,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.11.30.4',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.01.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
