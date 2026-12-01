@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-01T11:29:09.795Z",
+ "generated_at": "2026-12-01T14:24:30.134Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12150,
+   "sell": 12148,
    "buy": null,
-   "fetched_at": "2026-12-01T11:29:09.795Z",
+   "fetched_at": "2026-12-01T14:24:30.134Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 12265,
+   "sell": 12250,
    "buy": 11735,
-   "fetched_at": "2026-12-01T11:29:09.795Z",
-   "note": "آخر سعر عندهم قبل 3 ساعات"
+   "fetched_at": "2026-12-01T14:24:30.134Z",
+   "note": "آخر سعر عندهم قبل 26 دقيقة"
   }
  ],
  "official": [
@@ -27,14 +27,14 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   }
  ],
  "cross": [
@@ -43,56 +43,56 @@
    "name": "الريال السعودي",
    "rate": 3120,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3305,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 219,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13285,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3260,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38905,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30633,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1095,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T11:29:09.795Z"
+   "fetched_at": "2026-12-01T14:24:30.134Z"
   }
  ],
  "goods": {
@@ -101,7 +101,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-01T11:29:09.795Z",
+  "fetched_at": "2026-12-01T14:24:30.134Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5460,22 +5460,87 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-01T11:29:09.795Z",
+  "fetched_at": "2026-12-01T14:24:30.134Z",
   "items": [
    {
     "name": "البنزين",
     "category": "وقود وغاز",
     "groups": [
      {
+      "context": "السعر المعلن للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572669",
+        "price_text": "بيع 16,999",
+        "date_text": "1 ديسمبر في 2:02 م",
+        "quote": "سعر لتر البنزين في الولاية الشمالية وصل إلى 16,999 جنيهًا"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572669",
+        "price_text": "بيع 76,495",
+        "date_text": "1 ديسمبر في 2:02 م",
+        "quote": "ليرتفع سعر الجالون إلى نحو 76,495 جنيهًا"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن بورتسودان، للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572669",
+        "price_text": "بيع 14,644",
+        "date_text": "1 ديسمبر في 2:02 م",
+        "quote": "وصل سعر لتر البنزين إلى 14,644 جنيهًا"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن بورتسودان، للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572669",
+        "price_text": "بيع 65,898",
+        "date_text": "1 ديسمبر في 2:02 م",
+        "quote": "ليرتفع سعر الجالون إلى نحو 65,898 جنيهًا"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882954",
+        "price_text": "بيع 16,999",
+        "date_text": "1 ديسمبر في 3:58 م",
+        "quote": "سعر اللتر في الولاية الشمالية بلغ 16,999 جنيهاً"
+       }
+      ]
+     },
+     {
       "context": "سعر السوق للجالون",
       "status": "تقرير واحد",
       "reports": [
        {
         "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1882568",
-        "price_text": "بيع 65,000",
-        "date_text": "30 نوفمبر في 8:07 م",
-        "quote": "وارتفع سعر جالون البنزين، وفق البيانات الواردة، من نحو 19 ألف جنيه في تلك الفترة إلى 65 ألف جنيه."
+        "url": "https://www.sudanakhbar.com/1882954",
+        "price_text": "بيع 76,495",
+        "date_text": "1 ديسمبر في 3:58 م",
+        "quote": "بما يعادل نحو 76,495 جنيهاً للجالون"
        }
       ]
      },
@@ -5489,6 +5554,32 @@
         "price_text": "بيع 51,000",
         "date_text": "26 نوفمبر في 10:41 ص",
         "quote": "فيما بلغ سعر البنزين 51 ألف جنيه في محطات الوقود بالخرطوم"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق بورتسودان، للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882954",
+        "price_text": "بيع 14,644",
+        "date_text": "1 ديسمبر في 3:58 م",
+        "quote": "سعر اللتر إلى 14,644 جنيهاً"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق بورتسودان، للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882954",
+        "price_text": "بيع 65,898",
+        "date_text": "1 ديسمبر في 3:58 م",
+        "quote": "لترتفع تكلفة الجالون إلى نحو 65,898 جنيهاً"
        }
       ]
      },
@@ -5928,6 +6019,13 @@
    "t": "2026-12-01T11:23:14.299Z",
    "bazaar": 12150,
    "elhasel": 12265,
+   "official": 4886,
+   "banks": 4534
+  },
+  {
+   "t": "2026-12-01T14:24:30.134Z",
+   "bazaar": 12148,
+   "elhasel": 12250,
    "official": 4886,
    "banks": 4534
   }
