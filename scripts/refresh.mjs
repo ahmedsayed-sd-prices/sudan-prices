@@ -59,8 +59,15 @@ try {
     const cur = g.filter((r) => r.date === last); const prev = dates.length > 1 ? g.filter((r) => r.date === dates[dates.length - 2]) : [];
     const [commodity, unit] = k.split('|');
     const prices = cur.map((r) => r.price);
-    const hist = dates.slice(-6).map((d) => ({ month: d.slice(0, 7), median: med(g.filter((r) => r.date === d).map((r) => r.price)) }));
-    items.push({ commodity, unit, category: CAT[cur[0].cat] || 'أخرى', month: last, median: med(prices), min: Math.min(...prices), max: Math.max(...prices), markets: cur.length, prev_median: prev.length ? med(prev.map((r) => r.price)) : null, prev_month: prev.length ? dates[dates.length - 2].slice(0, 7) : null, by_market: cur.map((r) => ({ market: r.market, state: r.admin1, price: r.price })).sort((a, b) => a.price - b.price), history: hist });
+    const last6 = dates.slice(-6);
+    const hist = last6.map((d) => ({ month: d.slice(0, 7), median: med(g.filter((r) => r.date === d).map((r) => r.price)) }));
+    const mkHist = {};
+    for (const r of cur) {
+      if (mkHist[r.market]) continue;
+      const mh = last6.map((d) => { const vs = g.filter((x) => x.date === d && x.market === r.market).map((x) => x.price); return vs.length ? { month: d.slice(0, 7), price: med(vs) } : null; }).filter(Boolean);
+      if (mh.length) mkHist[r.market] = mh;
+    }
+    items.push({ commodity, unit, category: CAT[cur[0].cat] || 'أخرى', month: last, median: med(prices), min: Math.min(...prices), max: Math.max(...prices), markets: cur.length, prev_median: prev.length ? med(prev.map((r) => r.price)) : null, prev_month: prev.length ? dates[dates.length - 2].slice(0, 7) : null, by_market: cur.map((r) => ({ market: r.market, state: r.admin1, price: r.price })).sort((a, b) => a.price - b.price), history: hist, market_history: mkHist });
   }
   data.goods = { source: 'برنامج الأغذية العالمي (WFP) عبر HDX', url: 'https://data.humdata.org/dataset/wfp-food-prices-for-sudan', month: lastAll, dataset_modified: pkg.last_modified, license: 'CC BY-IGO', fetched_at: now, items };
 } catch (e) { data.errors.push('wfp: ' + e.message); }
