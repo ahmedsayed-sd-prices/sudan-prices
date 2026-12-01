@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-01T05:21:27.701Z",
+ "generated_at": "2026-12-01T08:45:41.711Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12130,
+   "sell": 12183,
    "buy": null,
-   "fetched_at": "2026-12-01T05:21:27.701Z",
+   "fetched_at": "2026-12-01T08:45:41.711Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 12250,
-   "buy": 11800,
-   "fetched_at": "2026-12-01T05:21:27.701Z",
-   "note": "آخر سعر عندهم قبل 11 ساعة"
+   "sell": 12265,
+   "buy": 11735,
+   "fetched_at": "2026-12-01T08:45:41.711Z",
+   "note": "آخر سعر عندهم قبل ساعتين الدولار"
   }
  ],
  "official": [
@@ -27,72 +27,72 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   }
  ],
  "cross": [
   {
    "code": "SAR",
    "name": "الريال السعودي",
-   "rate": 3265.62,
+   "rate": 3120,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
-   "rate": 3335.51,
+   "rate": 3305,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 224,
+   "rate": 219,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
-   "rate": 13396.76,
+   "rate": 13285,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
-   "rate": 3365.38,
+   "rate": 3260,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
-   "rate": 38212.43,
+   "rate": 38905,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
-   "rate": 30657.31,
+   "rate": 30633,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
-   "rate": 1050.01,
+   "rate": 1095,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T05:21:27.701Z"
+   "fetched_at": "2026-12-01T08:45:41.711Z"
   }
  ],
  "goods": {
@@ -101,7 +101,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-01T05:21:27.701Z",
+  "fetched_at": "2026-12-01T08:45:41.711Z",
   "items": [
    {
     "commodity": "Millet",
@@ -1418,7 +1418,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-01T05:21:27.701Z",
+  "fetched_at": "2026-12-01T08:45:41.711Z",
   "items": [
    {
     "name": "البنزين",
@@ -1653,6 +1653,19 @@
       ]
      },
      {
+      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181390/",
+        "price_text": "بيع 229,000",
+        "date_text": "1 ديسمبر في 8:44 ص",
+        "quote": "فيما سجل الدقيق 229,000 جنيه."
+       }
+      ]
+     },
+     {
       "context": "سعر السوق الخرطوم، لـ 25",
       "status": "تقرير واحد",
       "reports": [
@@ -1662,19 +1675,6 @@
         "price_text": "بيع 234,000",
         "date_text": "30 نوفمبر في 9:08 ص",
         "quote": "فيما سجل الدقيق زنة 25 كيلو 234,000 جنيه،"
-       }
-      ]
-     },
-     {
-      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
-      "status": "تقرير واحد",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181381/",
-        "price_text": "بيع 114,000",
-        "date_text": "30 نوفمبر في 8:45 ص",
-        "quote": "بلغ سعر دقيق السامولينا المعبأ 114,000 جنيه"
        }
       ]
      },
@@ -1784,6 +1784,19 @@
     "category": "خبز وسلع",
     "groups": [
      {
+      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181390/",
+        "price_text": "بيع 470,000",
+        "date_text": "1 ديسمبر في 8:44 ص",
+        "quote": "بلغ سعر السكر 470,000 جنيه،"
+       }
+      ]
+     },
+     {
       "context": "سعر السوق الخرطوم، لـ 50",
       "status": "تقرير واحد",
       "reports": [
@@ -1793,19 +1806,6 @@
         "price_text": "بيع 475,000",
         "date_text": "30 نوفمبر في 9:08 ص",
         "quote": "بلغ سعر جوال السكر زنة 50 كيلو نحو 475,000 جنيه،"
-       }
-      ]
-     },
-     {
-      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1880487",
-        "price_text": "بيع 460,000",
-        "date_text": "26 نوفمبر في 5:15 م",
-        "quote": "سجل السكر 460.000 جنيه"
        }
       ]
      },
@@ -1920,6 +1920,13 @@
    "t": "2026-12-01T05:21:27.701Z",
    "bazaar": 12130,
    "elhasel": 12250,
+   "official": 4886,
+   "banks": 4534
+  },
+  {
+   "t": "2026-12-01T08:45:41.711Z",
+   "bazaar": 12183,
+   "elhasel": 12265,
    "official": 4886,
    "banks": 4534
   }
