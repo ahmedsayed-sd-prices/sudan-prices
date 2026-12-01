@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-01T14:24:30.134Z",
+ "generated_at": "2026-12-01T17:05:48.426Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12148,
+   "sell": 12163,
    "buy": null,
-   "fetched_at": "2026-12-01T14:24:30.134Z",
+   "fetched_at": "2026-12-01T17:05:48.426Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
@@ -16,9 +16,9 @@
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
    "sell": 12250,
-   "buy": 11735,
-   "fetched_at": "2026-12-01T14:24:30.134Z",
-   "note": "آخر سعر عندهم قبل 26 دقيقة"
+   "buy": 11800,
+   "fetched_at": "2026-12-01T17:05:48.426Z",
+   "note": "آخر سعر عندهم قبل ساعة الدولار"
   }
  ],
  "official": [
@@ -27,72 +27,72 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   }
  ],
  "cross": [
   {
    "code": "SAR",
    "name": "الريال السعودي",
-   "rate": 3120,
+   "rate": 3292.54,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
-   "rate": 3305,
+   "rate": 3362.47,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 219,
+   "rate": 227.31,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
-   "rate": 13285,
+   "rate": 13444.37,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
-   "rate": 3260,
+   "rate": 3392.86,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
-   "rate": 38905,
+   "rate": 38511.33,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
-   "rate": 30633,
+   "rate": 30917.12,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
-   "rate": 1095,
+   "rate": 1059.11,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-01T14:24:30.134Z"
+   "fetched_at": "2026-12-01T17:05:48.426Z"
   }
  ],
  "goods": {
@@ -101,7 +101,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-01T14:24:30.134Z",
+  "fetched_at": "2026-12-01T17:05:48.426Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5460,35 +5460,68 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-01T14:24:30.134Z",
+  "fetched_at": "2026-12-01T17:05:48.426Z",
   "items": [
    {
     "name": "البنزين",
     "category": "وقود وغاز",
     "groups": [
      {
-      "context": "السعر المعلن للتر",
-      "status": "تقرير واحد",
+      "context": "السعر المعلن للجالون",
+      "status": "مؤكد: مصدران مستقلان",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572669",
-        "price_text": "بيع 16,999",
-        "date_text": "1 ديسمبر في 2:02 م",
-        "quote": "سعر لتر البنزين في الولاية الشمالية وصل إلى 16,999 جنيهًا"
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181427/",
+        "price_text": "بيع 75,640",
+        "date_text": "1 ديسمبر في 5:38 م",
+        "quote": "كما أعلنت ولاية النيل الأبيض تحديد سعر جالون البنزين عند 75,640 جنيهًا"
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%b4%d9%85%d8%a7%d9%84%d9%8a%d8%a9",
+        "price_text": "بيع 76,000",
+        "date_text": "1 ديسمبر في 4:57 م",
+        "quote": "قفز سعر جالون البنزين ليصل إلى 76 ألف جنيه سوداني في الشمالية"
        }
       ]
      },
      {
-      "context": "السعر المعلن للجالون",
+      "context": "السعر المعلن للتر",
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572669",
-        "price_text": "بيع 76,495",
-        "date_text": "1 ديسمبر في 2:02 م",
-        "quote": "ليرتفع سعر الجالون إلى نحو 76,495 جنيهًا"
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181425/",
+        "price_text": "بيع 16,999",
+        "date_text": "1 ديسمبر في 5:26 م",
+        "quote": "بلغ سعر لتر البنزين في الولاية الشمالية 16,999 جنيهًا"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن الخرطوم، للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%b4%d9%85%d8%a7%d9%84%d9%8a%d8%a9",
+        "price_text": "بيع 13,900",
+        "date_text": "1 ديسمبر في 4:57 م",
+        "quote": "ارتفع سعر لتر البنزين من 9,450 جنيهاً إلى 13,900 جنيه"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن الخرطوم، لـ 4.5",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%b4%d9%85%d8%a7%d9%84%d9%8a%d8%a9",
+        "price_text": "بيع 62,550",
+        "date_text": "1 ديسمبر في 4:57 م",
+        "quote": "يرتفع سعر الجالون، المحسوب على أساس 4.5 لترات، من 42,525 جنيهاً إلى 62,550 جنيهاً"
        }
       ]
      },
@@ -5497,11 +5530,11 @@
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572669",
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181425/",
         "price_text": "بيع 14,644",
-        "date_text": "1 ديسمبر في 2:02 م",
-        "quote": "وصل سعر لتر البنزين إلى 14,644 جنيهًا"
+        "date_text": "1 ديسمبر في 5:26 م",
+        "quote": "وصل سعر اللتر إلى 14,644 جنيهًا"
        }
       ]
      },
@@ -5519,15 +5552,41 @@
       ]
      },
      {
+      "context": "السعر المعلن كسلا، للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572758",
+        "price_text": "بيع 16,688",
+        "date_text": "1 ديسمبر في 5:08 م",
+        "quote": "قررت حكومة ولاية كسلا تعديل سعر لتر البنزين إلى 16,688 جنيهًا، بدلًا من 11,369 جنيهًا."
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن كسلا، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%81%d9%8a-%d8%a7%d9%84%d8%b4%d9%85%d8%a7%d9%84%d9%8a%d8%a9",
+        "price_text": "بيع 75,000",
+        "date_text": "1 ديسمبر في 4:57 م",
+        "quote": "بينما بلغ سعره في كسلا 75 الف جنيه"
+       }
+      ]
+     },
+     {
       "context": "سعر السوق للتر",
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1882954",
-        "price_text": "بيع 16,999",
-        "date_text": "1 ديسمبر في 3:58 م",
-        "quote": "سعر اللتر في الولاية الشمالية بلغ 16,999 جنيهاً"
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181427/",
+        "price_text": "بيع 13,750",
+        "date_text": "1 ديسمبر في 5:38 م",
+        "quote": "بلغ سعر التنازل للشركات 13,750 جنيهًا للتر"
        }
       ]
      },
@@ -5584,19 +5643,6 @@
       ]
      },
      {
-      "context": "سعر السوق كتم، للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1879228",
-        "price_text": "بيع 90,000",
-        "date_text": "24 نوفمبر في 4:31 م",
-        "quote": "بلغ سعر جالون البنزين 90 ألف جنيه"
-       }
-      ]
-     },
-     {
       "context": "سعر السوق كوستي، للجالون",
       "status": "المصادر مختلفة",
       "reports": [
@@ -5647,19 +5693,6 @@
         "quote": "متوسط سعر لتر الجازولين في ولاية الخرطوم، والبالغ 14,500 جنيه"
        }
       ]
-     },
-     {
-      "context": "سعر السوق كتم، للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1879228",
-        "price_text": "بيع 70,000",
-        "date_text": "24 نوفمبر في 4:31 م",
-        "quote": "والجازولين 70 ألف جنيه"
-       }
-      ]
      }
     ]
    },
@@ -5694,19 +5727,6 @@
       ]
      },
      {
-      "context": "سعر السوق كتم، للقطعة",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1879228",
-        "price_text": "بيع 500",
-        "date_text": "24 نوفمبر في 4:31 م",
-        "quote": "كما ارتفع سعر الرغيفة من 400 إلى 500 جنيه"
-       }
-      ]
-     },
-     {
       "context": "سعر السوق كوستي، للقطعة",
       "status": "تقرير واحد",
       "reports": [
@@ -5725,6 +5745,19 @@
     "name": "الدقيق",
     "category": "خبز وسلع",
     "groups": [
+     {
+      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%82%d9%8a%d9%82-%d9%88%d8%a7%d9%84%d8%b1%d8%ba%d9%8a%d9%81",
+        "price_text": "بيع 8,688",
+        "date_text": "1 ديسمبر في 4:40 م",
+        "quote": "و8,688 جنيهاً في غرب كردفان"
+       }
+      ]
+     },
      {
       "context": "سعر السوق لـ 50",
       "status": "تقرير واحد",
@@ -5831,21 +5864,21 @@
       ]
      },
      {
-      "context": "سعر السوق كتم، للجوال",
-      "status": "آخر سعر معروف",
+      "context": "سعر السوق كسلا، للكيلو",
+      "status": "تقرير واحد",
       "reports": [
        {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1879228",
-        "price_text": "بيع 170,000",
-        "date_text": "24 نوفمبر في 4:31 م",
-        "quote": "وجوال الدقيق بوزن 25 كيلوغراماً 170 ألف جنيه."
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%82%d9%8a%d9%82-%d9%88%d8%a7%d9%84%d8%b1%d8%ba%d9%8a%d9%81",
+        "price_text": "بيع 9,975",
+        "date_text": "1 ديسمبر في 4:40 م",
+        "quote": "بلغت 9,975 جنيهاً للكيلوغرام في كسلا"
        }
       ]
      },
      {
       "context": "سعر السوق نيالا، للجوال",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "أخبار السودان",
@@ -5902,21 +5935,8 @@
       ]
      },
      {
-      "context": "سعر السوق كتم، للجوال",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1879228",
-        "price_text": "بيع 400,000",
-        "date_text": "24 نوفمبر في 4:31 م",
-        "quote": "بلغ سعر جوال السكر 400 ألف جنيه سوداني"
-       }
-      ]
-     },
-     {
       "context": "سعر السوق نيالا، للجوال",
-      "status": "مؤكد: مصدران مستقلان",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "أخبار السودان",
@@ -5936,7 +5956,7 @@
      },
      {
       "context": "سعر السوق نيالا، الوحدة غير مذكورة في المصدر",
-      "status": "مؤكد: مصدران مستقلان",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "أخبار السودان",
@@ -6025,6 +6045,13 @@
   {
    "t": "2026-12-01T14:24:30.134Z",
    "bazaar": 12148,
+   "elhasel": 12250,
+   "official": 4886,
+   "banks": 4534
+  },
+  {
+   "t": "2026-12-01T17:05:48.426Z",
+   "bazaar": 12163,
    "elhasel": 12250,
    "official": 4886,
    "banks": 4534
