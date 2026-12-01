@@ -108,8 +108,8 @@ function fxSection(){
  const all=(d.history||[]);const lim=hRange==='7d'?Date.now()-7*864e5:0;
  h+=`<h3>تاريخ سعر الدولار الموازي <span class="tag m">من تسجيلنا</span></h3><div class="sel"><select id="hr-s"><option value="7d" ${hRange==='7d'?'selected':''}>آخر 7 أيام</option><option value="all" ${hRange==='all'?'selected':''}>كل المسجل</option></select></div>`;
  let any=false;
- for(const k of ['bazaar','elhasel']){const pts=all.filter(e=>e[k]&&new Date(e.t)>=lim).map(e=>({l:new Date(e.t).toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'short'})+' '+new Date(e.t).toLocaleTimeString('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit'}),v:e[k]}));
-  if(pts.length>1){any=true;const vs=pts.map(z=>z.v);h+=`<div class="meta">${k==='bazaar'?'بازار':'الحاصل'} · ${pts.length} قراءة · أدنى <span class="n">${fmt(Math.min(...vs))}</span> · أعلى <span class="n">${fmt(Math.max(...vs))}</span></div>${spark(pts,v=>fmt(v))}`}}
+ for(const k of ['bazaar','elhasel','etcurrency']){const pts=all.filter(e=>e[k]&&new Date(e.t)>=lim).map(e=>({l:new Date(e.t).toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'short'})+' '+new Date(e.t).toLocaleTimeString('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit'}),v:e[k]}));
+  if(pts.length>1){any=true;const vs=pts.map(z=>z.v);h+=`<div class="meta">${({bazaar:'بازار',elhasel:'الحاصل',etcurrency:'إي تي كارنسي'})[k]||k} · ${pts.length} قراءة · أدنى <span class="n">${fmt(Math.min(...vs))}</span> · أعلى <span class="n">${fmt(Math.max(...vs))}</span></div>${spark(pts,v=>fmt(v))}`}}
  if(!any)h+=`<div class="meta">التسجيل بدأ من تحديثاتنا فقط (كل 3 ساعات تقريباً وقد تتأخر). لا نخترع أرقاماً قديمة. يظهر الرسم بعد قراءتين على الأقل في المدة المختارة.</div>`;
  // alerts
  const opts=[...p.map(x=>`<option value="p:${esc(x.id)}">الدولار (${esc(x.name.split(' ')[0])})</option>`),...c.map(x=>`<option value="c:${esc(x.code)}">${esc(x.name)}</option>`)].join('');
@@ -168,13 +168,14 @@ function goodsSection(){
  let h=`<section data-cat="goods"><h2>السلع الغذائية <span class="tag m">شهرية</span></h2><div class="meta">الوسيط بين ${g.items.reduce((a,i)=>Math.max(a,i.markets),0)} سوقاً في الولايات، تجزئة، شهر ${esc(g.month.slice(0,7))} <span class="tag ${ageD>45?'s':'m'}">آخر مشاهدة قبل ${ageD} يوم</span>. المصدر: ${link(g.url,g.source)} · ترخيص ${esc(g.license)} · جُلب: ${when(g.fetched_at)}. بيانات شهرية وليست يومية.</div>`;
  h+=`<div class="sel"><span>سوقي:</span><select id="mk-s"><option value="">وسيط كل الأسواق</option>${mks.map(m=>`<option value="${esc(m.market)}" ${mkSel===m.market?'selected':''}>${esc(MKT[m.market]||m.market)} (${esc(ST[m.state]||m.state)})</option>`).join('')}</select><span>الترتيب:</span><select id="gs-s"><option value="cat" ${gSort==='cat'?'selected':''}>حسب النوع</option><option value="up" ${gSort==='up'?'selected':''}>الأكثر ارتفاعاً</option><option value="down" ${gSort==='down'?'selected':''}>الأكثر انخفاضاً</option><option value="hi" ${gSort==='hi'?'selected':''}>الأغلى</option><option value="lo" ${gSort==='lo'?'selected':''}>الأرخص</option></select></div>`;
  const pv=i=>{const x=priceOf(i);return x!==null?x:i.median};
+ const chgOf=i=>{if(mkSel){const x=priceOf(i);const mh=i.market_history&&i.market_history[mkSel];if(x!==null&&mh&&mh.length>1){const p2=mh[mh.length-2];return (x-p2.price)/p2.price*100}}return chgPct(i)};
  if(gSort==='cat'){
   const cats=[...new Set(g.items.map(i=>i.category))].sort((a,b)=>CATORD.indexOf(a)-CATORD.indexOf(b));
   for(const c of cats){h+=`<h3>${esc(c)}</h3>`;for(const i of g.items.filter(x=>x.category===c))h+=goodRow(i,false)}
  }else{
   const L=g.items.slice();
-  if(gSort==='up')L.sort((a,b)=>(chgPct(b)??-1e9)-(chgPct(a)??-1e9));
-  if(gSort==='down')L.sort((a,b)=>(chgPct(a)??1e9)-(chgPct(b)??1e9));
+  if(gSort==='up')L.sort((a,b)=>(chgOf(b)??-1e9)-(chgOf(a)??-1e9));
+  if(gSort==='down')L.sort((a,b)=>(chgOf(a)??1e9)-(chgOf(b)??1e9));
   if(gSort==='hi')L.sort((a,b)=>pv(b)-pv(a));if(gSort==='lo')L.sort((a,b)=>pv(a)-pv(b));
   if(gSort==='hi'||gSort==='lo')h+=`<div class="note">الترتيب بالرقم كما هو، والوحدات تختلف (كيلو، لتر، 3 كيلو). لا تقارن بين وحدتين مختلفتين.</div>`;
   for(const i of L)h+=goodRow(i,true)}
@@ -192,6 +193,7 @@ function srcSection(){
  const d=data,g=d.goods||{},r=d.reports||{};const e=(d.errors||[]);
  const S=[['bazaar.sd','سعر الدولار الموازي (بازار)','https://bazaar.sd/exchange-rate',(d.parallel||[]).find(x=>x.id==='bazaar')?.fetched_at,'نقرأه كل 3 ساعات تقريباً. الموقع نفسه يتحدث كل 5 دقائق، لذا قد يكون الرقم أقدم من الواقع.'],
  ['elhasel.com','دولار موازي (تقرير مجمّع)، الرسمي كما نقله، وسيط البنوك، العملات الأخرى، تقارير الوقود والخبز والدقيق والسكر','https://elhasel.com/prices',(d.parallel||[]).find(x=>x.id==='elhasel')?.fetched_at,'موقع وسيط يجمع تقارير الصحف. لا نخترع أو نعدل أرقامه. الرسمي ليس من بنك السودان مباشرة.'],
+ ['etcurrency.com','دولار موازي (مؤشر P2P إرشادي)','https://etcurrency.com/usd-to-sdg-black-market',(d.parallel||[]).find(x=>x.id==='etcurrency')?.fetched_at,'مؤشر إرشادي يتحدث كل ساعة. ليس سعر صرافة ملزم وقد يتأخر عن السوق الفعلي.'],
  ['gold-api.com','سعر أونصة الذهب عالمياً','https://gold-api.com',gold?gold.at:null,'يُقرأ مباشرة من جهازك عند الفتح. جرام الذهب بالجنيه محسوب وليس سعر الصاغة.'],
  ['برنامج الأغذية العالمي (WFP) عبر HDX','أسعار السلع الغذائية بالتجزئة حسب السوق','https://data.humdata.org/dataset/wfp-food-prices-for-sudan',g.fetched_at,'بيانات شهرية، آخر شهر '+(g.month?g.month.slice(0,7):'؟')+'. ليست أسعار اليوم.']];
  let h=`<section data-cat="src"><h2>المصادر وحدودها</h2><div class="note">كل رقم في التطبيق يأتي من هذه المصادر فقط. ما لا نجده نتركه فارغاً.</div>`;
@@ -296,7 +298,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.01.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.01.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
