@@ -18,6 +18,17 @@ try {
   data.parallel = p;
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
 
+// 1b) etcurrency.com parallel USD (P2P indicative, hourly)
+try {
+  const t = strip(await get('https://etcurrency.com/usd-to-sdg-black-market'));
+  const m = t.match(/Buy Rate ([\d,.]+) SDG\/USD Sell Rate ([\d,.]+) SDG\/USD/);
+  if (!m) throw new Error('etcurrency pattern');
+  const obs = t.match(/Observed (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) UTC/);
+  const p = data.parallel.filter((x) => x.id !== 'etcurrency');
+  p.push({ id: 'etcurrency', name: 'إي تي كارنسي (مؤشر P2P)', url: 'https://etcurrency.com/usd-to-sdg-black-market', sell: num(m[2]), buy: num(m[1]), fetched_at: now, note: obs ? 'رصدهم ' + obs[1] + ' UTC · يتحدث كل ساعة' : 'يتحدث كل ساعة' });
+  data.parallel = p;
+} catch (e) { data.errors.push('etcurrency: ' + e.message); }
+
 // 2) elhasel parallel + official + other currencies
 try {
   const t = strip(await get('https://elhasel.com/prices'));
@@ -104,10 +115,11 @@ try {
 {
   const h = Array.isArray(old.history) ? old.history.slice() : [];
   const bz = data.parallel.find((x) => x.id === 'bazaar'), eh = data.parallel.find((x) => x.id === 'elhasel');
+  const et = data.parallel.find((x) => x.id === 'etcurrency');
   const of = data.official.find((x) => x.id === 'cbos-quoted'), bm = data.official.find((x) => x.id === 'banks-median');
-  const pt = { t: now, bazaar: bz && bz.fetched_at === now ? bz.sell : null, elhasel: eh && eh.fetched_at === now ? eh.sell : null, official: of && of.fetched_at === now ? of.rate : null, banks: bm && bm.fetched_at === now ? bm.rate : null };
+  const pt = { t: now, bazaar: bz && bz.fetched_at === now ? bz.sell : null, elhasel: eh && eh.fetched_at === now ? eh.sell : null, etcurrency: et && et.fetched_at === now ? et.sell : null, official: of && of.fetched_at === now ? of.rate : null, banks: bm && bm.fetched_at === now ? bm.rate : null };
   const last = h[h.length - 1];
-  if (pt.bazaar || pt.elhasel) { if (!last || Date.parse(now) - Date.parse(last.t) > 20 * 60 * 1000) h.push(pt); }
+  if (pt.bazaar || pt.elhasel || pt.etcurrency) { if (!last || Date.parse(now) - Date.parse(last.t) > 20 * 60 * 1000) h.push(pt); }
   data.history = h.slice(-700);
 }
 
