@@ -7,7 +7,7 @@
 :root{--bg:#f4f6f5;--card:#fff;--tx:#14211b;--mut:#666;--bd:#eee;--ac:#0b5d3b;--soft:#e6f2ec;--inp:#fff}
 html[data-t=dark]{--bg:#101614;--card:#18211e;--tx:#e6efe9;--mut:#9aaba3;--bd:#2a3732;--ac:#4cc58a;--soft:#1f3329;--inp:#0f1513}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
-header{background:#0b5d3b;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
+header{background:#0b5d3b;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}h1{margin:0;font-size:20px}#gr{display:inline-block;margin-inline-start:8px;font:600 13px/1.4 "Noto Naskh Arabic","Amiri","Traditional Arabic",Tahoma,serif;color:#ffe9a8;letter-spacing:.2px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
 .hb{display:flex;gap:6px}.hb button{background:#ffffff26;padding:6px 10px}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 10px 4px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--bd)}
 nav.tabs button{flex:0 0 auto;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:20px;padding:5px 14px;font-size:14px}
@@ -41,7 +41,7 @@ html[data-fs=lg] body{zoom:1.15}html[data-fs=xl] body{zoom:1.3}
 textarea{width:100%;font:inherit;font-size:12px;color:var(--tx);background:var(--inp);border:1px solid var(--bd);border-radius:10px;padding:8px;min-height:70px;direction:ltr}
 .q{width:76px}.ghost{background:var(--bd);color:var(--tx)}
 </style></head><body>
-<header><div><h1>أسعار اليوم - السودان</h1><p id="stamp">الدولار والعملات والذهب والسلع. كل رقم معه مصدره ووقته.</p></div><div class="hb"><button id="sh" title="مشاركة">مشاركة</button><button id="th" title="الوضع الليلي">◐</button></div></header>
+<header><div><h1>أسعار اليوم - السودان <span id="gr" hidden></span></h1><p id="stamp">الدولار والعملات والذهب والسلع. كل رقم معه مصدره ووقته.</p></div><div class="hb"><button id="sh" title="مشاركة">مشاركة</button><button id="th" title="الوضع الليلي">◐</button></div></header>
 <div id="upd"></div>
 <div id="alertb"></div>
 <div id="banner"></div>
@@ -228,8 +228,9 @@ function reportsSection(){
  let h=`<section data-cat="reports"><h2>الوقود والخبز والدقيق والسكر <span class="tag m">تقارير صحف</span></h2><div class="meta">أرقام من تقارير صحفية حديثة جمعها ${link(r.url,r.source)} · جُلب: ${when(r.fetched_at)}. كل رقم بتاريخه ومصدره وسياقه، ولا نحسب متوسطاً بينها.</div>`;
  for(const it of r.items){h+=`<h3>${esc(it.name)}</h3>`;
   for(const g of it.groups){
+   const car=g.carried||it.carried;
    const reps=g.reports.map(x=>`<div class="rep">${link(x.url,x.source)} · <span class="n">${esc(x.price_text)}</span> · ${esc(x.date_text)}${x.quote?`<q>${esc(x.quote)}</q>`:''}</div>`).join('');
-   h+=row('rep:'+it.name+'|'+g.context,it.name+' '+g.context,`<b>${esc(it.name)}</b> <span class="meta">${esc(g.context)}</span> <span class="tag m">${esc(g.status)}</span><details><summary>${g.reports.length>1?g.reports.length+' تقارير':'التقرير'}</summary>${reps}</details>`,esc(g.reports[0].price_text.replace(/^بيع /,'')))}}
+   h+=row('rep:'+it.name+'|'+g.context,it.name+' '+g.context,`<b>${esc(it.name)}</b> <span class="meta">${esc(g.context)}</span> <span class="tag ${car?'o':'m'}">${car?'آخر سعر منشور (ليس سعر اليوم)':esc(g.status)}</span>${car?'<div class="meta">لم يعد المصدر ينشر هذا السعر. نعرض آخر قيمة منشورة بتاريخها الأصلي أدناه، حتى يصدر تقرير أحدث.</div>':''}<details><summary>${g.reports.length>1?g.reports.length+' تقارير':'التقرير'}</summary>${reps}</details>`,esc(g.reports[0].price_text.replace(/^بيع /,'')))}}
  h+=`<div class="note">هذه تقارير منشورة وليست أسعاراً رسمية. قد تكون لوحدة أو مدينة محددة كما هو مكتوب.</div></section>`;return h;
 }
 function render(){
@@ -240,6 +241,7 @@ function render(){
  const fav=`<section data-cat="fav"><h2>★ المفضلة</h2>${fr||'<div class="empty">اضغط ☆ بجانب أي سعر ليظهر هنا.</div>'}</section>`;
  $('#app').innerHTML=fav+main;
  const b=$('#banner');const off=!navigator.onLine||data._stale;b.style.display=off?'block':'none';b.textContent=off?'أنت غير متصل أو الشبكة ضعيفة. تظهر آخر أرقام محفوظة وكل رقم معه وقت جلبه.':'';
+ {const gr=$('#gr'),G=data.greeting,ok=G&&Date.now()<Math.min(Date.parse(G.until),Date.parse('2026-12-03T16:55:00.000Z'));gr.hidden=!ok;gr.textContent=ok?G.text:''}
  const lag=(Date.now()-new Date(data.generated_at))/36e5;
  $('#stamp').textContent='آخر تحديث للبيانات: '+ago(data.generated_at)+(lag>9?' (التحديث التلقائي متأخر)':'');
  checkAlert();bind();applyFilter();
