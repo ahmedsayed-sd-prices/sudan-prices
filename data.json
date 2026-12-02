@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-02T08:47:27.982Z",
+ "generated_at": "2026-12-02T11:28:05.347Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12138,
+   "sell": 12150,
    "buy": null,
-   "fetched_at": "2026-12-02T08:47:27.982Z",
+   "fetched_at": "2026-12-02T11:28:05.347Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12212.5,
-   "buy": 12137.5,
-   "fetched_at": "2026-12-02T08:47:27.982Z",
-   "note": "رصدهم 2026-12-02 08:45 UTC · يتحدث كل ساعة"
+   "sell": 12194.49,
+   "buy": 12150,
+   "fetched_at": "2026-12-02T11:28:05.347Z",
+   "note": "رصدهم 2026-12-02 11:26 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -28,8 +28,8 @@
    "sell_hi": 12350,
    "buy": 11800,
    "buy_hi": 11900,
-   "fetched_at": "2026-12-02T08:47:27.982Z",
-   "note": "آخر سعر عندهم قبل 11 ساعة"
+   "fetched_at": "2026-12-02T11:28:05.347Z",
+   "note": "آخر سعر عندهم قبل ساعتين الدولار"
   }
  ],
  "official": [
@@ -38,21 +38,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 14 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12000,
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   }
  ],
  "cross": [
@@ -61,56 +61,56 @@
    "name": "الريال السعودي",
    "rate": 3292.54,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3362.47,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 227.31,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13444.37,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3392.86,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38511.33,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30917.12,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1059.11,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   }
  ],
  "goods": {
@@ -119,7 +119,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-02T08:47:27.982Z",
+  "fetched_at": "2026-12-02T11:28:05.347Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5482,13 +5482,13 @@
    "rate": 221,
    "src": "بازار",
    "url": "https://bazaar.sd/exchange-rate",
-   "fetched_at": "2026-12-02T08:47:27.982Z"
+   "fetched_at": "2026-12-02T11:28:05.347Z"
   }
  ],
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T08:47:27.982Z",
+  "fetched_at": "2026-12-02T11:28:05.347Z",
   "items": [
    {
     "name": "البنزين",
@@ -6194,7 +6194,650 @@
    "date_text": "1 ديسمبر في 8:52 ص"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T08:47:27.982Z"
+  "fetched_at": "2026-12-02T11:28:05.347Z"
+ },
+ "cities": {
+  "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
+  "url": "https://elhasel.com/prices",
+  "fetched_at": "2026-12-02T11:28:05.347Z",
+  "items": [
+   {
+    "city": "نيالا",
+    "cash": 7400,
+    "transfer": 13000
+   },
+   {
+    "city": "الخرطوم",
+    "cash": 12150,
+    "transfer": null
+   },
+   {
+    "city": "بورتسودان",
+    "cash": 11750,
+    "transfer": null
+   }
+  ]
+ },
+ "crops": {
+  "source": "الحاصل، نقلاً عن الصحف الأصلية",
+  "url": "https://elhasel.com/prices",
+  "fetched_at": "2026-12-02T11:28:05.347Z",
+  "items": [
+   {
+    "item": "sorghum",
+    "name": "الذرة",
+    "markets": 8,
+    "ago": "قبل 4 أيام",
+    "groups": [
+     {
+      "unitName": "للجوال",
+      "lines": [
+       {
+        "town": "الأبيض",
+        "state": "شمال كردفان",
+        "variety": null,
+        "transfer": false,
+        "lo": 750000,
+        "hi": 750000,
+        "day": "28 نوفمبر",
+        "ago": "قبل 4 أيام",
+        "stale": false,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/181254/",
+        "src_when": "28 نوفمبر في 6:54 م"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "الفيتريتة",
+        "transfer": false,
+        "lo": 700000,
+        "hi": 700000,
+        "day": "27 نوفمبر",
+        "ago": "قبل 5 أيام",
+        "stale": false,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1880388",
+        "src_when": "27 نوفمبر في 8:07 ص"
+       },
+       {
+        "town": "كوستي",
+        "state": "النيل الأبيض",
+        "variety": null,
+        "transfer": false,
+        "lo": 700000,
+        "hi": 700000,
+        "day": "25 نوفمبر",
+        "ago": "قبل 7 أيام",
+        "stale": false,
+        "src": "دارفور24",
+        "src_url": "https://darfur24.com/2026/11/25/%d8%a7%d9%84%d9%86%d9%8a%d9%84-%d8%a7%d9%84%d8%a3%d8%a8%d9%8a%d8%b6-%d8%aa%d8%a8%d9%8a%d8%b9-18-%d8%a3%d9%84%d9%81-%d8%ac%d9%88%d8%a7%d9%84-%d9%85%d9%86-%d9%85%d8%ae%d8%b2%d9%88%d9%86-%d8%a7%d9%84/",
+        "src_when": "25 نوفمبر في 6:31 م"
+       },
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 350,
+        "hi": 400000,
+        "day": "28 نوفمبر",
+        "ago": "قبل 4 أيام",
+        "stale": false,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/181254/",
+        "src_when": "28 نوفمبر في 6:54 م"
+       }
+      ]
+     },
+     {
+      "unitName": "للأردب",
+      "lines": [
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "الفترينة",
+        "transfer": false,
+        "lo": 2000000,
+        "hi": 2080000,
+        "day": "16 نوفمبر",
+        "ago": "قبل 16 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%ac%d8%af%d9%8a%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%ba%d8%a7%d8%b2-%d8%a7%d9%84%d8%b7%d9%87%d9%8a-%d9%88%d8%a7%d9%84%d8%ae%d8%a8%d8%b2-%d9%88",
+        "src_when": "16 نوفمبر في 4:59 م"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "الحريراي",
+        "transfer": false,
+        "lo": 2000000,
+        "hi": 2000000,
+        "day": "23 نوفمبر",
+        "ago": "قبل 9 أيام",
+        "stale": true,
+        "src": "النيلين",
+        "src_url": "https://www.alnilin.com/13490873.htm",
+        "src_when": "23 نوفمبر في 2:30 م"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "الفيتريتة",
+        "transfer": false,
+        "lo": 1950000,
+        "hi": 1950000,
+        "day": "27 نوفمبر",
+        "ago": "قبل 5 أيام",
+        "stale": false,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1880388",
+        "src_when": "27 نوفمبر في 8:07 ص"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "فتريتة",
+        "transfer": false,
+        "lo": 1900000,
+        "hi": 1900000,
+        "day": "26 نوفمبر",
+        "ago": "قبل 6 أيام",
+        "stale": false,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/181126/",
+        "src_when": "26 نوفمبر في 4:58 ص"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "الدبر",
+        "transfer": false,
+        "lo": 1800000,
+        "hi": 1800000,
+        "day": "23 نوفمبر",
+        "ago": "قبل 9 أيام",
+        "stale": true,
+        "src": "النيلين",
+        "src_url": "https://www.alnilin.com/13490873.htm",
+        "src_when": "23 نوفمبر في 2:30 م"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "المقد",
+        "transfer": false,
+        "lo": 1800000,
+        "hi": 1800000,
+        "day": "23 نوفمبر",
+        "ago": "قبل 9 أيام",
+        "stale": true,
+        "src": "النيلين",
+        "src_url": "https://www.alnilin.com/13490873.htm",
+        "src_when": "23 نوفمبر في 2:30 م"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "ود باكو",
+        "transfer": false,
+        "lo": 1800000,
+        "hi": 1800000,
+        "day": "23 نوفمبر",
+        "ago": "قبل 9 أيام",
+        "stale": true,
+        "src": "النيلين",
+        "src_url": "https://www.alnilin.com/13490873.htm",
+        "src_when": "23 نوفمبر في 2:30 م"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "العكر",
+        "transfer": false,
+        "lo": 1650000,
+        "hi": 1650000,
+        "day": "23 نوفمبر",
+        "ago": "قبل 9 أيام",
+        "stale": true,
+        "src": "النيلين",
+        "src_url": "https://www.alnilin.com/13490873.htm",
+        "src_when": "23 نوفمبر في 2:30 م"
+       }
+      ]
+     },
+     {
+      "unitName": "للطن",
+      "lines": [
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 200,
+        "hi": 230,
+        "day": "8 نوفمبر",
+        "ago": "قبل 24 يوماً",
+        "stale": true,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/179738/",
+        "src_when": "8 نوفمبر في 8:42 ص"
+       }
+      ]
+     },
+     {
+      "unitName": "الوحدة غير مذكورة في المصدر",
+      "lines": [
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "حريراي",
+        "transfer": false,
+        "lo": 2100000,
+        "hi": 2100000,
+        "day": "20 نوفمبر",
+        "ago": "قبل 12 يوماً",
+        "stale": true,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/180671/",
+        "src_when": "20 نوفمبر في 6:17 ص"
+       },
+       {
+        "town": "المعيلق",
+        "state": "الجزيرة",
+        "variety": "ود أحمد",
+        "transfer": false,
+        "lo": 1150000,
+        "hi": 1150000,
+        "day": "17 نوفمبر",
+        "ago": "قبل 15 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
+        "src_when": "17 نوفمبر في 12:50 م"
+       },
+       {
+        "town": "المعيلق",
+        "state": "الجزيرة",
+        "variety": "طابت",
+        "transfer": false,
+        "lo": 1150000,
+        "hi": 1150000,
+        "day": "17 نوفمبر",
+        "ago": "قبل 15 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
+        "src_when": "17 نوفمبر في 12:50 م"
+       },
+       {
+        "town": "المعيلق",
+        "state": "الجزيرة",
+        "variety": "الهجين",
+        "transfer": false,
+        "lo": 1150000,
+        "hi": 1150000,
+        "day": "17 نوفمبر",
+        "ago": "قبل 15 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
+        "src_when": "17 نوفمبر في 12:50 م"
+       },
+       {
+        "town": "المعيلق",
+        "state": "الجزيرة",
+        "variety": "الفتريتة",
+        "transfer": false,
+        "lo": 1150000,
+        "hi": 1150000,
+        "day": "17 نوفمبر",
+        "ago": "قبل 15 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
+        "src_when": "17 نوفمبر في 12:50 م"
+       },
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 90000,
+        "hi": 90000,
+        "day": "22 نوفمبر",
+        "ago": "قبل 10 أيام",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%ac%d8%af%d9%84-%d9%88%d8%a7%d8%b3%d8%b9-%d8%ad%d9%88%d9%84-%d8%ad%d8%b8%d8%b1-%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%b0%d8%b1%d8%a9-%d9%88%d8%a7%d9%84%d9%82%d9%85%d8%ad-%d9%85%d9%86-%d8%a7%d9%84%d8%ac",
+        "src_when": "22 نوفمبر في 1:06 م"
+       },
+       {
+        "town": "كتم",
+        "state": "شمال دارفور",
+        "variety": null,
+        "transfer": false,
+        "lo": 5000,
+        "hi": 5000,
+        "day": "24 نوفمبر",
+        "ago": "قبل 8 أيام",
+        "stale": true,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1879228",
+        "src_when": "24 نوفمبر في 4:31 م"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "item": "millet",
+    "name": "الدخن",
+    "markets": 3,
+    "ago": "قبل 5 أيام",
+    "groups": [
+     {
+      "unitName": "للجوال",
+      "lines": [
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 500000,
+        "hi": 500000,
+        "day": "25 نوفمبر",
+        "ago": "قبل 7 أيام",
+        "stale": true,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1879097",
+        "src_when": "25 نوفمبر في 7:10 ص"
+       },
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": null,
+        "transfer": false,
+        "lo": 1000,
+        "hi": 1000,
+        "day": "27 نوفمبر",
+        "ago": "قبل 5 أيام",
+        "stale": false,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1880388",
+        "src_when": "27 نوفمبر في 8:07 ص"
+       }
+      ]
+     },
+     {
+      "unitName": "للأردب",
+      "lines": [
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": null,
+        "transfer": false,
+        "lo": 2250000,
+        "hi": 2250000,
+        "day": "27 نوفمبر",
+        "ago": "قبل 5 أيام",
+        "stale": false,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1880388",
+        "src_when": "27 نوفمبر في 8:07 ص"
+       }
+      ]
+     },
+     {
+      "unitName": "الوحدة غير مذكورة في المصدر",
+      "lines": [
+       {
+        "town": "كتم",
+        "state": "شمال دارفور",
+        "variety": null,
+        "transfer": false,
+        "lo": 8000,
+        "hi": 8000,
+        "day": "24 نوفمبر",
+        "ago": "قبل 8 أيام",
+        "stale": true,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1879228",
+        "src_when": "24 نوفمبر في 4:31 م"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "item": "wheat",
+    "name": "القمح",
+    "markets": 4,
+    "ago": "قبل 4 أيام",
+    "groups": [
+     {
+      "unitName": "للجوال",
+      "lines": [
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 780000,
+        "hi": 780000,
+        "day": "6 نوفمبر",
+        "ago": "قبل 26 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d8%aa%d9%87%d8%af%d8%af-%d8%ad%d8%b5%d8%a7%d8%af-%d8%a7%d9%84%d8%b0%d8%b1%d8%a9-%d8%a8%d8%a7%d9%84%d8%ac%d8%b2%d9%8a%d8%b1",
+        "src_when": "6 نوفمبر في 6:07 م"
+       },
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 600000,
+        "hi": 600000,
+        "day": "27 نوفمبر",
+        "ago": "قبل 5 أيام",
+        "stale": false,
+        "src": "السودان اليوم",
+        "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/571255",
+        "src_when": "27 نوفمبر في 10:15 ص"
+       }
+      ]
+     },
+     {
+      "unitName": "الوحدة غير مذكورة في المصدر",
+      "lines": [
+       {
+        "town": "المعيلق",
+        "state": "الجزيرة",
+        "variety": null,
+        "transfer": false,
+        "lo": 1150000,
+        "hi": 1150000,
+        "day": "17 نوفمبر",
+        "ago": "قبل 15 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
+        "src_when": "17 نوفمبر في 12:50 م"
+       },
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 600000,
+        "hi": 600000,
+        "day": "28 نوفمبر",
+        "ago": "قبل 4 أيام",
+        "stale": false,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/181225/",
+        "src_when": "28 نوفمبر في 3:40 م"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "item": "sesame",
+    "name": "السمسم",
+    "markets": 2,
+    "ago": "قبل 9 أيام",
+    "groups": [
+     {
+      "unitName": "للقنطار",
+      "lines": [
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": null,
+        "transfer": false,
+        "lo": 860000,
+        "hi": 860000,
+        "day": "23 نوفمبر",
+        "ago": "قبل 9 أيام",
+        "stale": true,
+        "src": "النيلين",
+        "src_url": "https://www.alnilin.com/13490873.htm",
+        "src_when": "23 نوفمبر في 2:30 م"
+       }
+      ]
+     },
+     {
+      "unitName": "للجوال",
+      "lines": [
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 860000,
+        "hi": 860000,
+        "day": "6 نوفمبر",
+        "ago": "قبل 26 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d8%aa%d9%87%d8%af%d8%af-%d8%ad%d8%b5%d8%a7%d8%af-%d8%a7%d9%84%d8%b0%d8%b1%d8%a9-%d8%a8%d8%a7%d9%84%d8%ac%d8%b2%d9%8a%d8%b1",
+        "src_when": "6 نوفمبر في 6:07 م"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "item": "groundnuts",
+    "name": "الفول السوداني",
+    "markets": 2,
+    "ago": "قبل 15 يوماً",
+    "groups": [
+     {
+      "unitName": "للأردب",
+      "lines": [
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "غير المقشر",
+        "transfer": false,
+        "lo": 450000,
+        "hi": 500000,
+        "day": "16 نوفمبر",
+        "ago": "قبل 16 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%ac%d8%af%d9%8a%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%ba%d8%a7%d8%b2-%d8%a7%d9%84%d8%b7%d9%87%d9%8a-%d9%88%d8%a7%d9%84%d8%ae%d8%a8%d8%b2-%d9%88",
+        "src_when": "16 نوفمبر في 4:59 م"
+       }
+      ]
+     },
+     {
+      "unitName": "الوحدة غير مذكورة في المصدر",
+      "lines": [
+       {
+        "town": "المعيلق",
+        "state": "الجزيرة",
+        "variety": "اللقيط",
+        "transfer": false,
+        "lo": 350000,
+        "hi": 400000,
+        "day": "17 نوفمبر",
+        "ago": "قبل 15 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
+        "src_when": "17 نوفمبر في 12:50 م"
+       },
+       {
+        "town": "المعيلق",
+        "state": "الجزيرة",
+        "variety": "المضرا",
+        "transfer": false,
+        "lo": 300000,
+        "hi": 300000,
+        "day": "17 نوفمبر",
+        "ago": "قبل 15 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
+        "src_when": "17 نوفمبر في 12:50 م"
+       },
+       {
+        "town": "كوستي",
+        "state": "النيل الأبيض",
+        "variety": null,
+        "transfer": false,
+        "lo": 10000,
+        "hi": 10000,
+        "day": "2 ديسمبر",
+        "ago": "قبل ساعتين",
+        "stale": false,
+        "src": "راديو تمازج",
+        "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
+        "src_when": "2 ديسمبر في 11:57 ص"
+       },
+       {
+        "town": "المعيلق",
+        "state": "الجزيرة",
+        "variety": "حبة متوسطة",
+        "transfer": false,
+        "lo": 1200000,
+        "hi": 1200000,
+        "day": "17 نوفمبر",
+        "ago": "قبل 15 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
+        "src_when": "17 نوفمبر في 12:50 م"
+       }
+      ]
+     },
+     {
+      "unitName": "للطن",
+      "lines": [
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": null,
+        "transfer": false,
+        "lo": 7500000,
+        "hi": 8500000,
+        "day": "16 نوفمبر",
+        "ago": "قبل 16 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%ac%d8%af%d9%8a%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%ba%d8%a7%d8%b2-%d8%a7%d9%84%d8%b7%d9%87%d9%8a-%d9%88%d8%a7%d9%84%d8%ae%d8%a8%d8%b2-%d9%88",
+        "src_when": "16 نوفمبر في 4:59 م"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "history": [
   {
@@ -6319,6 +6962,14 @@
    "bazaar": 12138,
    "elhasel": 12250,
    "etcurrency": 12212.5,
+   "official": 4886,
+   "banks": 4534
+  },
+  {
+   "t": "2026-12-02T11:28:05.347Z",
+   "bazaar": 12150,
+   "elhasel": 12250,
+   "etcurrency": 12194.49,
    "official": 4886,
    "banks": 4534
   }
