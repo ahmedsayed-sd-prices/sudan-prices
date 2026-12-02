@@ -1,35 +1,35 @@
 {
- "generated_at": "2026-12-02T16:40:19.481Z",
+ "generated_at": "2026-12-02T17:16:41.315Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12120,
+   "sell": 12115,
    "buy": null,
-   "fetched_at": "2026-12-02T16:40:19.481Z",
+   "fetched_at": "2026-12-02T17:16:41.315Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12184.49,
-   "buy": 12123.4,
-   "fetched_at": "2026-12-02T16:40:19.481Z",
-   "note": "رصدهم 2026-12-02 16:36 UTC · يتحدث كل ساعة"
+   "sell": 12174.5,
+   "buy": 12121,
+   "fetched_at": "2026-12-02T17:16:41.315Z",
+   "note": "رصدهم 2026-12-02 17:16 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 12250,
-   "sell_hi": 12350,
-   "buy": 11800,
-   "buy_hi": 11900,
-   "fetched_at": "2026-12-02T16:40:19.481Z",
-   "note": "آخر سعر عندهم قبل ساعتين الدولار"
+   "sell": 12200,
+   "sell_hi": null,
+   "buy": 12100,
+   "buy_hi": null,
+   "fetched_at": "2026-12-02T17:16:41.315Z",
+   "note": "آخر سعر عندهم قبل 27 دقيقة"
   }
  ],
  "official": [
@@ -38,21 +38,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 14 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12000,
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   }
  ],
  "cross": [
@@ -61,56 +61,56 @@
    "name": "الريال السعودي",
    "rate": 3292.54,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3362.47,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 227.31,
+   "rate": 223,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13444.37,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3392.86,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38511.33,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30917.12,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
-   "rate": 1059.11,
+   "rate": 1064.76,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   }
  ],
  "goods": {
@@ -119,7 +119,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-02T16:40:19.481Z",
+  "fetched_at": "2026-12-02T17:16:41.315Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5482,13 +5482,13 @@
    "rate": 221,
    "src": "بازار",
    "url": "https://bazaar.sd/exchange-rate",
-   "fetched_at": "2026-12-02T16:40:19.481Z"
+   "fetched_at": "2026-12-02T17:16:41.315Z"
   }
  ],
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T16:40:19.481Z",
+  "fetched_at": "2026-12-02T17:16:41.315Z",
   "items": [
    {
     "name": "البنزين",
@@ -5496,14 +5496,14 @@
     "groups": [
      {
       "context": "السعر المعلن للجالون",
-      "status": "المصادر مختلفة",
+      "status": "مؤكد: مصدران مستقلان",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573298",
-        "price_text": "72 – 76,000",
-        "date_text": "2 ديسمبر في 5:07 م",
-        "quote": "ليتراوح سعر الجالون بين 72 و76 ألف جنيه"
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
+        "price_text": "بيع 75,640",
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "حددت وزارة المالية والاقتصاد سعر جالون البنزين عند 75,640 جنيهاً"
        },
        {
         "source": "راديو دبنقا",
@@ -5519,11 +5519,11 @@
       "status": "مؤكد: 4 مصادر مستقلة",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573298",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
         "price_text": "بيع 16,809",
-        "date_text": "2 ديسمبر في 5:07 م",
-        "quote": "واللتر بـ16,809 جنيهات"
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "وبلغ سعر اللتر 16,809 جنيهات في مدن كوستي وربك والقطينة والدويم"
        },
        {
         "source": "راديو دبنقا",
@@ -5553,11 +5553,11 @@
       "status": "مؤكد: 3 مصادر مستقلة",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573298",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
         "price_text": "بيع 75,000",
-        "date_text": "2 ديسمبر في 5:07 م",
-        "quote": "بلغ سعره في كسلا 75 ألف جنيه"
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "و75 ألفاً في كسلا"
        },
        {
         "source": "راديو دبنقا",
@@ -5572,6 +5572,19 @@
         "price_text": "بيع 76,496.62",
         "date_text": "1 ديسمبر في 11:37 م",
         "quote": "اعتماد سعر لتر البنزين للمستهلك بـ 16,999.25 جنيهاً، وسعر الغالون بـ 76,496.62 جنيهاً، مقابل سعر شراء يبلغ 13,900 جنيه للتر، وذلك استناداً إلى التركيبة السعرية لناقلة البنزين الخاصة بشركة العطا الهندسية، مع رفع التوصية إلى المدير العام للاعتماد."
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن أبوحمد، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
+        "price_text": "بيع 15,755",
+        "date_text": "2 ديسمبر في 1:05 م",
+        "quote": "و15,755 جنيهًا في كل من شندي والمتمة وأبوحمد"
        }
       ]
      },
@@ -5600,11 +5613,11 @@
       "status": "مؤكد: مصدران مستقلان",
       "reports": [
        {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 15,860",
-        "date_text": "2 ديسمبر في 1:03 م",
-        "quote": "فيما سجلت محلية البحيرة أعلى سعر بالولاية عند 15,860 جنيهًا للتر، بما يعادل نحو 70,897 جنيهًا للغالون"
+        "date_text": "2 ديسمبر في 1:05 م",
+        "quote": "فيما سجلت محلية البحيرة أعلى سعر بالولاية عند 15,860 جنيهًا للتر"
        },
        {
         "source": "سودان تربيون",
@@ -5620,11 +5633,11 @@
       "status": "مؤكد: مصدران مستقلان",
       "reports": [
        {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 70,897",
-        "date_text": "2 ديسمبر في 1:03 م",
-        "quote": "فيما سجلت محلية البحيرة أعلى سعر بالولاية عند 15,860 جنيهًا للتر، بما يعادل نحو 70,897 جنيهًا للغالون"
+        "date_text": "2 ديسمبر في 1:05 م",
+        "quote": "بما يعادل نحو 70,897 جنيهًا للغالون"
        },
        {
         "source": "سودان تربيون",
@@ -5666,11 +5679,11 @@
       "status": "مؤكد: مصدران مستقلان",
       "reports": [
        {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 15,725",
-        "date_text": "2 ديسمبر في 1:03 م",
-        "quote": "إذ بلغ سعر اللتر 15,725 جنيهًا في عطبرة والدامر، و15,737 جنيهًا في بربر، و15,755 جنيهًا في كل من شندي والمتمة وأبوحمد"
+        "date_text": "2 ديسمبر في 1:05 م",
+        "quote": "إذ بلغ سعر اللتر 15,725 جنيهًا في عطبرة والدامر"
        },
        {
         "source": "سودان تربيون",
@@ -5686,11 +5699,37 @@
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 75,640",
-        "date_text": "2 ديسمبر في 1:03 م",
+        "date_text": "2 ديسمبر في 1:05 م",
         "quote": "فيما وصل سعر الغالون إلى 75,640 جنيهًا في مدن كوستي وربك والقطينة والدويم"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن القضارف، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
+        "price_text": "بيع 75,600",
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "و75,600 جنيه في القضارف"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن القضارف، للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
+        "price_text": "بيع 75,600",
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "القضارف 75,600 جنيه الجالون"
        }
       ]
      },
@@ -5699,11 +5738,24 @@
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 75,640",
-        "date_text": "2 ديسمبر في 1:03 م",
+        "date_text": "2 ديسمبر في 1:05 م",
         "quote": "فيما وصل سعر الغالون إلى 75,640 جنيهًا في مدن كوستي وربك والقطينة والدويم"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن المتمة، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
+        "price_text": "بيع 15,755",
+        "date_text": "2 ديسمبر في 1:05 م",
+        "quote": "و15,755 جنيهًا في كل من شندي والمتمة وأبوحمد"
        }
       ]
      },
@@ -5717,6 +5769,19 @@
         "price_text": "بيع 15,755",
         "date_text": "2 ديسمبر في 1:03 م",
         "quote": "إذ بلغ سعر اللتر 15,725 جنيهًا في عطبرة والدامر، و15,737 جنيهًا في بربر، و15,755 جنيهًا في كل من شندي والمتمة وأبوحمد"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن بربر، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
+        "price_text": "بيع 15,737",
+        "date_text": "2 ديسمبر في 1:05 م",
+        "quote": "و15,737 جنيهًا في بربر"
        }
       ]
      },
@@ -5771,11 +5836,24 @@
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 75,640",
-        "date_text": "2 ديسمبر في 1:03 م",
+        "date_text": "2 ديسمبر في 1:05 م",
         "quote": "فيما وصل سعر الغالون إلى 75,640 جنيهًا في مدن كوستي وربك والقطينة والدويم"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن شندي، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
+        "price_text": "بيع 15,755",
+        "date_text": "2 ديسمبر في 1:05 م",
+        "quote": "و15,755 جنيهًا في كل من شندي والمتمة وأبوحمد"
        }
       ]
      },
@@ -5810,11 +5888,11 @@
       "status": "مؤكد: مصدران مستقلان",
       "reports": [
        {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 15,725",
-        "date_text": "2 ديسمبر في 1:03 م",
-        "quote": "إذ بلغ سعر اللتر 15,725 جنيهًا في عطبرة والدامر، و15,737 جنيهًا في بربر، و15,755 جنيهًا في كل من شندي والمتمة وأبوحمد"
+        "date_text": "2 ديسمبر في 1:05 م",
+        "quote": "إذ بلغ سعر اللتر 15,725 جنيهًا في عطبرة والدامر"
        },
        {
         "source": "سودان تربيون",
@@ -5870,10 +5948,10 @@
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 75,640",
-        "date_text": "2 ديسمبر في 1:03 م",
+        "date_text": "2 ديسمبر في 1:05 م",
         "quote": "فيما وصل سعر الغالون إلى 75,640 جنيهًا في مدن كوستي وربك والقطينة والدويم"
        }
       ]
@@ -5905,6 +5983,19 @@
       ]
      },
      {
+      "context": "سعر السوق للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
+        "price_text": "72,000 – 76,000",
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "ليتراوح سعر الجالون بين 72 ألفاً و76 ألف جنيه"
+       }
+      ]
+     },
+     {
       "context": "سعر السوق للتر",
       "status": "تقرير واحد",
       "reports": [
@@ -5914,19 +6005,6 @@
         "price_text": "بيع 13,750",
         "date_text": "2 ديسمبر في 10:14 ص",
         "quote": "بواقع 13,750 جنيهاً للتر كسعر تنازل للشركات"
-       }
-      ]
-     },
-     {
-      "context": "سعر السوق للجالون",
-      "status": "تقرير واحد",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573078",
-        "price_text": "بيع 62,550",
-        "date_text": "2 ديسمبر في 10:14 ص",
-        "quote": "يصل سعر جالون البنزين إلى 62,550 جنيهاً"
        }
       ]
      },
@@ -6100,8 +6178,15 @@
     "groups": [
      {
       "context": "سعر السوق الوحدة غير مذكورة في المصدر",
-      "status": "تقرير واحد",
+      "status": "المصادر مختلفة",
       "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883474",
+        "price_text": "بيع 225,000",
+        "date_text": "2 ديسمبر في 3:50 م",
+        "quote": "تراجع سعر الدقيق إلى 225,000 جنيه"
+       },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%af%d9%82%d9%8a%d9%82-%d9%88%d8%a7%d9%84%d8%b1%d8%ba%d9%8a%d9%81",
@@ -6112,15 +6197,15 @@
       ]
      },
      {
-      "context": "سعر السوق لـ 50",
+      "context": "سعر السوق للجوال",
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/572437",
-        "price_text": "بيع 243,000",
-        "date_text": "30 نوفمبر في 8:26 م",
-        "quote": "السعر الجديد لجوال الدقيق زنة 50 كيلوجرامًا بـ 243 ألف جنيه"
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883474",
+        "price_text": "بيع 120,000",
+        "date_text": "2 ديسمبر في 3:50 م",
+        "quote": "كما بلغ سعر جوال غالية 120,000 جنيه"
        }
       ]
      },
@@ -6262,6 +6347,19 @@
     "category": "خبز وسلع",
     "groups": [
      {
+      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883474",
+        "price_text": "بيع 467,000",
+        "date_text": "2 ديسمبر في 3:50 م",
+        "quote": "بلغ سعر السكر الكبير 467,000 جنيه"
+       }
+      ]
+     },
+     {
       "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
       "status": "تقرير واحد",
       "reports": [
@@ -6363,12 +6461,12 @@
    "date_text": "1 ديسمبر في 8:52 ص"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T16:40:19.481Z"
+  "fetched_at": "2026-12-02T17:16:41.315Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T16:40:19.481Z",
+  "fetched_at": "2026-12-02T17:16:41.315Z",
   "items": [
    {
     "city": "نيالا",
@@ -6377,7 +6475,7 @@
    },
    {
     "city": "الخرطوم",
-    "cash": 12150,
+    "cash": 12500,
     "transfer": null
    },
    {
@@ -6390,7 +6488,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T16:40:19.481Z",
+  "fetched_at": "2026-12-02T17:16:41.315Z",
   "items": [
    {
     "item": "sorghum",
@@ -6991,7 +7089,7 @@
         "lo": 367000,
         "hi": 367000,
         "day": "2 ديسمبر",
-        "ago": "قبل 3 ساعات",
+        "ago": "قبل 4 ساعات",
         "stale": false,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/181493/",
@@ -7169,6 +7267,14 @@
    "bazaar": 12120,
    "elhasel": 12250,
    "etcurrency": 12184.49,
+   "official": 4886,
+   "banks": 4534
+  },
+  {
+   "t": "2026-12-02T17:16:41.315Z",
+   "bazaar": 12115,
+   "elhasel": 12200,
+   "etcurrency": 12174.5,
    "official": 4886,
    "banks": 4534
   }
