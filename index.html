@@ -52,6 +52,7 @@ textarea{width:100%;font:inherit;font-size:12px;color:var(--tx);background:var(-
 <button data-cat="conv">محوّل</button>
 <button data-cat="gold">الذهب</button>
 <button data-cat="goods">السلع الغذائية</button>
+<button data-cat="crops">المحاصيل</button>
 <button data-cat="basket">السلة</button>
 <button data-cat="reports">الوقود والخبز</button>
 <button data-cat="src">المصادر</button>
@@ -105,6 +106,10 @@ function fxSection(){
   for(const x of p){if(off)h+=`<div>${esc(x.name)}: أعلى من الرسمي بـ <span class="n">${fmt(x.sell-off.rate)}</span> جنيه (<span class="n">${fmt((x.sell/off.rate-1)*100,0)}٪</span>)</div>`;
    if(bank)h+=`<div>${esc(x.name)}: أعلى من وسيط البنوك بـ <span class="n">${fmt(x.sell-bank.rate)}</span> جنيه (<span class="n">${fmt((x.sell/bank.rate-1)*100,0)}٪</span>)</div>`}
   h+=`</div>`}
+ const ct=data.cities;
+ if(ct&&ct.items&&ct.items.length){h+=`<h3>الدولار حسب المدينة <span class="tag m">منقول</span></h3>`;
+  for(const x of ct.items)h+=row('city:'+x.city,'دولار '+x.city+' مدينة نقداً تحويل',`<b>${esc(x.city)}</b><div class="meta">${x.cash?`نقداً أو دون تحديد <span class="n">${fmt(x.cash)}</span>`:''}${x.cash&&x.transfer?' · ':''}${x.transfer?`بالتحويل (بنكك) <span class="n">${fmt(x.transfer)}</span>`:''}<br>المصدر: ${link(ct.url,'elhasel.com')} · جُلب: ${when(ct.fetched_at)}</div>`,fmt(x.cash||x.transfer));
+  h+=`<div class="note">المدن التي ذكرتها المصادر بالاسم فقط. النقد شحيح في بعض المناطق فيرتفع سعر التحويل.</div>`}
  const all=(d.history||[]);const lim=hRange==='7d'?Date.now()-7*864e5:0;
  h+=`<h3>تاريخ سعر الدولار الموازي <span class="tag m">من تسجيلنا</span></h3><div class="sel"><select id="hr-s"><option value="7d" ${hRange==='7d'?'selected':''}>آخر 7 أيام</option><option value="all" ${hRange==='all'?'selected':''}>كل المسجل</option></select></div>`;
  let any=false;
@@ -193,10 +198,19 @@ function basketSection(){
  for(const i of g.items)h+=`<div class="row"><div class="rb"><b>${esc(GOODS[i.commodity]||i.commodity)}</b> <span class="meta">/ ${esc(UNIT[i.unit]||i.unit)} · <span class="n">${fmt(priceOf(i)??i.median)}</span></span></div><input class="q n" type="number" inputmode="decimal" min="0" step="0.5" data-b="${esc(i.commodity)}" value="${esc(basket[i.commodity]||'')}" placeholder="0"></div>`;
  h+=`<h3>الحساب</h3><div id="bk-o">${bkOut()}</div><div class="f"><button class="ghost" id="bk-x">تفريغ السلة</button></div><div class="note">تقدير من بيانات شهرية. السعر عند التاجر اليوم قد يختلف كثيراً.</div></section>`;return h;
 }
+function cropsSection(){
+ const c=data.crops;if(!c||!c.items||!c.items.length)return '';
+ let h=`<section data-cat="crops"><h2>بورصة المحاصيل <span class="tag m">تقارير صحف</span></h2><div class="meta">أسعار المحاصيل في أسواق الولايات كما نشرتها الصحف، جمعها ${link(c.url,c.source)} · جُلب: ${when(c.fetched_at)}. كل سعر بسوقه وتاريخه ومصدره، لآخر 30 يوماً تقريباً.</div>`;
+ for(const it of c.items){h+=`<h3>${esc(it.name)} <span class="meta">${it.markets} ${it.markets===1?'سوق':'أسواق'} · ${esc(it.ago)}</span></h3>`;
+  for(const g of it.groups){if(g.unitName!=='الوحدة غير مذكورة في المصدر')h+=`<div class="meta">${esc(g.unitName)}:</div>`;
+   for(const l of g.lines){const price=l.lo===l.hi?fmt(l.lo):fmt(l.lo)+' – '+fmt(l.hi);
+    h+=row('crop:'+it.item+'|'+(l.town||'')+'|'+(l.variety||'')+'|'+l.lo,it.name+' '+(l.town||'')+' '+(l.variety||''),`<b>${esc(l.town||'دون ذكر بلدة')}</b> <span class="meta">${esc([l.state,l.variety].filter(Boolean).join(' · '))}</span>${l.transfer?' <span class="tag c">تحويل</span>':''}${l.stale?' <span class="tag m">أقدم من أسبوع</span>':''}<div class="meta">${esc(l.day)} (${esc(l.ago)})${l.src?' · '+link(l.src_url,l.src)+' · '+esc(l.src_when):''}</div>`,price)}}}
+ h+=`<div class="note">الوحدات تختلف بين الأسواق (جوال، أردب، قنطار، طن) وأحجامها غير موحدة، فلا تُحوَّل الأسعار بين وحدة وأخرى ولا تُقارن إلا بالوحدة نفسها. تقارير منشورة وليست أسعاراً رسمية.</div></section>`;return h;
+}
 function srcSection(){
  const d=data,g=d.goods||{},r=d.reports||{};const e=(d.errors||[]);
  const S=[['bazaar.sd','سعر الدولار الموازي (بازار)','https://bazaar.sd/exchange-rate',(d.parallel||[]).find(x=>x.id==='bazaar')?.fetched_at,'نقرأه كل 3 ساعات تقريباً. الموقع نفسه يتحدث كل 5 دقائق، لذا قد يكون الرقم أقدم من الواقع.'],
- ['elhasel.com','دولار موازي (تقرير مجمّع)، الرسمي كما نقله، وسيط البنوك، الموازي بالتحويل (بنكك)، العملات الأخرى، الذهب المحلي، تقارير الوقود والخبز والدقيق والسكر','https://elhasel.com/prices',(d.parallel||[]).find(x=>x.id==='elhasel')?.fetched_at,'موقع وسيط يجمع تقارير الصحف. لا نخترع أو نعدل أرقامه. الرسمي ليس من بنك السودان مباشرة.'],
+ ['elhasel.com','دولار موازي (تقرير مجمّع)، الرسمي كما نقله، وسيط البنوك، الموازي بالتحويل (بنكك)، الدولار حسب المدينة، العملات الأخرى، الذهب المحلي، بورصة المحاصيل، تقارير الوقود والخبز والدقيق والسكر','https://elhasel.com/prices',(d.parallel||[]).find(x=>x.id==='elhasel')?.fetched_at,'موقع وسيط يجمع تقارير الصحف. لا نخترع أو نعدل أرقامه. الرسمي ليس من بنك السودان مباشرة.'],
  ['etcurrency.com','دولار موازي (مؤشر P2P إرشادي)','https://etcurrency.com/usd-to-sdg-black-market',(d.parallel||[]).find(x=>x.id==='etcurrency')?.fetched_at,'مؤشر إرشادي يتحدث كل ساعة. ليس سعر صرافة ملزم وقد يتأخر عن السوق الفعلي.'],
  ['gold-api.com','سعر أونصة الذهب عالمياً','https://gold-api.com',gold?gold.at:null,'يُقرأ مباشرة من جهازك عند الفتح. جرام الذهب بالجنيه محسوب وليس سعر الصاغة.'],
  ['برنامج الأغذية العالمي (WFP) عبر HDX','أسعار السلع الغذائية بالتجزئة حسب السوق','https://data.humdata.org/dataset/wfp-food-prices-for-sudan',g.fetched_at,'بيانات شهرية، آخر شهر '+(g.month?g.month.slice(0,7):'؟')+'. ليست أسعار اليوم.']];
@@ -220,7 +234,7 @@ function reportsSection(){
 }
 function render(){
  if(!data)return;
- const main=fxSection()+convSection()+goldSection()+goodsSection()+basketSection()+reportsSection()+srcSection()+setSection();
+ const main=fxSection()+convSection()+goldSection()+goodsSection()+cropsSection()+basketSection()+reportsSection()+srcSection()+setSection();
  const t=document.createElement('div');t.innerHTML=main;
  const fr=[...t.querySelectorAll('.row[data-k]')].filter(r=>favs.has(r.dataset.k)).map(r=>r.outerHTML).join('');
  const fav=`<section data-cat="fav"><h2>★ المفضلة</h2>${fr||'<div class="empty">اضغط ☆ بجانب أي سعر ليظهر هنا.</div>'}</section>`;
@@ -302,7 +316,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.02.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.02.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
