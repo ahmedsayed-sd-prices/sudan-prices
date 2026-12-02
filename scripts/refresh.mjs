@@ -1,6 +1,8 @@
 // Refresh data.json from named public sources. Any source that fails keeps its previous value and old timestamp.
 import fs from 'node:fs';
 const OUT = new URL('../data.json', import.meta.url);
+const SEED_REPORTS = [{"name": "غاز الطبخ", "category": "وقود وغاز", "groups": [{"context": "السعر المعلن للأسطوانة", "status": "آخر سعر معروف", "reports": [{"source": "alaraby.co.uk", "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1", "price_text": "بيع 216,000", "date_text": "23 نوفمبر في 11:13 م", "quote": "عقب صدور قرارات رسمية تحدد سعر الأسطوانة بـ 216 ألف جنيه"}]}]}]; // last published values, kept until a newer report appears
+const GREETING = { text: "مع تحيات عثمان مبروك شكاك", until: "2026-12-03T16:55:00.000Z" };
 let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
 const now = new Date().toISOString();
 const data = { generated_at: now, errors: [], parallel: old.parallel || [], official: old.official || [], cross: old.cross || [], goods: old.goods || null };
@@ -112,6 +114,14 @@ try {
     }
     if (groups.length) items.push({name, category: /البنزين|الجازولين|غاز/.test(name) ? 'وقود وغاز' : 'خبز وسلع', groups});
   }
+  // Standing rule: never hide a published price. Items/groups that vanished from the source stay, flagged carried, with their original date.
+  const prior = [...(old.reports?.items || []), ...SEED_REPORTS];
+  const byName = new Map(items.map(i => [i.name, i]));
+  for (const p of prior) {
+    const cur = byName.get(p.name);
+    if (!cur) { const c = { ...p, groups: p.groups.map(g => ({ ...g, carried: true })), carried: true }; items.push(c); byName.set(p.name, c); }
+    else for (const g of p.groups) if (!cur.groups.some(x => x.context === g.context)) cur.groups.push({ ...g, carried: true });
+  }
   if (!items.length) throw new Error('no commodity reports');
   data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items };
 } catch(e) { data.reports = old.reports || null; data.errors.push('reports: ' + e.message); }
@@ -186,5 +196,6 @@ try {
   data.history = h.slice(-700);
 }
 
+if (Date.now() < Date.parse(GREETING.until)) data.greeting = GREETING;
 fs.writeFileSync(OUT, JSON.stringify(data, null, 1));
 console.log(JSON.stringify({ errors: data.errors, parallel: data.parallel, official: data.official, cross: data.cross, goodsMonth: data.goods?.month, n: data.goods?.items.length }, null, 1));
