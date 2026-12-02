@@ -16,6 +16,8 @@ try {
   const p = data.parallel.filter((x) => x.id !== 'bazaar');
   p.push({ id: 'bazaar', name: 'بازار (السوق الموازي)', url: 'https://bazaar.sd/exchange-rate', sell: num(m[1]), buy: null, fetched_at: now, note: 'يتحدث كل 5 دقائق حسب الموقع' });
   data.parallel = p;
+  const egp = t.match(/EGP جنيه مصري ([\d,]+) جنيه/);
+  if (egp) data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: num(egp[1]), src: 'بازار', url: 'https://bazaar.sd/exchange-rate', fetched_at: now }];
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
 
 // 1b) etcurrency.com parallel USD (P2P indicative, hourly)
@@ -32,16 +34,19 @@ try {
 // 2) elhasel parallel + official + other currencies
 try {
   const t = strip(await get('https://elhasel.com/prices'));
-  const sell = t.match(/السوق الموازي \(الأسود\) · سعر البيع ([\d,]+)/), buy = t.match(/سعر الشراء ([\d,]+)/);
-  const off = t.match(/السعر الرسمي · البنك المركزي كما نُقل ([\d,]+)/), med = t.match(/وسيط \d+ بنكاً ([\d,]+) فرق/);
+  const sellM = t.match(/السوق الموازي \(الأسود\) · سعر البيع ([\d,]+)(?:[\s,]*–\s*([\d,]+))?/), buyM = t.match(/سعر الشراء ([\d,]+)(?:\s*–\s*([\d,]+))?/);
+  const sell = sellM && { lo: sellM[1], hi: sellM[2] }, buy = buyM && { lo: buyM[1], hi: buyM[2] };
+  const off = t.match(/السعر الرسمي · البنك المركزي كما نُقل ([\d,]+)/), medM = t.match(/وسيط (\d+) بنكاً? ([\d,]+) فرق/);
+  const bankak = t.match(/الموازي بالتحويل \(بنكك\) ([\d,]+)/);
   const when = t.match(/آخر سعر قبل ([^ ]+ [^ ]+)/);
   if (!sell) throw new Error('elhasel pattern');
   const p = data.parallel.filter((x) => x.id !== 'elhasel');
-  p.push({ id: 'elhasel', name: 'الحاصل (تقرير مجمّع)', url: 'https://elhasel.com/prices', sell: num(sell[1]), buy: buy ? num(buy[1]) : null, fetched_at: now, note: when ? 'آخر سعر عندهم قبل ' + when[1] : '' });
+  p.push({ id: 'elhasel', name: 'الحاصل (تقرير مجمّع)', url: 'https://elhasel.com/prices', sell: num(sell.lo), sell_hi: sell.hi ? num(sell.hi) : null, buy: buy ? num(buy.lo) : null, buy_hi: buy && buy.hi ? num(buy.hi) : null, fetched_at: now, note: when ? 'آخر سعر عندهم قبل ' + when[1] : '' });
   data.parallel = p;
   const o = [];
   if (off) o.push({ id: 'cbos-quoted', name: 'السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)', url: 'https://elhasel.com/prices', rate: num(off[1]), fetched_at: now });
-  if (med) o.push({ id: 'banks-median', name: 'وسيط أسعار 12 بنكاً (كما نقله الحاصل)', url: 'https://elhasel.com/prices', rate: num(med[1]), fetched_at: now });
+  if (medM) o.push({ id: 'banks-median', name: 'وسيط أسعار ' + medM[1] + ' بنكاً (كما نقله الحاصل)', url: 'https://elhasel.com/prices', rate: num(medM[2]), fetched_at: now });
+  if (bankak) o.push({ id: 'bankak-transfer', name: 'الموازي بالتحويل عبر بنكك (كما نقله الحاصل)', url: 'https://elhasel.com/prices', rate: num(bankak[1]), fetched_at: now });
   if (o.length) data.official = o;
   const names = { 'الريال السعودي': 'SAR', 'الدرهم الإماراتي': 'AED', 'الجنيه المصري': 'EGP', 'اليورو': 'EUR', 'الريال القطري': 'QAR', 'الدينار الكويتي': 'KWD', 'الريال العماني': 'OMR', 'الدينار الليبي': 'LYD' };
   const head = t.slice(t.indexOf('الدولار'), t.indexOf('سعر الدولار اليوم في السودان السوق'));
@@ -110,6 +115,20 @@ try {
   if (!items.length) throw new Error('no commodity reports');
   data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items };
 } catch(e) { data.reports = old.reports || null; data.errors.push('reports: ' + e.message); }
+
+// Local gold price (elhasel p-gold section, with its named report)
+try {
+  const cleanG = t => strip(t).replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
+  const html = await get('https://elhasel.com/prices');
+  const g = html.match(/<section[^>]*id="p-gold"[\s\S]*?<\/section>/)?.[0];
+  if (!g) throw new Error('gold section missing');
+  const nm = g.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1];
+  const unit = g.match(/pcard__code">([^<]+)</)?.[1];
+  const fig = g.match(/pcard__fig">([\d,]+)/)?.[1];
+  const src = g.match(/<li><a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>\s*<span class="preports__nums">([\s\S]*?)<\/span>\s*<span class="preports__when">([\s\S]*?)<\/span>/);
+  if (!fig || !src) throw new Error('gold pattern');
+  data.gold_local = { name: cleanG(nm || 'الذهب'), unit: unit ? cleanG(unit) : '', sell: num(fig), report: { source: cleanG(src[2]), url: src[1].replace(/&amp;/g, '&'), price_text: cleanG(src[3]), date_text: cleanG(src[4]) }, page: 'https://elhasel.com/prices', fetched_at: now };
+} catch (e) { data.gold_local = old.gold_local || null; data.errors.push('gold: ' + e.message); }
 
 // Rate history: one point per run, only from values read in this run (no backfill, nothing invented).
 {
