@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-02T11:30:32.544Z",
+ "generated_at": "2026-12-02T14:33:44.893Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12150,
+   "sell": 12140,
    "buy": null,
-   "fetched_at": "2026-12-02T11:30:32.544Z",
+   "fetched_at": "2026-12-02T14:33:44.893Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12194.49,
-   "buy": 12150,
-   "fetched_at": "2026-12-02T11:30:32.544Z",
-   "note": "رصدهم 2026-12-02 11:26 UTC · يتحدث كل ساعة"
+   "sell": 12192.27,
+   "buy": 12143.19,
+   "fetched_at": "2026-12-02T14:33:44.893Z",
+   "note": "رصدهم 2026-12-02 14:31 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -28,7 +28,7 @@
    "sell_hi": 12350,
    "buy": 11800,
    "buy_hi": 11900,
-   "fetched_at": "2026-12-02T11:30:32.544Z",
+   "fetched_at": "2026-12-02T14:33:44.893Z",
    "note": "آخر سعر عندهم قبل ساعتين الدولار"
   }
  ],
@@ -38,21 +38,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 14 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12000,
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   }
  ],
  "cross": [
@@ -61,56 +61,56 @@
    "name": "الريال السعودي",
    "rate": 3292.54,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3362.47,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 227.31,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13444.37,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3392.86,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38511.33,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30917.12,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1059.11,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   }
  ],
  "goods": {
@@ -119,7 +119,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-02T11:30:32.544Z",
+  "fetched_at": "2026-12-02T14:33:44.893Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5482,13 +5482,13 @@
    "rate": 221,
    "src": "بازار",
    "url": "https://bazaar.sd/exchange-rate",
-   "fetched_at": "2026-12-02T11:30:32.544Z"
+   "fetched_at": "2026-12-02T14:33:44.893Z"
   }
  ],
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T11:30:32.544Z",
+  "fetched_at": "2026-12-02T14:33:44.893Z",
   "items": [
    {
     "name": "البنزين",
@@ -5496,8 +5496,15 @@
     "groups": [
      {
       "context": "السعر المعلن للتر",
-      "status": "المصادر مختلفة",
+      "status": "مؤكد: مصدران مستقلان",
       "reports": [
+       {
+        "source": "راديو تمازج",
+        "url": "https://www.radiotamazuj.org/ar/news/article/%d8%a7%d9%86%d8%b9%d8%af%d8%a7%d9%85-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%8a%d8%b4%d9%84-%d8%ad%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5%d9%84%d8%a7%d8%aa-%d8%a8%d9%88%d9%84%d8%a7",
+        "price_text": "بيع 16,430",
+        "date_text": "2 ديسمبر في 2:51 م",
+        "quote": "تعديل سعر لتر البنزين للمستهلك في جميع محطات الخدمة بالولاية إلى 16,430 جنيهاً، وفق منشور مؤرخ في الأول من ديسمبر"
+       },
        {
         "source": "سودان تربيون",
         "url": "https://sudantribune.net/article/321872",
@@ -6194,12 +6201,12 @@
    "date_text": "1 ديسمبر في 8:52 ص"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T11:30:32.544Z"
+  "fetched_at": "2026-12-02T14:33:44.893Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T11:30:32.544Z",
+  "fetched_at": "2026-12-02T14:33:44.893Z",
   "items": [
    {
     "city": "نيالا",
@@ -6221,7 +6228,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-02T11:30:32.544Z",
+  "fetched_at": "2026-12-02T14:33:44.893Z",
   "items": [
    {
     "item": "sorghum",
@@ -6343,7 +6350,7 @@
         "lo": 1900000,
         "hi": 1900000,
         "day": "26 نوفمبر",
-        "ago": "قبل 6 أيام",
+        "ago": "قبل 7 أيام",
         "stale": false,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/181126/",
@@ -6794,7 +6801,7 @@
         "lo": 10000,
         "hi": 10000,
         "day": "2 ديسمبر",
-        "ago": "قبل ساعتين",
+        "ago": "قبل 5 ساعات",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
@@ -6970,6 +6977,14 @@
    "bazaar": 12150,
    "elhasel": 12250,
    "etcurrency": 12194.49,
+   "official": 4886,
+   "banks": 4534
+  },
+  {
+   "t": "2026-12-02T14:33:44.893Z",
+   "bazaar": 12140,
+   "elhasel": 12250,
+   "etcurrency": 12192.27,
    "official": 4886,
    "banks": 4534
   }
