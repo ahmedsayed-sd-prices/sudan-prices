@@ -130,6 +130,50 @@ try {
   data.gold_local = { name: cleanG(nm || 'الذهب'), unit: unit ? cleanG(unit) : '', sell: num(fig), report: { source: cleanG(src[2]), url: src[1].replace(/&amp;/g, '&'), price_text: cleanG(src[3]), date_text: cleanG(src[4]) }, page: 'https://elhasel.com/prices', fetched_at: now };
 } catch (e) { data.gold_local = old.gold_local || null; data.errors.push('gold: ' + e.message); }
 
+// Per-city dollar (p-cities) + crop exchange prices (p-crops) from elhasel
+try {
+  const html = await get('https://elhasel.com/prices');
+  const cs = html.match(/<section[^>]*id="p-cities"[\s\S]*?<\/section>/)?.[0] || '';
+  const cities = [];
+  for (const m of cs.matchAll(/class="pmap__town"[^>]*aria-label="([^":]+): ([\d,]+)(?: · تحويل ([\d,]+))?"/g))
+    cities.push({ city: m[1], cash: num(m[2]), transfer: m[3] ? num(m[3]) : null });
+  if (!cities.length) throw new Error('cities pattern');
+  data.cities = { source: 'الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم', url: 'https://elhasel.com/prices', fetched_at: now, items: cities };
+} catch (e) { data.cities = old.cities || null; data.errors.push('cities: ' + e.message); }
+try {
+  const html = await get('https://elhasel.com/prices');
+  const u = html.replace(/\\"/g, '"');
+  const heads = [...u.matchAll(/"item":"([a-z-]+)","name":"([^"]+)","markets":(\d+),"ago":"([^"]*)","groups":\[/g)];
+  if (!heads.length) throw new Error('crops pattern');
+  const crops = [];
+  for (let hi = 0; hi < heads.length; hi++) {
+    const start = heads[hi].index;
+    const end = hi + 1 < heads.length ? heads[hi + 1].index : start + 120000;
+    const region = u.slice(start, end);
+    const item = { item: heads[hi][1], name: heads[hi][2], markets: num(heads[hi][3]), ago: heads[hi][4], groups: [] };
+    const seen = new Set();
+    const units = [...region.matchAll(/"unit":"([a-z]+)","unitName":"([^"]+)"/g)];
+    const lineRe = /"town":("(?:[^"]*)"|null),"state":("(?:[^"]*)"|null),[^{]*?"variety":("(?:[^"]*)"|null),"transfer":(true|false),"price":\{"lo":(\d+),"hi":(\d+)\},"day":"([^"]*)","ago":"([^"]*)","stale":(true|false)/g;
+    const unq = (x) => (x === null || x === 'null') ? null : JSON.parse(x);
+    for (const lm of region.matchAll(lineRe)) {
+      let unitName = '';
+      for (const um of units) { if (um.index < lm.index) unitName = um[2]; else break; }
+      const seg = region.slice(lm.index, lm.index + 3000);
+      const rm = seg.match(/"reports":\[\{"source":"([^"]*)","url":"([^"]*)","when":"([^"]*)"/);
+      const line = { town: unq(lm[1]), state: unq(lm[2]), variety: unq(lm[3]), transfer: lm[4] === 'true', lo: num(lm[5]), hi: num(lm[6]), day: lm[7], ago: lm[8], stale: lm[9] === 'true', src: rm ? rm[1] : '', src_url: rm ? rm[2] : '', src_when: rm ? rm[3] : '' };
+      const dk = [line.town, line.variety, line.lo, line.hi, line.day].join('|');
+      if (seen.has(dk)) continue;
+      seen.add(dk);
+      let g = item.groups.find((x) => x.unitName === unitName);
+      if (!g) { g = { unitName, lines: [] }; item.groups.push(g); }
+      g.lines.push(line);
+    }
+    if (item.groups.length) crops.push(item);
+  }
+  if (!crops.length) throw new Error('crops lines missing');
+  data.crops = { source: 'الحاصل، نقلاً عن الصحف الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items: crops };
+} catch (e) { data.crops = old.crops || null; data.errors.push('crops: ' + e.message); }
+
 // Rate history: one point per run, only from values read in this run (no backfill, nothing invented).
 {
   const h = Array.isArray(old.history) ? old.history.slice() : [];
