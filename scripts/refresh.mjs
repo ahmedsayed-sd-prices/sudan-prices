@@ -3,6 +3,10 @@ import fs from 'node:fs';
 const OUT = new URL('../data.json', import.meta.url);
 const SEED_REPORTS = [{"name": "غاز الطبخ", "category": "وقود وغاز", "groups": [{"context": "السعر المعلن للأسطوانة", "status": "آخر سعر معروف", "reports": [{"source": "alaraby.co.uk", "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1", "price_text": "بيع 216,000", "date_text": "23 نوفمبر في 11:13 م", "quote": "عقب صدور قرارات رسمية تحدد سعر الأسطوانة بـ 216 ألف جنيه"}]}]}]; // last published values, kept until a newer report appears
 const GREETING = { text: "مع تحيات عثمان مبروك شكاك", until: "2026-12-03T16:55:00.000Z" };
+const MANUAL_REPORTS = [{ name: "غاز الطبخ", category: "وقود وغاز", groups: [
+ { context: "سعر تعبئة أسطوانة 12.5 كغم في الخرطوم، المتداول في بعض المناطق", status: "تقرير أحدث", manual: true, reports: [{ source: "الحياة اليوم (alhayapress.com)", url: "https://alhayapress.com/74262/", price_text: "يقترب من 270,000", date_text: "1 ديسمبر 2026", quote: "اقترب سعر تعبئة أسطوانة الغاز المنزلية زنة 12.5 كيلوغرام من 270 ألف جنيه، وفق الأسعار المتداولة في بعض المناطق" }] },
+ { context: "الأسعار المعلنة لتعبئة الأسطوانة في الخرطوم", status: "تقرير أحدث", manual: true, reports: [{ source: "الحياة اليوم (alhayapress.com)", url: "https://alhayapress.com/74262/", price_text: "207,000 – 230,000", date_text: "1 ديسمبر 2026", quote: "تراوحت الأسعار المعلنة لاحقاً ما بين 207 – 230 ألف جنيه، ووصلت في بعض الأسواق إلى 250 ألف جنيه" }] }
+] }]; // hand-added from a published report; stays until a newer report replaces it
 let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch {}
 const now = new Date().toISOString();
 const data = { generated_at: now, errors: [], parallel: old.parallel || [], official: old.official || [], cross: old.cross || [], goods: old.goods || null };
@@ -113,6 +117,11 @@ try {
       if (reports.length) groups.push({ context, status, reports });
     }
     if (groups.length) items.push({name, category: /البنزين|الجازولين|غاز/.test(name) ? 'وقود وغاز' : 'خبز وسلع', groups});
+  }
+  for (const m of MANUAL_REPORTS) {
+    const cur = items.find(i => i.name === m.name);
+    if (!cur) items.push({ ...m, groups: [...m.groups] });
+    else for (const g of m.groups) if (!cur.groups.some(x => x.context === g.context)) cur.groups.unshift(g);
   }
   // Standing rule: never hide a published price. Items/groups that vanished from the source stay, flagged carried, with their original date.
   const prior = [...(old.reports?.items || []), ...SEED_REPORTS];
