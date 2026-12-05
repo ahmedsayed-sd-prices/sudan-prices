@@ -315,9 +315,12 @@ function shareImg(){
  x.textAlign='right';x.fillStyle='#666';x.font='26px sans-serif';x.fillText('المصادر: bazaar.sd و elhasel.com و gold-api.com. جنيه سوداني. للاطلاع فقط.',W-50,y+40);x.fillText('ahmedsayed-sd-prices.github.io/sudan-prices',W-50,y+80);
  return new Promise(r=>cv.toBlob(r,'image/png'));
 }
-$('#sh').onclick=async()=>{try{const b=await shareImg();const f=new File([b],'asaar-alyoum.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'أسعار اليوم - السودان'});
- else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='asaar-alyoum.png';a.click()}}catch(e){}};
+$('#sh').onclick=async()=>{const b=$('#sh'),T='أسعار اليوم - السودان',U='https://ahmedsayed-sd-prices.github.io/sudan-prices/',X=T+': سعر الدولار والذهب والسلع في أسواق السودان، كل رقم بمصدره ووقته.',done=m=>{b.textContent=m;setTimeout(()=>b.textContent='مشاركة',2500)};
+ try{if(window.Android&&typeof Android.share==='function'){Android.share(T,X,U);return}}catch(e){}
+ try{if(navigator.share){await navigator.share({title:T,text:X,url:U});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(X+'\n'+U);done('تم نسخ الرابط، الصقه في واتساب');return}catch(e){}
+ try{const t=document.createElement('textarea');t.value=X+'\n'+U;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(ok){done('تم نسخ الرابط، الصقه في واتساب');return}}catch(e){}
+ window.prompt('انسخ الرابط وشاركه:',X+'\n'+U)};
 window.__shareImg=shareImg;
 const setFs=v=>{if(v)document.documentElement.dataset.fs=v;else delete document.documentElement.dataset.fs;store.set('fs',v)};
 setFs(store.get('fs',''));
@@ -333,7 +336,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.04.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.05.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
