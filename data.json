@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-05T19:13:08.612Z",
+ "generated_at": "2026-12-05T22:00:46.023Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12006,
+   "sell": 12030,
    "buy": null,
-   "fetched_at": "2026-12-05T19:13:08.612Z",
+   "fetched_at": "2026-12-05T22:00:46.023Z",
    "note": "يتحدث كل 5 دقائق حسب الموقع"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12114.98,
-   "buy": 12011,
-   "fetched_at": "2026-12-05T19:13:08.612Z",
-   "note": "رصدهم 2026-12-05 19:11 UTC · يتحدث كل ساعة"
+   "sell": 12132.51,
+   "buy": 12040,
+   "fetched_at": "2026-12-05T22:00:46.023Z",
+   "note": "رصدهم 2026-12-05 21:56 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -26,9 +26,9 @@
    "url": "https://elhasel.com/prices",
    "sell": 12200,
    "sell_hi": 12400,
-   "buy": 11970,
-   "buy_hi": 12100,
-   "fetched_at": "2026-12-05T19:13:08.612Z",
+   "buy": 11665,
+   "buy_hi": 11970,
+   "fetched_at": "2026-12-05T22:00:46.023Z",
    "note": "آخر سعر عندهم قبل 3 ساعات"
   }
  ],
@@ -38,79 +38,79 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 13 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4534,
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12100,
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   }
  ],
  "cross": [
   {
    "code": "SAR",
    "name": "الريال السعودي",
-   "rate": 3304.02,
+   "rate": 3105,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
-   "rate": 3320,
+   "rate": 3285,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 220,
+   "rate": 222,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
-   "rate": 13468.01,
+   "rate": 13100,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
-   "rate": 3406.59,
+   "rate": 3235,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
-   "rate": 38725.33,
+   "rate": 38675,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
-   "rate": 31098.99,
+   "rate": 30450,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
-   "rate": 1064.76,
+   "rate": 1063,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   }
  ],
  "goods": {
@@ -119,7 +119,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-05T19:13:08.612Z",
+  "fetched_at": "2026-12-05T22:00:46.023Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5479,16 +5479,16 @@
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 216,
+   "rate": 217,
    "src": "بازار",
    "url": "https://bazaar.sd/exchange-rate",
-   "fetched_at": "2026-12-05T19:13:08.612Z"
+   "fetched_at": "2026-12-05T22:00:46.023Z"
   }
  ],
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-05T19:13:08.612Z",
+  "fetched_at": "2026-12-05T22:00:46.023Z",
   "items": [
    {
     "name": "البنزين",
@@ -6399,10 +6399,10 @@
       "reports": [
        {
         "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/currency-prices-sudan/181581/",
-        "price_text": "بيع 225,000",
-        "date_text": "4 ديسمبر في 1:32 م",
-        "quote": "شهدت أسواق الخرطوم استقرارًا نسبيًا في أسعار عدد من السلع الغذائية الأساسية خلال تعاملات اليوم الجمعة 4 ديسمبر 2026، مع استمرار تباين الأسعار بين الأصناف المختلفة من الدقيق والمنتجات الغذائية والاستهلاكية. وبحسب الأسعار المتداولة، سجل السكر 467,000 جنيه، فيما بلغ سعر الدقيق 225,000 جنيه."
+        "url": "https://almashhadalsudani.com/economic-news/181686/",
+        "price_text": "بيع 220,000",
+        "date_text": "5 ديسمبر في 8:53 م",
+        "quote": "السلع الأساسية الدقيق 220,000"
        }
       ]
      },
@@ -6565,10 +6565,10 @@
       "reports": [
        {
         "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/currency-prices-sudan/181581/",
-        "price_text": "بيع 467,000",
-        "date_text": "4 ديسمبر في 1:32 م",
-        "quote": "شهدت أسواق الخرطوم استقرارًا نسبيًا في أسعار عدد من السلع الغذائية الأساسية خلال تعاملات اليوم الجمعة 4 ديسمبر 2026، مع استمرار تباين الأسعار بين الأصناف المختلفة من الدقيق والمنتجات الغذائية والاستهلاكية. وبحسب الأسعار المتداولة، سجل السكر 467,000 جنيه، فيما بلغ سعر الدقيق 225,000 جنيه."
+        "url": "https://almashhadalsudani.com/economic-news/181686/",
+        "price_text": "بيع 470,000",
+        "date_text": "5 ديسمبر في 8:53 م",
+        "quote": "السلع الأساسية السكر 470,000"
        }
       ]
      },
@@ -6693,20 +6693,20 @@
  "gold_local": {
   "name": "الذهب عيار 21",
   "unit": "للجرام",
-  "sell": 1217000,
+  "sell": 1270000,
   "report": {
    "source": "المشهد السوداني",
-   "url": "https://almashhadalsudani.com/economic-news/181608/",
-   "price_text": "بيع 1,217,000",
-   "date_text": "4 ديسمبر في 6:42 م"
+   "url": "https://almashhadalsudani.com/economic-news/currency-prices-sudan/181688/",
+   "price_text": "بيع 1,270,000",
+   "date_text": "5 ديسمبر في 9:01 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-05T19:13:08.612Z"
+  "fetched_at": "2026-12-05T22:00:46.023Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-05T19:13:08.612Z",
+  "fetched_at": "2026-12-05T22:00:46.023Z",
   "items": [
    {
     "city": "نيالا",
@@ -6728,7 +6728,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-05T19:13:08.612Z",
+  "fetched_at": "2026-12-05T22:00:46.023Z",
   "items": [
    {
     "item": "sorghum",
@@ -7042,7 +7042,7 @@
     "item": "millet",
     "name": "الدخن",
     "markets": 6,
-    "ago": "قبل 5 ساعات",
+    "ago": "قبل 8 ساعات",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7107,7 +7107,7 @@
         "lo": 35000,
         "hi": 35000,
         "day": "5 ديسمبر",
-        "ago": "قبل 5 ساعات",
+        "ago": "قبل 8 ساعات",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/business/economic-news/574253",
@@ -7121,7 +7121,7 @@
         "lo": 35000,
         "hi": 35000,
         "day": "5 ديسمبر",
-        "ago": "قبل 8 ساعات",
+        "ago": "قبل 11 ساعة",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574181",
@@ -7135,7 +7135,7 @@
         "lo": 30000,
         "hi": 30000,
         "day": "5 ديسمبر",
-        "ago": "قبل 8 ساعات",
+        "ago": "قبل 11 ساعة",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574181",
@@ -7190,7 +7190,7 @@
         "lo": 600000,
         "hi": 600000,
         "day": "27 نوفمبر",
-        "ago": "قبل 8 أيام",
+        "ago": "قبل 9 أيام",
         "stale": true,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/571255",
@@ -7343,7 +7343,7 @@
         "lo": 10000,
         "hi": 10000,
         "day": "2 ديسمبر",
-        "ago": "قبل 3 أيام",
+        "ago": "قبل 4 أيام",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
@@ -7799,10 +7799,18 @@
    "etcurrency": 12114.98,
    "official": 4886,
    "banks": 4534
+  },
+  {
+   "t": "2026-12-05T22:00:46.023Z",
+   "bazaar": 12030,
+   "elhasel": 12200,
+   "etcurrency": 12132.51,
+   "official": 4886,
+   "banks": 4534
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-05T19:13:08.612Z",
+  "fetched_at": "2026-12-05T22:00:46.023Z",
   "lists": [
    {
     "id": "khartoum-food",
