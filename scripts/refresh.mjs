@@ -61,9 +61,42 @@ try {
   const cross = [];
   for (const [ar, code] of Object.entries(names)) { const m = head.match(new RegExp(ar + ' ([\\d,.]+)')); if (m) cross.push({ code, name: ar, rate: num(m[1]), url: 'https://elhasel.com/prices', fetched_at: now }); }
   if (cross.length) data.cross = cross;
-  const bk = [], bkr = /<li id="bank-usd\|bank\|[^"]*"[\s\S]*?<span class="prow__name">([^<]+)<\/span><span class="prow__vals"><b>([\d,.]+)<\/b>/g;
-  let bmm; while ((bmm = bkr.exec(raw))) { const nm = bmm[1].replace(/&amp;/g, '&').trim(), rt = num(bmm[2]); if (nm && rt > 0) bk.push({ name: nm, rate: rt }); }
-  if (bk.length >= 5) data.banks = { count: bk.length, items: bk, url: 'https://elhasel.com/prices', note: 'أسعار البيع في البنوك كما نقلتها الصحف، وليست من بنك السودان مباشرة.', fetched_at: now };
+  const chunks = raw.match(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g) || [];
+  let buf = '';
+  for (const c of chunks) { const cm = c.match(/\[1,("(?:[^"\\]|\\.)*")\]/); if (cm) { try { buf += JSON.parse(cm[1]); } catch (e) {} } }
+  let banksRaw = null;
+  const bi = buf.indexOf('"banks":');
+  if (bi >= 0) {
+    const j = bi + 8;
+    let depth = 0, inStr = false, esc = false;
+    for (let k = j; k < buf.length; k++) {
+      const ch = buf[k];
+      if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; }
+      else if (ch === '"') inStr = true;
+      else if (ch === '[') depth++;
+      else if (ch === ']') { depth--; if (depth === 0) { banksRaw = buf.slice(j, k + 1); break; } }
+    }
+  }
+  const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  if (banksRaw) {
+    let arr = []; try { arr = JSON.parse(banksRaw); } catch (e) { arr = []; }
+    const rows = [];
+    for (const b of arr) {
+      if (!b || !b.sell) continue;
+      const sell = typeof b.sell === 'number' ? b.sell : (b.sell.hi || b.sell.lo);
+      if (!sell) continue;
+      const r = (b.reports && b.reports[0]) || {};
+      rows.push({ name: b.bank, rate: sell, buy: b.buy ? (b.buy.lo || null) : null, src: r.source || '', when: r.when || '', words: r.words || '' });
+    }
+    if (rows.length >= 5) {
+      const srt = rows.map((r) => r.rate).sort((a, b) => a - b), med = srt[Math.floor(srt.length / 2)];
+      const d0 = new Date(now), d1 = new Date(Date.parse(now) - 864e5);
+      const okDay = [d0.getUTCDate() + ' ' + MON[d0.getUTCMonth()], d1.getUTCDate() + ' ' + MON[d1.getUTCMonth()]];
+      const kept = rows.filter((r) => Math.abs(r.rate / med - 1) <= 0.15 && okDay.some((p) => r.when.indexOf(p) === 0));
+      const dropped = rows.length - kept.length;
+      if (kept.length >= 3) data.banks = { count: kept.length, seen: rows.length, dropped: dropped, median: med, items: kept, url: 'https://elhasel.com/prices', note: 'آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.', fetched_at: now };
+    }
+  }
 } catch (e) { data.banks = old.banks || null; data.errors.push('elhasel: ' + e.message); }
 
 // 3) WFP food prices via HDX: latest month per commodity, per-market prices, change vs previous month
