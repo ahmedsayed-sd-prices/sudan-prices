@@ -109,7 +109,8 @@ function fxSection(){
  const bk=data.banks;
  if(bk&&bk.items&&bk.items.length){const sb=bk.items.slice().sort((a,b)=>b.rate-a.rate);
   h+=`<h3>الدولار في البنوك، بنكاً بنكاً <span class="tag m">منقول</span></h3><div class="meta">سعر البيع لكل بنك كما نقله مصدره، ولكل رقم يومه · ${link(bk.url,'elhasel.com')} · جُلب: ${when(bk.fetched_at)}</div>`;
-  for(const x of sb)h+=row('bank:'+x.name,'بنك '+x.name+' دولار سعر البيع',`<b>${esc(x.name)}</b><div class="meta">سعر البيع${x.src?' · '+esc(x.src):''}${x.when?' · '+esc(x.when):''} · ${link(bk.url,'elhasel.com')}</div>`,fmt(x.rate,2));
+  for(const x of sb){const sp=(x.buy&&x.rate)?(x.rate/x.buy-1)*100:null;
+   h+=row('bank:'+x.name,'بنك '+x.name+' دولار شراء بيع',`<b>${esc(x.name)}</b><div class="meta">شراء <span class="n">${x.buy?fmt(x.buy):'-'}</span> · بيع <span class="n">${fmt(x.rate,2)}</span>${sp!==null?' · فرق '+fmt(sp,2)+'٪':''}${x.src?' · '+esc(x.src):''}${x.when?' · '+esc(x.when):''} · ${link(bk.url,'elhasel.com')}</div>`,fmt(x.rate,2))}
   h+=`<div class="note">${esc(bk.note||'')}${(bk.seen&&bk.seen>bk.count)?' نعرض '+bk.count+' من '+bk.seen+' بنكاً نقلهم المصدر.':''} وسيط البنوك المنشور <span class="n">${bk.median?fmt(bk.median):'-'}</span> جنيه.</div>`}
  const ct=data.cities;
  if(ct&&ct.items&&ct.items.length){h+=`<h3>الدولار حسب المدينة <span class="tag m">منقول</span></h3>`;
@@ -335,7 +336,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.06.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.06.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
