@@ -106,6 +106,11 @@ function fxSection(){
   for(const x of p){if(off)h+=`<div>${esc(x.name)}: أعلى من الرسمي بـ <span class="n">${fmt(x.sell-off.rate)}</span> جنيه (<span class="n">${fmt((x.sell/off.rate-1)*100,0)}٪</span>)</div>`;
    if(bank)h+=`<div>${esc(x.name)}: أعلى من وسيط البنوك بـ <span class="n">${fmt(x.sell-bank.rate)}</span> جنيه (<span class="n">${fmt((x.sell/bank.rate-1)*100,0)}٪</span>)</div>`}
   h+=`</div>`}
+ const bk=data.banks;
+ if(bk&&bk.items&&bk.items.length){const sb=bk.items.slice().sort((a,b)=>b.rate-a.rate);
+  h+=`<h3>الدولار في البنوك، بنكاً بنكاً <span class="tag m">منقول</span></h3><div class="meta">سعر البيع لكل بنك كما نقلته الصحف · ${link(bk.url,'elhasel.com')} · جُلب: ${when(bk.fetched_at)}</div>`;
+  for(const x of sb)h+=row('bank:'+x.name,'بنك '+x.name+' دولار سعر البيع',`<b>${esc(x.name)}</b><div class="meta">سعر البيع · ${link(bk.url,'elhasel.com')}</div>`,fmt(x.rate,2));
+  h+=`<div class="note">${esc(bk.note||'')} الفرق بين أعلى بنك وأدنى بنك كبير، وسعر التحويل قد يختلف عن النقد.</div>`}
  const ct=data.cities;
  if(ct&&ct.items&&ct.items.length){h+=`<h3>الدولار حسب المدينة <span class="tag m">منقول</span></h3>`;
   for(const x of ct.items)h+=row('city:'+x.city,'دولار '+x.city+' مدينة نقداً تحويل',`<b>${esc(x.city)}</b><div class="meta">${x.cash?`نقداً أو دون تحديد <span class="n">${fmt(x.cash)}</span>`:''}${x.cash&&x.transfer?' · ':''}${x.transfer?`بالتحويل (بنكك) <span class="n">${fmt(x.transfer)}</span>`:''}<br>المصدر: ${link(ct.url,'elhasel.com')} · جُلب: ${when(ct.fetched_at)}</div>`,fmt(x.cash||x.transfer));
@@ -330,7 +335,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.05.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.06.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
