@@ -96,8 +96,8 @@ function fxSection(){
  const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=d.cross||[];
  let h=`<section data-cat="fx"><h2>العملات</h2><h3>الدولار - السوق الموازي <span class="tag o">غير رسمي</span></h3>`;
  if(!p.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div><div>${chg(x.id,x.sell)}</div>`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
- if(p.length>1){const s=p.map(x=>x.sell);h+=`<div class="note">المصادر تختلف قليلاً. لا نحسب متوسطاً. الفرق بينها: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}
+ for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div><div>${chg(x.id,x.sell)}</div>`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
+ if(p.length>1){const fr=p.filter(x=>!x.error);const s=(fr.length>1?fr:p).map(x=>x.sell);h+=`<div class="note">${fr.length<p.length?'الفرق محسوب بين المصادر التي قُرئت في آخر تحديث فقط. ':''}المصادر تختلف قليلاً. لا نحسب متوسطاً. الفرق بينها: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}
  h+=`<h3>الدولار - الرسمي والبنوك <span class="tag">رسمي</span></h3>`;
  if(!o.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
  for(const x of o)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}<div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
@@ -236,7 +236,7 @@ function srcSection(){
  ['gold-api.com','سعر أونصة الذهب عالمياً','https://gold-api.com',gold?gold.at:null,'يُقرأ مباشرة من جهازك عند الفتح. جرام الذهب بالجنيه محسوب وليس سعر الصاغة.'],
  ['برنامج الأغذية العالمي (WFP) عبر HDX','أسعار السلع الغذائية بالتجزئة حسب السوق','https://data.humdata.org/dataset/wfp-food-prices-for-sudan',g.fetched_at,'بيانات شهرية، آخر شهر '+(g.month?g.month.slice(0,7):'؟')+'. ليست أسعار اليوم.']];
  let h=`<section data-cat="src"><h2>المصادر وحدودها</h2><div class="note">كل رقم في التطبيق يأتي من هذه المصادر فقط. ما لا نجده نتركه فارغاً.</div>`;
- for(const [n,w,u,t,l] of S)h+=`<div class="row"><div class="rb"><b>${esc(n)}</b><div class="meta">${esc(w)}</div><div class="meta">${link(u,u.replace('https://',''))} · آخر جلب: ${t?when(t)+' ('+ago(t)+')':'غير معروف'}</div><div class="meta">${esc(l)}</div></div></div>`;
+ for(const [n,w,u,t,l] of S)h+=`<div class="row"><div class="rb"><b>${esc(n)}</b><div class="meta">${esc(w)}</div><div class="meta">${link(u,u.replace('https://',''))} · آخر جلب: ${t?when(t)+' ('+ago(t)+')':'غير معروف'}</div>${(function(){const id={'bazaar.sd':'bazaar','elhasel.com':'elhasel','etcurrency.com':'etcurrency'}[n];const x=id&&(d.parallel||[]).find(z=>z.id===id);return x&&x.error?`<div class="meta">⚠ ${esc(x.error)}</div>`:'';})()}<div class="meta">${esc(l)}</div></div></div>`;
  h+=`<h3>حالة البيانات</h3><div class="meta">آخر تحديث للملف: ${when(d.generated_at)} (${ago(d.generated_at)})<br>عدد قراءات تاريخ الدولار المسجلة: <span class="n">${(d.history||[]).length}</span><br>أخطاء آخر تحديث: ${e.length?esc(e.join(' | ')):'لا يوجد'}<br>إصدار التطبيق: <span class="n">${WV}</span></div></section>`;return h;
 }
 function setSection(){
@@ -336,7 +336,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.06.5',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.07.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
