@@ -336,10 +336,10 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.07.4',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.07.5',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
-  const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
   let html='';
   if(m.web.version!==WV){html=`<b>يوجد تحديث جديد</b>${li(m.web.changelog_ar)}<button id="u1">حدّث الآن</button>`;box.innerHTML=html;box.style.display='block';
    $('#u1').onclick=async()=>{try{for(const k of await caches.keys())await caches.delete(k);const r=await navigator.serviceWorker.getRegistrations();for(const x of r)await x.unregister()}catch(e){}location.reload()};return}
