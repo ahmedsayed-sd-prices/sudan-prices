@@ -230,13 +230,12 @@ function marketSection(){
 }
 function srcSection(){
  const d=data,g=d.goods||{},r=d.reports||{};const e=(d.errors||[]);
- const S=[['bazaar.sd','سعر الدولار الموازي (بازار)','https://bazaar.sd/exchange-rate',(d.parallel||[]).find(x=>x.id==='bazaar')?.fetched_at,'نقرأه كل 3 ساعات تقريباً. الموقع نفسه يتحدث كل 5 دقائق، لذا قد يكون الرقم أقدم من الواقع.'],
- ['elhasel.com','دولار موازي (تقرير مجمّع)، الرسمي كما نقله، وسيط البنوك، الموازي بالتحويل (بنكك)، الدولار حسب المدينة، العملات الأخرى، الذهب المحلي، بورصة المحاصيل، تقارير الوقود والخبز والدقيق والسكر','https://elhasel.com/prices',(d.parallel||[]).find(x=>x.id==='elhasel')?.fetched_at,'موقع وسيط يجمع تقارير الصحف. لا نخترع أو نعدل أرقامه. الرسمي ليس من بنك السودان مباشرة.'],
+ const S=[ ['elhasel.com','دولار موازي (تقرير مجمّع)، الرسمي كما نقله، وسيط البنوك، الموازي بالتحويل (بنكك)، الدولار حسب المدينة، العملات الأخرى، الذهب المحلي، بورصة المحاصيل، تقارير الوقود والخبز والدقيق والسكر','https://elhasel.com/prices',(d.parallel||[]).find(x=>x.id==='elhasel')?.fetched_at,'موقع وسيط يجمع تقارير الصحف. لا نخترع أو نعدل أرقامه. الرسمي ليس من بنك السودان مباشرة.'],
  ['etcurrency.com','دولار موازي (مؤشر P2P إرشادي)','https://etcurrency.com/usd-to-sdg-black-market',(d.parallel||[]).find(x=>x.id==='etcurrency')?.fetched_at,'مؤشر إرشادي يتحدث كل ساعة. ليس سعر صرافة ملزم وقد يتأخر عن السوق الفعلي.'],
  ['gold-api.com','سعر أونصة الذهب عالمياً','https://gold-api.com',gold?gold.at:null,'يُقرأ مباشرة من جهازك عند الفتح. جرام الذهب بالجنيه محسوب وليس سعر الصاغة.'],
  ['برنامج الأغذية العالمي (WFP) عبر HDX','أسعار السلع الغذائية بالتجزئة حسب السوق','https://data.humdata.org/dataset/wfp-food-prices-for-sudan',g.fetched_at,'بيانات شهرية، آخر شهر '+(g.month?g.month.slice(0,7):'؟')+'. ليست أسعار اليوم.']];
  let h=`<section data-cat="src"><h2>المصادر وحدودها</h2><div class="note">كل رقم في التطبيق يأتي من هذه المصادر فقط. ما لا نجده نتركه فارغاً.</div>`;
- for(const [n,w,u,t,l] of S)h+=`<div class="row"><div class="rb"><b>${esc(n)}</b><div class="meta">${esc(w)}</div><div class="meta">${link(u,u.replace('https://',''))} · آخر جلب: ${t?when(t)+' ('+ago(t)+')':'غير معروف'}</div>${(function(){const id={'bazaar.sd':'bazaar','elhasel.com':'elhasel','etcurrency.com':'etcurrency'}[n];const x=id&&(d.parallel||[]).find(z=>z.id===id);return x&&x.error?`<div class="meta">⚠ ${esc(x.error)}</div>`:'';})()}<div class="meta">${esc(l)}</div></div></div>`;
+ for(const [n,w,u,t,l] of S)h+=`<div class="row"><div class="rb"><b>${esc(n)}</b><div class="meta">${esc(w)}</div><div class="meta">${link(u,u.replace('https://',''))} · آخر جلب: ${t?when(t)+' ('+ago(t)+')':'غير معروف'}</div>${(function(){const id={'elhasel.com':'elhasel','etcurrency.com':'etcurrency'}[n];const x=id&&(d.parallel||[]).find(z=>z.id===id);return x&&x.error?`<div class="meta">⚠ ${esc(x.error)}</div>`:'';})()}<div class="meta">${esc(l)}</div></div></div>`;
  h+=`<h3>حالة البيانات</h3><div class="meta">آخر تحديث للملف: ${when(d.generated_at)} (${ago(d.generated_at)})<br>عدد قراءات تاريخ الدولار المسجلة: <span class="n">${(d.history||[]).length}</span><br>أخطاء آخر تحديث: ${e.length?esc(e.join(' | ')):'لا يوجد'}<br>إصدار التطبيق: <span class="n">${WV}</span></div></section>`;return h;
 }
 function setSection(){
@@ -336,7 +335,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.07.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.07.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
