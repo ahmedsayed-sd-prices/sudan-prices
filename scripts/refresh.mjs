@@ -19,7 +19,7 @@ const arWhen = (w) => { const m = String(w).match(/(\d{1,2})\s+(\S+)\s+في\s+(\
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12142, buy: null, read_at: '2026-12-07T16:18:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 8 دقائق' };
+const BAZAAR = { sell: 12142, buy: null, read_at: '2026-12-07T18:18:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 8 دقائق' };
 try {
   const p0 = data.parallel.filter((x) => x.id !== 'bazaar');
   p0.push({ id: 'bazaar', name: 'بازار (السوق الموازي)', url: 'https://bazaar.sd/exchange-rate', sell: BAZAAR.sell, buy: BAZAAR.buy, fetched_at: BAZAAR.read_at, note: 'قُرئ من صفحة بازار بمتصفح حقيقي · الصفحة تقول: ' + BAZAAR.page });
