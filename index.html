@@ -96,8 +96,16 @@ function fxSection(){
  const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=d.cross||[];
  let h=`<section data-cat="fx"><h2>العملات</h2><h3>الدولار - السوق الموازي <span class="tag o">غير رسمي</span></h3>`;
  if(!p.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div><div>${chg(x.id,x.sell)}</div>`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
- if(p.length>1){const fr=p.filter(x=>!x.error);const s=(fr.length>1?fr:p).map(x=>x.sell);h+=`<div class="note">${fr.length<p.length?'الفرق محسوب بين المصادر التي قُرئت في آخر تحديث فقط. ':''}المصادر تختلف قليلاً. لا نحسب متوسطاً. الفرق بينها: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}
+ for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div><div>${x.sell_hi?'':chg(x.id,x.sell)}</div>`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
+ const bd=d.bazaar_daily;
+ if(bd&&bd.rows&&bd.rows.length){const r0=bd.rows[0],r7=bd.rows[7]||null;
+  h+=`<details><summary>سجل بازار اليومي · ${bd.rows.length} يوماً</summary>`;
+  for(const r of bd.rows)h+=`<div class="rep"><span>${esc(r.d)}</span> · <span class="n">${fmt(r.v)}</span>${r.c?' · '+esc(r.c):''}</div>`;
+  h+=`<div class="meta">جدول "آخر 14 يوم" كما ينشره ${link(bd.url,'bazaar.sd')} · قُرئ: ${when(bd.read_at)}. التواريخ والأرقام والتغيّر اليومي كما نشرها الموقع.</div>`;
+  if(r7)h+=`<div class="meta">محسوب: من ${esc(r7.d)} (${fmt(r7.v)}) إلى ${esc(r0.d)} (${fmt(r0.v)}) = ${r0.v-r7.v>0?'+':''}${fmt(r0.v-r7.v)} جنيه (${fmt((r0.v/r7.v-1)*100,1)}٪).</div>`;
+  h+=`</details>`}
+ if(p.length>1){const fr=p.filter(x=>!x.error),single=fr.filter(x=>!x.sell_hi);
+  if(single.length>1){const s=single.map(x=>x.sell);h+=`<div class="note">${fr.length<p.length?'الفرق محسوب بين المصادر التي قُرئت في آخر تحديث فقط. ':''}${fr.length>single.length?'التقرير المجمّع ينشر نطاقاً لا رقماً واحداً، فاستثنيناه من هذا الحساب. ':''}لا نحسب متوسطاً. الفرق بين المصادر التي تنشر رقماً واحداً: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}}
  h+=`<h3>الدولار - الرسمي والبنوك <span class="tag">رسمي</span></h3>`;
  if(!o.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
  for(const x of o)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}<div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
@@ -119,8 +127,9 @@ function fxSection(){
  const all=(d.history||[]);const lim=hRange==='7d'?Date.now()-7*864e5:0;
  h+=`<h3>تاريخ سعر الدولار الموازي <span class="tag m">من تسجيلنا</span></h3><div class="sel"><select id="hr-s"><option value="7d" ${hRange==='7d'?'selected':''}>آخر 7 أيام</option><option value="all" ${hRange==='all'?'selected':''}>كل المسجل</option></select></div>`;
  let any=false;
- for(const k of ['bazaar','elhasel','etcurrency']){const pts=all.filter(e=>e[k]&&new Date(e.t)>=lim).map(e=>({l:new Date(e.t).toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'short'})+' '+new Date(e.t).toLocaleTimeString('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit'}),v:e[k]}));
+ for(const k of ['bazaar','etcurrency']){const pts=all.filter(e=>e[k]&&new Date(e.t)>=lim).map(e=>({l:new Date(e.t).toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'short'})+' '+new Date(e.t).toLocaleTimeString('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit'}),v:e[k]}));
   if(pts.length>1){any=true;const vs=pts.map(z=>z.v);h+=`<div class="meta">${({bazaar:'بازار',elhasel:'الحاصل',etcurrency:'إي تي كارنسي'})[k]||k} · ${pts.length} قراءة · أدنى <span class="n">${fmt(Math.min(...vs))}</span> · أعلى <span class="n">${fmt(Math.max(...vs))}</span></div>${spark(pts,v=>fmt(v))}`}}
+ if(all.some(e=>e.elhasel))h+=`<div class="meta">سلسلة الحاصل لا تُرسم: أرقامه نطاق لا سعر واحد، فتُعرض في بطاقته بتاريخها بدل رسمها كسعر.</div>`;
  if(!any)h+=`<div class="meta">التسجيل بدأ من تحديثاتنا فقط (كل 3 ساعات تقريباً وقد تتأخر). لا نخترع أرقاماً قديمة. يظهر الرسم بعد قراءتين على الأقل في المدة المختارة.</div>`;
  // alerts
  const opts=[...p.map(x=>`<option value="p:${esc(x.id)}">الدولار (${esc(x.name.split(' ')[0])})</option>`),...c.map(x=>`<option value="c:${esc(x.code)}">${esc(x.name)}</option>`)].join('');
@@ -230,7 +239,7 @@ function marketSection(){
 }
 function srcSection(){
  const d=data,g=d.goods||{},r=d.reports||{};const e=(d.errors||[]);
- const S=[['bazaar.sd','سعر الدولار الموازي (بازار) - يُقرأ بمتصفح حقيقي لأن الموقع يحجب القراءة الآلية','https://bazaar.sd/exchange-rate',(d.parallel||[]).find(x=>x.id==='bazaar')?.fetched_at,'نفتح صفحة بازار في متصفح عادي ونقرأ السعر الظاهر. كل قراءة بتاريخها، وما بين القراءات يظهر الرقم بعمره الحقيقي.'],
+ const S=[['bazaar.sd','سعر الدولار الموازي (بازار) - يُقرأ بمتصفح حقيقي لأن الموقع يحجب القراءة الآلية','https://bazaar.sd/exchange-rate',(d.parallel||[]).find(x=>x.id==='bazaar')?.fetched_at,'نفتح صفحة بازار في متصفح عادي ونقرأ السعر الظاهر ثلاث مرات يومياً (7 ص، 1 م، 8 م). كل قراءة بتاريخها، وما بين القراءات يبقى الرقم بعمره الحقيقي، وسجل الأيام الأربعة عشر من جدول بازار نفسه.'],
   ['elhasel.com','دولار موازي (تقرير مجمّع)، الرسمي كما نقله، وسيط البنوك، الموازي بالتحويل (بنكك)، الدولار حسب المدينة، العملات الأخرى، الذهب المحلي، بورصة المحاصيل، تقارير الوقود والخبز والدقيق والسكر','https://elhasel.com/prices',(d.parallel||[]).find(x=>x.id==='elhasel')?.fetched_at,'موقع وسيط يجمع تقارير الصحف. لا نخترع أو نعدل أرقامه. الرسمي ليس من بنك السودان مباشرة.'],
  ['etcurrency.com','دولار موازي (مؤشر P2P إرشادي)','https://etcurrency.com/usd-to-sdg-black-market',(d.parallel||[]).find(x=>x.id==='etcurrency')?.fetched_at,'مؤشر إرشادي يتحدث كل ساعة. ليس سعر صرافة ملزم وقد يتأخر عن السوق الفعلي.'],
  ['gold-api.com','سعر أونصة الذهب عالمياً','https://gold-api.com',gold?gold.at:null,'يُقرأ مباشرة من جهازك عند الفتح. جرام الذهب بالجنيه محسوب وليس سعر الصاغة.'],
@@ -336,7 +345,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.07.6',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.08.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
