@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T11:28:38.666Z",
+ "generated_at": "2026-12-08T13:37:21.264Z",
  "errors": [],
  "parallel": [
   {
@@ -15,10 +15,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12237.99,
-   "buy": 12179.89,
-   "fetched_at": "2026-12-08T11:28:38.666Z",
-   "note": "رصدهم 2026-12-08 11:26 UTC · يتحدث كل ساعة"
+   "sell": 12278.99,
+   "buy": 12206.07,
+   "fetched_at": "2026-12-08T13:37:21.264Z",
+   "note": "رصدهم 2026-12-08 13:36 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -28,8 +28,8 @@
    "sell_hi": null,
    "buy": 12000,
    "buy_hi": null,
-   "fetched_at": "2026-12-08T11:28:38.666Z",
-   "note": "آخر سعر عندهم قبل 5 ساعات",
+   "fetched_at": "2026-12-08T13:37:21.264Z",
+   "note": "آخر سعر عندهم قبل ساعة الدولار",
    "range_note": ""
   },
   {
@@ -48,21 +48,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   }
  ],
  "cross": [
@@ -71,56 +71,56 @@
    "name": "الريال السعودي",
    "rate": 3223.92,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3294.3,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 224.57,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13088.15,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3324.17,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38784.74,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 31168.83,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1031,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:28:38.666Z"
+   "fetched_at": "2026-12-08T13:37:21.264Z"
   }
  ],
  "goods": {
@@ -129,7 +129,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-08T11:28:38.666Z",
+  "fetched_at": "2026-12-08T13:37:21.264Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5589,9 +5589,9 @@
     "name": "بنك الخرطوم",
     "rate": 4886.38,
     "buy": 4850,
-    "src": "أخبار السودان",
-    "when": "7 ديسمبر في 12:30 م",
-    "words": "بنك الخرطوم 4850.00 4886.38 مستقر"
+    "src": "المشهد السوداني",
+    "when": "8 ديسمبر في 2:05 م",
+    "words": "كما سجل الدولار الأمريكي سعر شراء للتحويل 4850.00 جنيهًا وسعر شراء نقد 4850.00 جنيهًا، بينما بلغ سعر البيع 4886.38 جنيهًا."
    },
    {
     "name": "بنك العمال الوطني وبنك أم درمان الوطني",
@@ -5628,12 +5628,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-08T11:28:38.666Z"
+  "fetched_at": "2026-12-08T13:37:21.264Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-08T11:28:38.666Z",
+  "fetched_at": "2026-12-08T13:37:21.264Z",
   "items": [
    {
     "name": "البنزين",
@@ -6231,11 +6231,31 @@
       "status": "تقرير واحد",
       "reports": [
        {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1885665",
+        "price_text": "بيع 71,500",
+        "date_text": "8 ديسمبر في 2:25 م",
+        "quote": "إن سعر جالون البنزين ارتفع من 49,500 جنيه إلى 71,500 جنيه"
+       },
+       {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%8a%d9%81%d8%a7%d9%82%d9%85-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5",
         "price_text": "بيع 71,500",
         "date_text": "7 ديسمبر في 12:51 م",
         "quote": "إن سعر جالون البنزين ارتفع من 49,500 جنيه إلى 71,500 جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق أم درمان، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1885665",
+        "price_text": "بيع 76,000",
+        "date_text": "8 ديسمبر في 2:25 م",
+        "quote": "فيما وصل السعر إلى 76 ألف جنيه في بعض المحطات"
        }
       ]
      },
@@ -6513,9 +6533,16 @@
       ]
      },
      {
-      "context": "سعر السوق أم درمان، لـ 25",
+      "context": "سعر السوق أم درمان، للجوال",
       "status": "تقرير واحد",
       "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1885665",
+        "price_text": "بيع 220,000",
+        "date_text": "8 ديسمبر في 2:25 م",
+        "quote": "جوال الدقيق زنة 25 كيلوغراماً: 220 ألف جنيه"
+       },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%8a%d9%81%d8%a7%d9%82%d9%85-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5",
@@ -6550,6 +6577,20 @@
         "quote": "وفي ولاية الجزيرة، أخطرت شركات الدقيق أصحاب المخابز بتعديل أسعار منتجاتها، وحددت سعر الجوال زنة 50 كيلوغراماً عند 340 ألف جنيه، مقابل 214 ألف جنيه للجوال زنة 25 كيلوغراماً."
        }
       ]
+     },
+     {
+      "context": "سعر السوق أم درمان، لـ 25",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%8a%d9%81%d8%a7%d9%82%d9%85-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5",
+        "price_text": "بيع 220,000",
+        "date_text": "7 ديسمبر في 12:51 م",
+        "quote": "وجوال الدقيق 25 كيلو 220 ألف جنيه"
+       }
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق الخرطوم، لـ 25",
@@ -6723,9 +6764,16 @@
       ]
      },
      {
-      "context": "سعر السوق أم درمان، لـ 50",
+      "context": "سعر السوق أم درمان، للجوال",
       "status": "تقرير واحد",
       "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1885665",
+        "price_text": "بيع 470,000",
+        "date_text": "8 ديسمبر في 2:25 م",
+        "quote": "جوال السكر زنة 50 كيلوغراماً: 470 ألف جنيه"
+       },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%8a%d9%81%d8%a7%d9%82%d9%85-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5",
@@ -6786,6 +6834,20 @@
         "quote": "800 ألف جنيه عبر التطبيق"
        }
       ]
+     },
+     {
+      "context": "سعر السوق أم درمان، لـ 50",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%8a%d9%81%d8%a7%d9%82%d9%85-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5",
+        "price_text": "بيع 470,000",
+        "date_text": "7 ديسمبر في 12:51 م",
+        "quote": "بلغ سعر جوال السكر زنة 50 كيلو 470 ألف جنيه"
+       }
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق الخرطوم، لـ 50",
@@ -6913,12 +6975,12 @@
    "date_text": "7 ديسمبر في 6:30 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-08T11:28:38.666Z"
+  "fetched_at": "2026-12-08T13:37:21.264Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-08T11:28:38.666Z",
+  "fetched_at": "2026-12-08T13:37:21.264Z",
   "items": [
    {
     "city": "نيالا",
@@ -6940,7 +7002,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-08T11:28:38.666Z",
+  "fetched_at": "2026-12-08T13:37:21.264Z",
   "items": [
    {
     "item": "sorghum",
@@ -7555,6 +7617,25 @@
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%ac%d8%af%d9%8a%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%ba%d8%a7%d8%b2-%d8%a7%d9%84%d8%b7%d9%87%d9%8a-%d9%88%d8%a7%d9%84%d8%ae%d8%a8%d8%b2-%d9%88",
         "src_when": "16 نوفمبر في 4:59 م"
+       }
+      ]
+     },
+     {
+      "unitName": "للجوال",
+      "lines": [
+       {
+        "town": "أم درمان",
+        "state": "الخرطوم",
+        "variety": null,
+        "transfer": false,
+        "lo": 367000,
+        "hi": 367000,
+        "day": "8 ديسمبر",
+        "ago": "قبل ساعة",
+        "stale": false,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1885665",
+        "src_when": "8 ديسمبر في 2:25 م"
        }
       ]
      }
@@ -8191,10 +8272,18 @@
    "etcurrency": 12239.96,
    "official": 4886,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-08T13:37:21.264Z",
+   "bazaar": null,
+   "elhasel": 12100,
+   "etcurrency": 12278.99,
+   "official": 4886,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-08T11:28:38.666Z",
+  "fetched_at": "2026-12-08T13:37:21.264Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
