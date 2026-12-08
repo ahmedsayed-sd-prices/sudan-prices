@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T11:24:48.104Z",
+ "generated_at": "2026-12-08T11:28:38.666Z",
  "errors": [],
  "parallel": [
   {
@@ -15,10 +15,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12239.96,
-   "buy": 12180,
-   "fetched_at": "2026-12-08T11:24:48.104Z",
-   "note": "رصدهم 2026-12-08 11:21 UTC · يتحدث كل ساعة"
+   "sell": 12237.99,
+   "buy": 12179.89,
+   "fetched_at": "2026-12-08T11:28:38.666Z",
+   "note": "رصدهم 2026-12-08 11:26 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -28,7 +28,7 @@
    "sell_hi": null,
    "buy": 12000,
    "buy_hi": null,
-   "fetched_at": "2026-12-08T11:24:48.104Z",
+   "fetched_at": "2026-12-08T11:28:38.666Z",
    "note": "آخر سعر عندهم قبل 5 ساعات",
    "range_note": ""
   },
@@ -48,21 +48,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   }
  ],
  "cross": [
@@ -71,56 +71,56 @@
    "name": "الريال السعودي",
    "rate": 3223.92,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3294.3,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 224.57,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13088.15,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3324.17,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38784.74,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 31168.83,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1031,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-08T11:24:48.104Z"
+   "fetched_at": "2026-12-08T11:28:38.666Z"
   }
  ],
  "goods": {
@@ -129,7 +129,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-08T11:24:48.104Z",
+  "fetched_at": "2026-12-08T11:28:38.666Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5577,22 +5577,6 @@
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
    "fetched_at": "2026-12-08T11:20:00.000Z"
-  },
-  {
-   "code": "KWD",
-   "name": "الدينار الكويتي",
-   "rate": 38784.74,
-   "src": "almashhad.com",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/391425180268337-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85",
-   "fetched_at": "2026-12-08T02:22:00.000Z"
-  },
-  {
-   "code": "OMR",
-   "name": "الريال العماني",
-   "rate": 31168.83,
-   "src": "almashhad.com",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/391425180268337-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85",
-   "fetched_at": "2026-12-08T02:22:00.000Z"
   }
  ],
  "banks": {
@@ -5644,12 +5628,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-08T11:24:48.104Z"
+  "fetched_at": "2026-12-08T11:28:38.666Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-08T11:24:48.104Z",
+  "fetched_at": "2026-12-08T11:28:38.666Z",
   "items": [
    {
     "name": "البنزين",
@@ -6929,12 +6913,12 @@
    "date_text": "7 ديسمبر في 6:30 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-08T11:24:48.104Z"
+  "fetched_at": "2026-12-08T11:28:38.666Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-08T11:24:48.104Z",
+  "fetched_at": "2026-12-08T11:28:38.666Z",
   "items": [
    {
     "city": "نيالا",
@@ -6956,7 +6940,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-08T11:24:48.104Z",
+  "fetched_at": "2026-12-08T11:28:38.666Z",
   "items": [
    {
     "item": "sorghum",
@@ -8210,7 +8194,7 @@
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-08T11:24:48.104Z",
+  "fetched_at": "2026-12-08T11:28:38.666Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
