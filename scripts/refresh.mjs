@@ -19,9 +19,9 @@ const arWhen = (w) => { const m = String(w).match(/(\d{1,2})\s+(\S+)\s+في\s+(\
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12169, buy: null, read_at: '2026-12-08T05:20:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 6 دقائق', egp: 218.0, egp_change: '▲ +0.93%',
+const BAZAAR = { sell: 12181, buy: null, read_at: '2026-12-08T11:20:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 5 دقائق', egp: 219.0, egp_change: '▲ +1.39%',
  daily: [
-  { d: '2026-12-08', v: 12169, c: '+0.6%' }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
+  { d: '2026-12-08', v: 12181, c: '+0.7%' }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
   { d: '2026-12-05', v: 12074, c: '-0.6%' }, { d: '2026-12-04', v: 12145, c: '+0.1%' }, { d: '2026-12-03', v: 12128, c: '-0.1%' },
   { d: '2026-12-02', v: 12141, c: '-0.1%' }, { d: '2026-12-01', v: 12150, c: '-0.1%' }, { d: '2026-11-30', v: 12160, c: '+0.5%' },
   { d: '2026-11-29', v: 12096, c: '-0.4%' }, { d: '2026-11-28', v: 12140, c: '-1.5%' }, { d: '2026-11-27', v: 12328, c: '-0.8%' },
@@ -32,7 +32,9 @@ try {
   data.parallel = p0;
   data.bazaar_daily = { source: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate', read_at: BAZAAR.read_at, label: 'آخر 14 يوم', rows: BAZAAR.daily };
   data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
-  data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at }];
+  data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at },
+   { code: 'KWD', name: 'الدينار الكويتي', rate: 38784.74, src: 'almashhad.com', url: 'https://www.almashhad.com/article/174515324408726-economy/391425180268337-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85', fetched_at: '2026-12-08T02:22:00.000Z' },
+   { code: 'OMR', name: 'الريال العماني', rate: 31168.83, src: 'almashhad.com', url: 'https://www.almashhad.com/article/174515324408726-economy/391425180268337-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85', fetched_at: '2026-12-08T02:22:00.000Z' }];
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
 
 // 1b) etcurrency.com parallel USD (P2P indicative, hourly)
