@@ -32,9 +32,7 @@ try {
   data.parallel = p0;
   data.bazaar_daily = { source: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate', read_at: BAZAAR.read_at, label: 'آخر 14 يوم', rows: BAZAAR.daily };
   data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
-  data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at },
-   { code: 'KWD', name: 'الدينار الكويتي', rate: 38784.74, src: 'almashhad.com', url: 'https://www.almashhad.com/article/174515324408726-economy/391425180268337-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85', fetched_at: '2026-12-08T02:22:00.000Z' },
-   { code: 'OMR', name: 'الريال العماني', rate: 31168.83, src: 'almashhad.com', url: 'https://www.almashhad.com/article/174515324408726-economy/391425180268337-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85', fetched_at: '2026-12-08T02:22:00.000Z' }];
+  data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at }];
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
 
 // 1b) etcurrency.com parallel USD (P2P indicative, hourly)
