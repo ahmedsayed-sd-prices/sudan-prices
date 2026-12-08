@@ -104,9 +104,9 @@ function fxSection(){
  const bd=d.bazaar_daily;
  if(bd&&bd.rows&&bd.rows.length){const r0=bd.rows[0],r7=bd.rows[7]||null;
   h+=`<details><summary>سجل بازار اليومي · ${bd.rows.length} يوماً</summary>`;
-  for(const r of bd.rows)h+=`<div class="rep"><span>${esc(r.d)}</span> · <span class="n">${fmt(r.v)}</span>${r.c?' · '+esc(r.c):''}</div>`;
+  for(const r of bd.rows){const dt=new Date(r.d+'T12:00:00Z');const lab=dt.toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'});h+=`<div class="rep"><span class="n">${fmt(r.v)}</span> · ${esc(lab)}${r.c?' · '+esc(r.c):''}</div>`};
   h+=`<div class="meta">جدول "آخر 14 يوم" كما ينشره ${link(bd.url,'bazaar.sd')} · قُرئ: ${when(bd.read_at)}. التواريخ والأرقام والتغيّر اليومي كما نشرها الموقع.</div>`;
-  if(r7)h+=`<div class="meta">محسوب: من ${esc(r7.d)} (${fmt(r7.v)}) إلى ${esc(r0.d)} (${fmt(r0.v)}) = ${r0.v-r7.v>0?'+':''}${fmt(r0.v-r7.v)} جنيه (${fmt((r0.v/r7.v-1)*100,1)}٪).</div>`;
+  if(r7){const l0=new Date(r0.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}),l7=new Date(r7.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'});h+=`<div class="meta">محسوب: من ${esc(l7)} (${fmt(r7.v)}) إلى ${esc(l0)} (${fmt(r0.v)}) = ${r0.v-r7.v>0?'+':''}${fmt(r0.v-r7.v)} جنيه (${fmt((r0.v/r7.v-1)*100,1)}٪).</div>`};
   h+=`</details>`}
  if(p.length>1){const fr=p.filter(x=>!x.error),single=fr.filter(x=>!x.sell_hi);
   if(single.length>1){const s=single.map(x=>x.sell);h+=`<div class="note">${fr.length<p.length?'الفرق محسوب بين المصادر التي قُرئت في آخر تحديث فقط. ':''}${fr.length>single.length?'التقرير المجمّع ينشر نطاقاً لا رقماً واحداً، فاستثنيناه من هذا الحساب. ':''}لا نحسب متوسطاً. الفرق بين المصادر التي تنشر رقماً واحداً: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}}
@@ -349,7 +349,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.08.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.08.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
