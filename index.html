@@ -133,6 +133,8 @@ function fxSection(){
  let any=false;
  for(const k of ['bazaar','etcurrency']){const pts=all.filter(e=>e[k]&&new Date(e.t)>=lim).map(e=>({l:new Date(e.t).toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'short'})+' '+new Date(e.t).toLocaleTimeString('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit'}),v:e[k]}));
   if(pts.length>1){any=true;const vs=pts.map(z=>z.v);h+=`<div class="meta">${({bazaar:'بازار',elhasel:'الحاصل',etcurrency:'إي تي كارنسي'})[k]||k} · ${pts.length} قراءة · أدنى <span class="n">${fmt(Math.min(...vs))}</span> · أعلى <span class="n">${fmt(Math.max(...vs))}</span></div>${spark(pts,v=>fmt(v))}`}}
+ const bd0=d.bazaar_daily;
+ if(bd0&&bd0.rows&&bd0.rows.length>1){const rv=bd0.rows.slice().reverse().map(r=>({l:r.d,v:r.v}));h+=`<div class="meta">بازار · ${bd0.rows.length} يوماً كما ينشرها الموقع نفسه · أدنى <span class="n">${fmt(Math.min(...rv.map(z=>z.v)))}</span> · أعلى <span class="n">${fmt(Math.max(...rv.map(z=>z.v)))}</span> · ${link(bd0.url,'bazaar.sd')}</div>${spark(rv,v=>fmt(v))}`}
  if(all.some(e=>e.elhasel))h+=`<div class="meta">سلسلة الحاصل لا تُرسم: أرقامه نطاق لا سعر واحد، فتُعرض في بطاقته بتاريخها بدل رسمها كسعر.</div>`;
  if(!any)h+=`<div class="meta">التسجيل بدأ من تحديثاتنا فقط (كل 3 ساعات تقريباً وقد تتأخر). لا نخترع أرقاماً قديمة. يظهر الرسم بعد قراءتين على الأقل في المدة المختارة.</div>`;
  // alerts
@@ -349,7 +351,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.08.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.08.4',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
