@@ -19,11 +19,20 @@ const arWhen = (w) => { const m = String(w).match(/(\d{1,2})\s+(\S+)\s+في\s+(\
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12142, buy: null, read_at: '2026-12-07T18:18:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 8 دقائق' };
+const BAZAAR = { sell: 12169, buy: null, read_at: '2026-12-08T05:20:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 6 دقائق', egp: 218.0, egp_change: '▲ +0.93%',
+ daily: [
+  { d: '2026-12-08', v: 12169, c: '+0.6%' }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
+  { d: '2026-12-05', v: 12074, c: '-0.6%' }, { d: '2026-12-04', v: 12145, c: '+0.1%' }, { d: '2026-12-03', v: 12128, c: '-0.1%' },
+  { d: '2026-12-02', v: 12141, c: '-0.1%' }, { d: '2026-12-01', v: 12150, c: '-0.1%' }, { d: '2026-11-30', v: 12160, c: '+0.5%' },
+  { d: '2026-11-29', v: 12096, c: '-0.4%' }, { d: '2026-11-28', v: 12140, c: '-1.5%' }, { d: '2026-11-27', v: 12328, c: '-0.8%' },
+  { d: '2026-11-26', v: 12424, c: '+0.7%' }, { d: '2026-11-25', v: 12334, c: '+1.3%' }] };
 try {
   const p0 = data.parallel.filter((x) => x.id !== 'bazaar');
   p0.push({ id: 'bazaar', name: 'بازار (السوق الموازي)', url: 'https://bazaar.sd/exchange-rate', sell: BAZAAR.sell, buy: BAZAAR.buy, fetched_at: BAZAAR.read_at, note: 'قُرئ من صفحة بازار بمتصفح حقيقي · الصفحة تقول: ' + BAZAAR.page });
   data.parallel = p0;
+  data.bazaar_daily = { source: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate', read_at: BAZAAR.read_at, label: 'آخر 14 يوم', rows: BAZAAR.daily };
+  data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
+  data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at }];
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
 
 // 1b) etcurrency.com parallel USD (P2P indicative, hourly)
@@ -48,7 +57,9 @@ try {
   const when = t.match(/آخر سعر قبل ([^ ]+ [^ ]+)/);
   if (!sell) throw new Error('elhasel pattern');
   const p = data.parallel.filter((x) => x.id !== 'elhasel');
-  p.push({ id: 'elhasel', name: 'الحاصل (تقرير مجمّع)', url: 'https://elhasel.com/prices', sell: num(sell.lo), sell_hi: sell.hi ? num(sell.hi) : null, buy: buy ? num(buy.lo) : null, buy_hi: buy && buy.hi ? num(buy.hi) : null, fetched_at: now, note: when ? 'آخر سعر عندهم قبل ' + when[1] : '' });
+  const loIsMedicine = String(sell.lo).replace(/[\s,]/g, '') === '9500';
+  p.push({ id: 'elhasel', name: 'الحاصل (تقرير مجمّع)', url: 'https://elhasel.com/prices', sell: num(sell.lo), sell_hi: sell.hi ? num(sell.hi) : null, buy: buy ? num(buy.lo) : null, buy_hi: buy && buy.hi ? num(buy.hi) : null, fetched_at: now, note: when ? 'آخر سعر عندهم قبل ' + when[1] : '',
+   range_note: sell.hi ? ('النطاق كما نشره الحاصل' + (loIsMedicine ? '، والرقم الأدنى 9,500 يطابق رقماً ورد في تقرير عن سعر دولار الدواء لا في سعر السوق' : '') + '. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر.') : '' });
   data.parallel = p;
   const o = [];
   if (off) o.push({ id: 'cbos-quoted', name: 'السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)', url: 'https://elhasel.com/prices', rate: num(off[1]), fetched_at: now });
