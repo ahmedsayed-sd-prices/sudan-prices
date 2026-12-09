@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T19:25:39.095Z",
+ "generated_at": "2026-12-09T22:28:44.409Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12435,
-   "buy": 12375,
-   "fetched_at": "2026-12-09T19:25:39.095Z",
-   "note": "رصدهم 2026-12-09 19:21 UTC · يتحدث كل ساعة"
+   "sell": 12450,
+   "buy": 12388,
+   "fetched_at": "2026-12-09T22:28:44.409Z",
+   "note": "رصدهم 2026-12-09 22:26 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": 12265,
    "buy": 11735,
    "buy_hi": null,
-   "fetched_at": "2026-12-09T19:25:39.095Z",
-   "note": "آخر سعر عندهم قبل 14 ساعة",
+   "fetched_at": "2026-12-09T22:28:44.409Z",
+   "note": "آخر سعر عندهم قبل 17 ساعة",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -49,14 +49,14 @@
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   }
  ],
  "cross": [
@@ -65,56 +65,56 @@
    "name": "الريال السعودي",
    "rate": 3125,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3294.3,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 224.57,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13088.15,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3260,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38784.74,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30635,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1055,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T19:25:39.095Z"
+   "fetched_at": "2026-12-09T22:28:44.409Z"
   }
  ],
  "goods": {
@@ -123,7 +123,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-09T19:25:39.095Z",
+  "fetched_at": "2026-12-09T22:28:44.409Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5622,12 +5622,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-09T19:25:39.095Z"
+  "fetched_at": "2026-12-09T22:28:44.409Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T19:25:39.095Z",
+  "fetched_at": "2026-12-09T22:28:44.409Z",
   "items": [
    {
     "name": "البنزين",
@@ -6916,12 +6916,12 @@
    "date_text": "8 ديسمبر في 8:17 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T19:25:39.095Z"
+  "fetched_at": "2026-12-09T22:28:44.409Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T19:25:39.095Z",
+  "fetched_at": "2026-12-09T22:28:44.409Z",
   "items": [
    {
     "city": "نيالا",
@@ -6943,7 +6943,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T19:25:39.095Z",
+  "fetched_at": "2026-12-09T22:28:44.409Z",
   "items": [
    {
     "item": "sorghum",
@@ -7182,7 +7182,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 22 يوماً",
+        "ago": "قبل 23 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7196,7 +7196,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 22 يوماً",
+        "ago": "قبل 23 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7210,7 +7210,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 22 يوماً",
+        "ago": "قبل 23 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7224,7 +7224,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 22 يوماً",
+        "ago": "قبل 23 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7280,7 +7280,7 @@
     "item": "millet",
     "name": "الدخن",
     "markets": 6,
-    "ago": "قبل 3 أيام",
+    "ago": "قبل 4 أيام",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7293,7 +7293,7 @@
         "lo": 1700000,
         "hi": 1700000,
         "day": "6 ديسمبر",
-        "ago": "قبل 3 أيام",
+        "ago": "قبل 4 أيام",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574470",
@@ -7414,7 +7414,7 @@
         "lo": 600000,
         "hi": 600000,
         "day": "27 نوفمبر",
-        "ago": "قبل 12 يوماً",
+        "ago": "قبل 13 يوماً",
         "stale": true,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/571255",
@@ -7433,7 +7433,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 22 يوماً",
+        "ago": "قبل 23 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7488,7 +7488,7 @@
     "item": "groundnuts",
     "name": "الفول السوداني",
     "markets": 2,
-    "ago": "قبل 22 يوماً",
+    "ago": "قبل 23 يوماً",
     "groups": [
      {
       "unitName": "للأردب",
@@ -7520,7 +7520,7 @@
         "lo": 350000,
         "hi": 400000,
         "day": "17 نوفمبر",
-        "ago": "قبل 22 يوماً",
+        "ago": "قبل 23 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7534,7 +7534,7 @@
         "lo": 300000,
         "hi": 300000,
         "day": "17 نوفمبر",
-        "ago": "قبل 22 يوماً",
+        "ago": "قبل 23 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7548,7 +7548,7 @@
         "lo": 10000,
         "hi": 10000,
         "day": "2 ديسمبر",
-        "ago": "قبل 7 أيام",
+        "ago": "قبل 8 أيام",
         "stale": true,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
@@ -7562,7 +7562,7 @@
         "lo": 1200000,
         "hi": 1200000,
         "day": "17 نوفمبر",
-        "ago": "قبل 22 يوماً",
+        "ago": "قبل 23 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -8375,10 +8375,18 @@
    "etcurrency": 12435,
    "official": null,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-09T22:28:44.409Z",
+   "bazaar": null,
+   "elhasel": 12100,
+   "etcurrency": 12450,
+   "official": null,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-09T19:25:39.095Z",
+  "fetched_at": "2026-12-09T22:28:44.409Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
