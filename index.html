@@ -100,7 +100,7 @@ function fxSection(){
  const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=d.cross||[];
  let h=`<section data-cat="fx"><h2>العملات</h2><h3>الدولار - السوق الموازي <span class="tag o">غير رسمي</span></h3>`;
  if(!p.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div><div>${x.sell_hi?'':chg(x.id,x.sell)}</div>`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
+ for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div><div>${x.sell_hi?'':chg(x.id,x.sell)}</div>${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span></div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
  const bd=d.bazaar_daily;
  if(bd&&bd.rows&&bd.rows.length){const r0=bd.rows[0],r7=bd.rows[7]||null;
   h+=`<details><summary>سجل بازار اليومي · ${bd.rows.length} يوماً</summary>`;
@@ -351,7 +351,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.09.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.09.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
