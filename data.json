@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T05:22:24.900Z",
+ "generated_at": "2026-12-09T08:09:45.068Z",
  "errors": [],
  "parallel": [
   {
@@ -15,10 +15,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12315.84,
-   "buy": 12236.23,
-   "fetched_at": "2026-12-09T05:22:24.900Z",
-   "note": "رصدهم 2026-12-09 05:21 UTC · يتحدث كل ساعة"
+   "sell": 12343,
+   "buy": 12250,
+   "fetched_at": "2026-12-09T08:09:45.068Z",
+   "note": "رصدهم 2026-12-09 08:06 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -28,8 +28,8 @@
    "sell_hi": 12265,
    "buy": 11735,
    "buy_hi": 12000,
-   "fetched_at": "2026-12-09T05:22:24.900Z",
-   "note": "آخر سعر عندهم قبل 11 ساعة",
+   "fetched_at": "2026-12-09T08:09:45.068Z",
+   "note": "آخر سعر عندهم قبل 14 ساعة",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -48,14 +48,14 @@
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   }
  ],
  "cross": [
@@ -64,56 +64,56 @@
    "name": "الريال السعودي",
    "rate": 3125,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3294.3,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 224.57,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13088.15,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3260,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38784.74,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30635,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1055,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T05:22:24.900Z"
+   "fetched_at": "2026-12-09T08:09:45.068Z"
   }
  ],
  "goods": {
@@ -122,7 +122,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-09T05:22:24.900Z",
+  "fetched_at": "2026-12-09T08:09:45.068Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5621,12 +5621,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-09T05:22:24.900Z"
+  "fetched_at": "2026-12-09T08:09:45.068Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T05:22:24.900Z",
+  "fetched_at": "2026-12-09T08:09:45.068Z",
   "items": [
    {
     "name": "البنزين",
@@ -6675,7 +6675,7 @@
     "groups": [
      {
       "context": "سعر السوق للجوال",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "أخبار السودان",
@@ -6924,12 +6924,12 @@
    "date_text": "8 ديسمبر في 8:17 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T05:22:24.900Z"
+  "fetched_at": "2026-12-09T08:09:45.068Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T05:22:24.900Z",
+  "fetched_at": "2026-12-09T08:09:45.068Z",
   "items": [
    {
     "city": "نيالا",
@@ -6951,13 +6951,13 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T05:22:24.900Z",
+  "fetched_at": "2026-12-09T08:09:45.068Z",
   "items": [
    {
     "item": "sorghum",
     "name": "الذرة",
     "markets": 9,
-    "ago": "قبل 16 ساعة",
+    "ago": "قبل 19 ساعة",
     "groups": [
      {
       "unitName": "للجوال",
@@ -6970,7 +6970,7 @@
         "lo": 1350000,
         "hi": 1400000,
         "day": "8 ديسمبر",
-        "ago": "قبل 16 ساعة",
+        "ago": "قبل 19 ساعة",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
@@ -6984,7 +6984,7 @@
         "lo": 1300000,
         "hi": 1300000,
         "day": "8 ديسمبر",
-        "ago": "قبل 16 ساعة",
+        "ago": "قبل 19 ساعة",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
@@ -7040,7 +7040,7 @@
         "lo": 116000,
         "hi": 116000,
         "day": "8 ديسمبر",
-        "ago": "قبل 16 ساعة",
+        "ago": "قبل 19 ساعة",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
@@ -7246,7 +7246,7 @@
         "lo": 125000,
         "hi": 125000,
         "day": "8 ديسمبر",
-        "ago": "قبل 16 ساعة",
+        "ago": "قبل 19 ساعة",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
@@ -7622,7 +7622,7 @@
         "lo": 367000,
         "hi": 367000,
         "day": "8 ديسمبر",
-        "ago": "قبل 17 ساعة",
+        "ago": "قبل 20 ساعة",
         "stale": false,
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1885665",
@@ -8327,10 +8327,18 @@
    "etcurrency": 12315.84,
    "official": null,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-09T08:09:45.068Z",
+   "bazaar": null,
+   "elhasel": 12100,
+   "etcurrency": 12343,
+   "official": null,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-09T05:22:24.900Z",
+  "fetched_at": "2026-12-09T08:09:45.068Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
