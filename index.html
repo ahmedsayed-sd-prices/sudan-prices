@@ -41,7 +41,7 @@ html[data-fs=lg] body{zoom:1.15}html[data-fs=xl] body{zoom:1.3}
 textarea{width:100%;font:inherit;font-size:12px;color:var(--tx);background:var(--inp);border:1px solid var(--bd);border-radius:10px;padding:8px;min-height:70px;direction:ltr}
 .q{width:76px}.ghost{background:var(--bd);color:var(--tx)}
 </style></head><body>
-<header><div><h1>أسعار اليوم - السودان <span id="gr" hidden></span></h1><p id="stamp">الدولار والعملات والذهب والسلع. كل رقم معه مصدره ووقته.</p></div><div class="hb"><button id="sh" title="مشاركة">مشاركة</button><button id="th" title="الوضع الليلي">◐</button></div></header>
+<header><div><h1>أسعار اليوم - السودان <span id="gr" hidden></span></h1><p id="stamp">الدولار والعملات والذهب والسلع. كل رقم معه مصدره ووقته.</p></div><div class="hb"><button id="th" title="الوضع الليلي">◐</button></div></header>
 <div id="upd"></div>
 <div id="alertb"></div>
 <div id="banner"></div>
@@ -60,7 +60,7 @@ textarea{width:100%;font:inherit;font-size:12px;color:var(--tx);background:var(-
 </nav>
 <div class="search"><input id="q" type="search" placeholder="ابحث: دولار، ذهب، دقيق، بنزين، عيش..."></div>
 <main id="app"><section>جاري التحميل...</section></main>
-<footer><button id="r">تحديث</button> <button id="wa" class="ghost">إرسال واتساب</button> <button id="cp" class="ghost">نسخ نص</button><p>معلومات للاطلاع فقط وليست عرض بيع أو شراء. الأسعار تختلف بين المدن والتجار.</p></footer>
+<footer><button id="r">تحديث</button> <button id="cp" class="ghost">نسخ نص</button><p>معلومات للاطلاع فقط وليست عرض بيع أو شراء. الأسعار تختلف بين المدن والتجار.</p></footer>
 <script>
 const $=s=>document.querySelector(s),fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
 const tz='Africa/Khartoum';
@@ -344,7 +344,7 @@ function shareText(){const {par,off,bank}=rates(),c=data.cross||[];const L=['أ�
  for(const x of par)L.push(x.name+': '+fmt(x.sell));if(off)L.push('الرسمي (كما نقله الحاصل): '+fmt(off.rate));if(bank)L.push('وسيط البنوك: '+fmt(bank.rate));
  for(const k of ['SAR','AED','EGP']){const x=c.find(z=>z.code===k);if(x)L.push(x.name+' (موازي): '+fmt(x.rate,2))}
  L.push('المصادر: bazaar.sd و elhasel.com. جنيه سوداني. للاطلاع فقط.','https://ahmedsayed-sd-prices.github.io/sudan-prices/');return L.join('\n')}
-$('#wa').onclick=()=>{toast('النموذج للعرض فقط');};
+
 $('#cp').onclick=async()=>{if(!data)return;const b=$('#cp');try{await navigator.clipboard.writeText(shareText());b.textContent='تم النسخ'}catch{b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ نص',2000)};
 window.__shareText=()=>shareText();
 async function run(){await Promise.all([loadData(),loadGold()]);render()}
