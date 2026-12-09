@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T18:26:58.818Z",
+ "generated_at": "2026-12-09T19:25:39.095Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12415,
-   "buy": 12370.2,
-   "fetched_at": "2026-12-09T18:26:58.818Z",
-   "note": "رصدهم 2026-12-09 18:26 UTC · يتحدث كل ساعة"
+   "sell": 12435,
+   "buy": 12375,
+   "fetched_at": "2026-12-09T19:25:39.095Z",
+   "note": "رصدهم 2026-12-09 19:21 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": 12265,
    "buy": 11735,
    "buy_hi": null,
-   "fetched_at": "2026-12-09T18:26:58.818Z",
-   "note": "آخر سعر عندهم قبل 13 ساعة",
+   "fetched_at": "2026-12-09T19:25:39.095Z",
+   "note": "آخر سعر عندهم قبل 14 ساعة",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -49,14 +49,14 @@
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   }
  ],
  "cross": [
@@ -65,56 +65,56 @@
    "name": "الريال السعودي",
    "rate": 3125,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3294.3,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 224.57,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13088.15,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3260,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38784.74,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30635,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1055,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T18:26:58.818Z"
+   "fetched_at": "2026-12-09T19:25:39.095Z"
   }
  ],
  "goods": {
@@ -123,7 +123,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-09T18:26:58.818Z",
+  "fetched_at": "2026-12-09T19:25:39.095Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5622,12 +5622,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-09T18:26:58.818Z"
+  "fetched_at": "2026-12-09T19:25:39.095Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T18:26:58.818Z",
+  "fetched_at": "2026-12-09T19:25:39.095Z",
   "items": [
    {
     "name": "البنزين",
@@ -5643,32 +5643,6 @@
         "price_text": "بيع 16,430",
         "date_text": "3 ديسمبر في 10:58 ص",
         "quote": "authorities raised the petrol price to 16,430 Sudanese pounds per litre from Wednesday."
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573395",
-        "price_text": "بيع 76,000",
-        "date_text": "2 ديسمبر في 8:49 م",
-        "quote": "فيما حددت الولاية الشمالية سعر الجالون بـ76 ألف جنيه"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن بورتسودان، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573395",
-        "price_text": "بيع 65,000",
-        "date_text": "2 ديسمبر في 8:49 م",
-        "quote": "وكانت الأسعار قد حددت في مدينة بورتسودان عند 65 ألف جنيه"
        }
       ]
      },
@@ -5689,19 +5663,6 @@
         "price_text": "بيع 76,000",
         "date_text": "7 ديسمبر في 12:51 م",
         "quote": "إن سعر جالون البنزين بلغ 76 ألف جنيه في بعض محطات الوقود"
-       }
-      ]
-     },
-     {
-      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573395",
-        "price_text": "بيع 75,000",
-        "date_text": "2 ديسمبر في 8:49 م",
-        "quote": "ثم إلى 75 ألف جنيه اعتبارا من الثلاثاء الأول من ديسمبر"
        }
       ]
      },
@@ -5789,6 +5750,48 @@
         "quote": "إذ تبلغ فاتورة ملء خزان سيارة صغيرة بسعة 10 جالونات نحو 780 ألف جنيه في دنقلا ووادي حلفا، على أساس سعر 78 ألف جنيه للجالون"
        }
       ]
+     },
+     {
+      "context": "السعر المعلن للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573395",
+        "price_text": "بيع 76,000",
+        "date_text": "2 ديسمبر في 8:49 م",
+        "quote": "فيما حددت الولاية الشمالية سعر الجالون بـ76 ألف جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن بورتسودان، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573395",
+        "price_text": "بيع 65,000",
+        "date_text": "2 ديسمبر في 8:49 م",
+        "quote": "وكانت الأسعار قد حددت في مدينة بورتسودان عند 65 ألف جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/573395",
+        "price_text": "بيع 75,000",
+        "date_text": "2 ديسمبر في 8:49 م",
+        "quote": "ثم إلى 75 ألف جنيه اعتبارا من الثلاثاء الأول من ديسمبر"
+       }
+      ],
+      "carried": true
      },
      {
       "context": "السعر المعلن الوحدة غير مذكورة في المصدر",
@@ -6913,12 +6916,12 @@
    "date_text": "8 ديسمبر في 8:17 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T18:26:58.818Z"
+  "fetched_at": "2026-12-09T19:25:39.095Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T18:26:58.818Z",
+  "fetched_at": "2026-12-09T19:25:39.095Z",
   "items": [
    {
     "city": "نيالا",
@@ -6940,7 +6943,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T18:26:58.818Z",
+  "fetched_at": "2026-12-09T19:25:39.095Z",
   "items": [
    {
     "item": "sorghum",
@@ -8364,10 +8367,18 @@
    "etcurrency": 12415,
    "official": null,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-09T19:25:39.095Z",
+   "bazaar": null,
+   "elhasel": 12100,
+   "etcurrency": 12435,
+   "official": null,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-09T18:26:58.818Z",
+  "fetched_at": "2026-12-09T19:25:39.095Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
