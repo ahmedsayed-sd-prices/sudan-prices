@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T14:00:10.958Z",
+ "generated_at": "2026-12-09T16:57:12.363Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12396.54,
-   "buy": 12350.9,
-   "fetched_at": "2026-12-09T14:00:10.958Z",
-   "note": "رصدهم 2026-12-09 13:56 UTC · يتحدث كل ساعة"
+   "sell": 12424.03,
+   "buy": 12359.96,
+   "fetched_at": "2026-12-09T16:57:12.363Z",
+   "note": "رصدهم 2026-12-09 16:56 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -28,9 +28,9 @@
    "sell": 12100,
    "sell_hi": 12265,
    "buy": 11735,
-   "buy_hi": 12000,
-   "fetched_at": "2026-12-09T14:00:10.958Z",
-   "note": "آخر سعر عندهم قبل 20 ساعة",
+   "buy_hi": null,
+   "fetched_at": "2026-12-09T16:57:12.363Z",
+   "note": "آخر سعر عندهم قبل 12 ساعة",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -49,14 +49,14 @@
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   }
  ],
  "cross": [
@@ -65,56 +65,56 @@
    "name": "الريال السعودي",
    "rate": 3125,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3294.3,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 224.57,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13088.15,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3260,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38784.74,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30635,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1055,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-09T14:00:10.958Z"
+   "fetched_at": "2026-12-09T16:57:12.363Z"
   }
  ],
  "goods": {
@@ -123,7 +123,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-09T14:00:10.958Z",
+  "fetched_at": "2026-12-09T16:57:12.363Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5622,12 +5622,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-09T14:00:10.958Z"
+  "fetched_at": "2026-12-09T16:57:12.363Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T14:00:10.958Z",
+  "fetched_at": "2026-12-09T16:57:12.363Z",
   "items": [
    {
     "name": "البنزين",
@@ -5643,20 +5643,6 @@
         "price_text": "بيع 16,430",
         "date_text": "3 ديسمبر في 10:58 ص",
         "quote": "authorities raised the petrol price to 16,430 Sudanese pounds per litre from Wednesday."
-       },
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883518",
-        "price_text": "بيع 16,809",
-        "date_text": "2 ديسمبر في 6:49 م",
-        "quote": "وبلغ سعر اللتر 16,809 جنيهات في مدن كوستي وربك والقطينة والدويم"
-       },
-       {
-        "source": "راديو دبنقا",
-        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%b2%d9%8a%d8%a7%d8%af%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%b3%d8%b9%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d8%a8%d9%86%d8%b3%d8%a8%d8%a9-%d8%aa%d8%aa%d8%ac%d8%a7%d9%88",
-        "price_text": "بيع 16,809",
-        "date_text": "2 ديسمبر في 4:57 م",
-        "quote": "واللتر بـ16,809 جنيهات، في مدن كوستي وربك والقطينة والدويم"
        }
       ]
      },
@@ -5670,59 +5656,6 @@
         "price_text": "بيع 76,000",
         "date_text": "2 ديسمبر في 8:49 م",
         "quote": "فيما حددت الولاية الشمالية سعر الجالون بـ76 ألف جنيه"
-       },
-       {
-        "source": "راديو دبنقا",
-        "url": "https://www.dabangasudan.org/en/all-news/article/alarm-at-45-petrol-price-hike-across-sudan",
-        "price_text": "بيع 75,640",
-        "date_text": "2 ديسمبر في 6:16 م",
-        "quote": "The new price was set at SDG 75,640 per gallon"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883518",
-        "price_text": "بيع 75,000",
-        "date_text": "2 ديسمبر في 6:49 م",
-        "quote": "و75 ألفاً في كسلا"
-       },
-       {
-        "source": "راديو دبنقا",
-        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%b2%d9%8a%d8%a7%d8%af%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%b3%d8%b9%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d8%a8%d9%86%d8%b3%d8%a8%d8%a9-%d8%aa%d8%aa%d8%ac%d8%a7%d9%88",
-        "price_text": "بيع 75,000",
-        "date_text": "2 ديسمبر في 4:57 م",
-        "quote": "بينما بلغ سعره في كسلا 75 ألف جنيه"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن القضارف، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883518",
-        "price_text": "بيع 75,600",
-        "date_text": "2 ديسمبر في 6:49 م",
-        "quote": "و75,600 جنيه في القضارف"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن القضارف، للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883518",
-        "price_text": "بيع 75,600",
-        "date_text": "2 ديسمبر في 6:49 م",
-        "quote": "القضارف 75,600 جنيه الجالون"
        }
       ]
      },
@@ -5741,7 +5674,7 @@
      },
      {
       "context": "سعر السوق للجالون",
-      "status": "مؤكد: مصدران مستقلان",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "المشهد السوداني",
@@ -5769,26 +5702,6 @@
         "price_text": "بيع 75,000",
         "date_text": "2 ديسمبر في 8:49 م",
         "quote": "ثم إلى 75 ألف جنيه اعتبارا من الثلاثاء الأول من ديسمبر"
-       },
-       {
-        "source": "راديو دبنقا",
-        "url": "https://www.dabangasudan.org/en/all-news/article/alarm-at-45-petrol-price-hike-across-sudan",
-        "price_text": "بيع 75,000",
-        "date_text": "2 ديسمبر في 6:16 م",
-        "quote": "while it has reached SDG 75,000 in Kassala"
-       }
-      ]
-     },
-     {
-      "context": "سعر السوق للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "راديو دبنقا",
-        "url": "https://www.dabangasudan.org/en/all-news/article/alarm-at-45-petrol-price-hike-across-sudan",
-        "price_text": "بيع 16,430",
-        "date_text": "2 ديسمبر في 6:16 م",
-        "quote": "the price of a litre of petrol has reached SDG 16,430"
        }
       ]
      },
@@ -5827,7 +5740,7 @@
      },
      {
       "context": "سعر السوق بورتسودان، للجالون",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "المشهد السوداني",
@@ -5840,7 +5753,7 @@
      },
      {
       "context": "سعر السوق دنقلا، للجالون",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "المشهد السوداني",
@@ -5853,7 +5766,7 @@
      },
      {
       "context": "سعر السوق كسلا، للجالون",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "المشهد السوداني",
@@ -5866,7 +5779,7 @@
      },
      {
       "context": "سعر السوق وادي حلفا، للجالون",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "المشهد السوداني",
@@ -5876,6 +5789,69 @@
         "quote": "إذ تبلغ فاتورة ملء خزان سيارة صغيرة بسعة 10 جالونات نحو 780 ألف جنيه في دنقلا ووادي حلفا، على أساس سعر 78 ألف جنيه للجالون"
        }
       ]
+     },
+     {
+      "context": "السعر المعلن الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
+        "price_text": "بيع 75,000",
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "و75 ألفاً في كسلا"
+       },
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%b2%d9%8a%d8%a7%d8%af%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%b3%d8%b9%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d8%a8%d9%86%d8%b3%d8%a8%d8%a9-%d8%aa%d8%aa%d8%ac%d8%a7%d9%88",
+        "price_text": "بيع 75,000",
+        "date_text": "2 ديسمبر في 4:57 م",
+        "quote": "بينما بلغ سعره في كسلا 75 ألف جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن القضارف، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
+        "price_text": "بيع 75,600",
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "و75,600 جنيه في القضارف"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن القضارف، للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883518",
+        "price_text": "بيع 75,600",
+        "date_text": "2 ديسمبر في 6:49 م",
+        "quote": "القضارف 75,600 جنيه الجالون"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق للتر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/en/all-news/article/alarm-at-45-petrol-price-hike-across-sudan",
+        "price_text": "بيع 16,430",
+        "date_text": "2 ديسمبر في 6:16 م",
+        "quote": "the price of a litre of petrol has reached SDG 16,430"
+       }
+      ],
+      "carried": true
      },
      {
       "context": "السعر المعلن أبوحمد، الوحدة غير مذكورة في المصدر",
@@ -6733,7 +6709,7 @@
      },
      {
       "context": "سعر السوق زالنجي، للكيلو",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "دارفور24",
@@ -6937,12 +6913,12 @@
    "date_text": "8 ديسمبر في 8:17 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T14:00:10.958Z"
+  "fetched_at": "2026-12-09T16:57:12.363Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T14:00:10.958Z",
+  "fetched_at": "2026-12-09T16:57:12.363Z",
   "items": [
    {
     "city": "نيالا",
@@ -6964,7 +6940,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-09T14:00:10.958Z",
+  "fetched_at": "2026-12-09T16:57:12.363Z",
   "items": [
    {
     "item": "sorghum",
@@ -7114,7 +7090,7 @@
         "lo": 1900000,
         "hi": 1900000,
         "day": "26 نوفمبر",
-        "ago": "قبل 13 يوماً",
+        "ago": "قبل 14 يوماً",
         "stale": true,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/181126/",
@@ -7189,7 +7165,7 @@
         "lo": 2100000,
         "hi": 2100000,
         "day": "20 نوفمبر",
-        "ago": "قبل 19 يوماً",
+        "ago": "قبل 20 يوماً",
         "stale": true,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/180671/",
@@ -8372,10 +8348,18 @@
    "etcurrency": 12396.54,
    "official": null,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-09T16:57:12.363Z",
+   "bazaar": null,
+   "elhasel": 12100,
+   "etcurrency": 12424.03,
+   "official": null,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-09T14:00:10.958Z",
+  "fetched_at": "2026-12-09T16:57:12.363Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
