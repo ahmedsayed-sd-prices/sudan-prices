@@ -344,7 +344,7 @@ function shareText(){const {par,off,bank}=rates(),c=data.cross||[];const L=['أ�
  for(const x of par)L.push(x.name+': '+fmt(x.sell));if(off)L.push('الرسمي (كما نقله الحاصل): '+fmt(off.rate));if(bank)L.push('وسيط البنوك: '+fmt(bank.rate));
  for(const k of ['SAR','AED','EGP']){const x=c.find(z=>z.code===k);if(x)L.push(x.name+' (موازي): '+fmt(x.rate,2))}
  L.push('المصادر: bazaar.sd و elhasel.com. جنيه سوداني. للاطلاع فقط.','https://ahmedsayed-sd-prices.github.io/sudan-prices/');return L.join('\n')}
-$('#wa').onclick=()=>{if(data)window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank')};
+$('#wa').onclick=()=>{toast('النموذج للعرض فقط');};
 $('#cp').onclick=async()=>{if(!data)return;const b=$('#cp');try{await navigator.clipboard.writeText(shareText());b.textContent='تم النسخ'}catch{b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ نص',2000)};
 window.__shareText=()=>shareText();
 async function run(){await Promise.all([loadData(),loadGold()]);render()}
