@@ -19,16 +19,16 @@ const arWhen = (w) => { const m = String(w).match(/(\d{1,2})\s+(\S+)\s+في\s+(\
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12342, buy: null, read_at: '2026-12-10T11:19:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 7 دقائق', egp: 220.0, egp_change: '▼ −1.35%', chg24: '▼ −59 (−0.48%)',
+const BAZAAR = { sell: 12381, buy: null, read_at: '2026-12-10T18:19:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 6 دقائق', egp: 221.0, egp_change: 'بدون تغيير يُذكر', chg24: '▲ +13 (+0.11%)', range24: 'من 12,368 إلى 12,381 (+0.11%)',
  daily: [
-  { d: '2026-12-10', v: 12342, c: '−0.1%' }, { d: '2026-12-09', v: 12364, c: '+1.4%' }, { d: '2026-12-08', v: 12206, c: '+0.9%' }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
+  { d: '2026-12-10', v: 12381, c: '+0.3%' }, { d: '2026-12-09', v: 12364, c: '+1.4%' }, { d: '2026-12-08', v: 12206, c: '+0.9%' }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
   { d: '2026-12-05', v: 12074, c: '-0.6%' }, { d: '2026-12-04', v: 12145, c: '+0.1%' }, { d: '2026-12-03', v: 12128, c: '-0.1%' },
   { d: '2026-12-02', v: 12141, c: '-0.1%' }, { d: '2026-12-01', v: 12150, c: '-0.1%' }, { d: '2026-11-30', v: 12160, c: '+0.5%' },
   { d: '2026-11-29', v: 12096, c: '-0.4%' }, { d: '2026-11-28', v: 12140, c: '-1.5%' }, { d: '2026-11-27', v: 12328, c: '-0.8%' },
 ] };
 try {
   const p0 = data.parallel.filter((x) => x.id !== 'bazaar');
-  p0.push({ id: 'bazaar', name: 'بازار (السوق الموازي)', url: 'https://bazaar.sd/exchange-rate', sell: BAZAAR.sell, buy: BAZAAR.buy, fetched_at: BAZAAR.read_at, note: 'قُرئ من صفحة بازار بمتصفح حقيقي · الصفحة تقول: ' + BAZAAR.page, pub_chg: BAZAAR.chg24 });
+  p0.push({ id: 'bazaar', name: 'بازار (السوق الموازي)', url: 'https://bazaar.sd/exchange-rate', sell: BAZAAR.sell, buy: BAZAAR.buy, fetched_at: BAZAAR.read_at, note: 'قُرئ من صفحة بازار بمتصفح حقيقي · الصفحة تقول: ' + BAZAAR.page + (BAZAAR.range24 ? ' · آخر 24 ساعة: ' + BAZAAR.range24 : ''), pub_chg: BAZAAR.chg24 });
   data.parallel = p0;
   data.bazaar_daily = { source: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate', read_at: BAZAAR.read_at, label: 'آخر 14 يوم', rows: BAZAAR.daily };
   data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
