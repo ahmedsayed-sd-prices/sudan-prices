@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-10T10:57:32.376Z",
+ "generated_at": "2026-12-10T11:28:54.330Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12371,
+   "sell": 12342,
    "buy": null,
-   "fetched_at": "2026-12-10T05:19:00.000Z",
-   "note": "قُرئ من صفحة بازار بمتصفح حقيقي · الصفحة تقول: مباشر · السوق الموازي · آخر تحديث منذ 4 دقائق",
-   "pub_chg": "▲ +135 (+1.10%)"
+   "fetched_at": "2026-12-10T11:19:00.000Z",
+   "note": "قُرئ من صفحة بازار بمتصفح حقيقي · الصفحة تقول: مباشر · السوق الموازي · آخر تحديث منذ 7 دقائق",
+   "pub_chg": "▼ −59 (−0.48%)"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12417.7,
-   "buy": 12321,
-   "fetched_at": "2026-12-10T10:57:32.376Z",
-   "note": "رصدهم 2026-12-10 10:55 UTC · يتحدث كل ساعة"
+   "sell": 12412,
+   "buy": 12350.15,
+   "fetched_at": "2026-12-10T11:28:54.330Z",
+   "note": "رصدهم 2026-12-10 11:26 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": 12450,
    "buy": 11735,
    "buy_hi": 11950,
-   "fetched_at": "2026-12-10T10:57:32.376Z",
-   "note": "آخر سعر عندهم قبل 18 ساعة",
+   "fetched_at": "2026-12-10T11:28:54.330Z",
+   "note": "آخر سعر عندهم قبل 19 ساعة",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -49,14 +49,14 @@
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   }
  ],
  "cross": [
@@ -65,56 +65,56 @@
    "name": "الريال السعودي",
    "rate": 3125,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3305,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 225,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13180,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3260,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 38881.48,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 30635,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1055,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T10:57:32.376Z"
+   "fetched_at": "2026-12-10T11:28:54.330Z"
   }
  ],
  "goods": {
@@ -123,7 +123,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-10T10:57:32.376Z",
+  "fetched_at": "2026-12-10T11:28:54.330Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5482,13 +5482,13 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2026-12-10T05:19:00.000Z",
+  "read_at": "2026-12-10T11:19:00.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
     "d": "2026-12-10",
-    "v": 12371,
-    "c": "+0.2%"
+    "v": 12342,
+    "c": "−0.1%"
    },
    {
     "d": "2026-12-09",
@@ -5559,8 +5559,8 @@
  },
  "bazaar_egp": {
   "rate": 220,
-  "change": "▲ +0.46%",
-  "read_at": "2026-12-10T05:19:00.000Z",
+  "change": "▼ −1.35%",
+  "read_at": "2026-12-10T11:19:00.000Z",
   "url": "https://bazaar.sd/exchange-rate/sdg-to-egp"
  },
  "cross_extra": [
@@ -5570,13 +5570,13 @@
    "rate": 220,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2026-12-10T05:19:00.000Z"
+   "fetched_at": "2026-12-10T11:19:00.000Z"
   }
  ],
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T10:57:32.376Z",
+  "fetched_at": "2026-12-10T11:28:54.330Z",
   "items": [
    {
     "name": "البنزين",
@@ -6861,12 +6861,12 @@
    "date_text": "8 ديسمبر في 8:17 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T10:57:32.376Z"
+  "fetched_at": "2026-12-10T11:28:54.330Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T10:57:32.376Z",
+  "fetched_at": "2026-12-10T11:28:54.330Z",
   "items": [
    {
     "city": "نيالا",
@@ -6888,7 +6888,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T10:57:32.376Z",
+  "fetched_at": "2026-12-10T11:28:54.330Z",
   "items": [
    {
     "item": "sorghum",
@@ -8368,10 +8368,18 @@
    "etcurrency": 12417.7,
    "official": null,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-10T11:28:54.330Z",
+   "bazaar": null,
+   "elhasel": 12265,
+   "etcurrency": 12412,
+   "official": null,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-10T10:57:32.376Z",
+  "fetched_at": "2026-12-10T11:28:54.330Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
@@ -11381,6 +11389,37 @@
       "date": "9 ديسمبر 2026",
       "src": "المشهد (بزنس نيوز)",
       "url": "https://www.almashhad.com/article/174515324408726-economy/825702879332950-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D9%87%D9%84-%D9%8A%D8%B5%D9%85%D8%AF-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%81%D9%8A/",
+      "range": true
+     }
+    ]
+   },
+   {
+    "id": "usd-sar-dec10",
+    "title": "الدولار والريال: قراءة ظهر الخميس 10 ديسمبر",
+    "market": "السوق الموازي",
+    "date": "10 ديسمبر 2026",
+    "source": "المشهد (بزنس نيوز) عبر الحاصل",
+    "url": "https://www.almashhad.com/article/174515324408726-economy/920977302411657-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-10122026-%D8%B5%D8%B9%D9%88%D8%AF-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+    "note": "التقرير ينشر رقماً واحداً لا نطاقاً: الدولار 12,450 بيعاً و11,950 شراءً، والريال السعودي 3,300 بيعاً و3,040 شراءً. في نفس الساعة يقرأ بازار الدولار 12,342، ونعرضهما منفصلين بلا متوسط ولا ترجيح. نسب البنوك في التقرير للريال تتفاوت تفاوتاً غير متسق، فلم نأخذها.",
+    "items": [
+     {
+      "name": "دولار أمريكي",
+      "unit": "الشراء – البيع",
+      "price": "12,450 (شراء 11,950)",
+      "cat": "عملات (موازي)",
+      "date": "10 ديسمبر 2026",
+      "src": "المشهد (بزنس نيوز)",
+      "url": "https://www.almashhad.com/article/174515324408726-economy/920977302411657-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-10122026-%D8%B5%D8%B9%D9%88%D8%AF-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+      "range": true
+     },
+     {
+      "name": "ريال سعودي",
+      "unit": "الشراء – البيع",
+      "price": "3,300 (شراء 3,040)",
+      "cat": "عملات (موازي)",
+      "date": "10 ديسمبر 2026",
+      "src": "المشهد (بزنس نيوز)",
+      "url": "https://www.almashhad.com/article/174515324408726-economy/920977302411657-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-10122026-%D8%B5%D8%B9%D9%88%D8%AF-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
       "range": true
      }
     ]
