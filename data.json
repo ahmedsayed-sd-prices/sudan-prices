@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T19:47:51.939Z",
+ "generated_at": "2026-12-10T22:32:54.398Z",
  "errors": [],
  "parallel": [
   {
@@ -16,31 +16,31 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12420.75,
-   "buy": 12362.66,
-   "fetched_at": "2026-12-10T19:47:51.939Z",
-   "note": "رصدهم 2026-12-10 19:46 UTC · يتحدث كل ساعة"
+   "sell": 12467.5,
+   "buy": 12380.13,
+   "fetched_at": "2026-12-10T22:32:54.398Z",
+   "note": "رصدهم 2026-12-10 22:31 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 12265,
-   "sell_hi": 12450,
-   "buy": 11735,
-   "buy_hi": 11950,
-   "fetched_at": "2026-12-10T19:47:51.939Z",
-   "note": "آخر سعر عندهم قبل يوم الدولار",
-   "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
+   "sell": 12500,
+   "sell_hi": null,
+   "buy": 11950,
+   "buy_hi": null,
+   "fetched_at": "2026-12-10T22:32:54.398Z",
+   "note": "آخر سعر عندهم قبل 3 ساعات",
+   "range_note": ""
   },
   {
    "id": "khartoum-shops",
    "name": "شركات صرافة الخرطوم (نقلاً عن الحاصل)",
    "url": "https://elhasel.com/prices",
-   "sell": 12200,
-   "buy": 12050,
-   "fetched_at": "2026-12-08T16:35:00.000Z",
-   "note": "آخر تقرير نقله الحاصل: أخبار السودان · 8 ديسمبر في 6:35 م"
+   "sell": 12380,
+   "buy": 12250,
+   "fetched_at": "2026-12-10T14:39:00.000Z",
+   "note": "آخر تقرير نقله الحاصل: أخبار السودان · 10 ديسمبر في 4:39 م"
   }
  ],
  "official": [
@@ -49,72 +49,72 @@
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   }
  ],
  "cross": [
   {
    "code": "SAR",
    "name": "الريال السعودي",
-   "rate": 3125,
+   "rate": 3180,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
-   "rate": 3305,
+   "rate": 3390.06,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 225,
+   "rate": 227,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
-   "rate": 13180,
+   "rate": 13430,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
-   "rate": 3260,
+   "rate": 3315,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
-   "rate": 38881.48,
+   "rate": 39675,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
-   "rate": 30635,
+   "rate": 31230,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
-   "rate": 1055,
+   "rate": 1078,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T19:47:51.939Z"
+   "fetched_at": "2026-12-10T22:32:54.398Z"
   }
  ],
  "goods": {
@@ -123,7 +123,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-10T19:47:51.939Z",
+  "fetched_at": "2026-12-10T22:32:54.398Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5573,15 +5573,92 @@
    "fetched_at": "2026-12-10T18:19:00.000Z"
   }
  ],
+ "banks": {
+  "count": 5,
+  "seen": 11,
+  "dropped": 6,
+  "median": 4886.38,
+  "items": [
+   {
+    "name": "بنك الخرطوم",
+    "rate": 4886.38,
+    "buy": 4850,
+    "src": "أخبار السودان",
+    "when": "10 ديسمبر في 4:32 م",
+    "words": "بنك الخرطوم 4,850 / 4,886.38 4,850 / 4,886.38"
+   },
+   {
+    "name": "بنك العمال الوطني وبنك أم درمان الوطني",
+    "rate": 4533.75,
+    "buy": 4500,
+    "src": "أخبار السودان",
+    "when": "10 ديسمبر في 4:32 م",
+    "words": "بنك العمال الوطني 4,500 / 4,533.75 4,500 / 4,533.75"
+   },
+   {
+    "name": "بنك الجزيرة السوداني الأردني",
+    "rate": 4533.75,
+    "buy": 4500,
+    "src": "أخبار السودان",
+    "when": "10 ديسمبر في 4:32 م",
+    "words": "بنك الجزيرة السوداني الأردني 4,500 / 4,533.75 4,500 / 4,533.75"
+   },
+   {
+    "name": "بنك البركة",
+    "rate": 4447.105,
+    "buy": 4414,
+    "src": "أخبار السودان",
+    "when": "10 ديسمبر في 4:32 م",
+    "words": "بنك البركة 4,414 / 4,447.105 4,414 / 4,447.105"
+   },
+   {
+    "name": "مصرف السلام",
+    "rate": 4370.87,
+    "buy": 4352.505,
+    "src": "أخبار السودان",
+    "when": "10 ديسمبر في 4:32 م",
+    "words": "مصرف السلام 4,352.505 / 4,370.87 4,000 / 4,030"
+   }
+  ],
+  "url": "https://elhasel.com/prices",
+  "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
+  "fetched_at": "2026-12-10T22:32:54.398Z"
+ },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T19:47:51.939Z",
+  "fetched_at": "2026-12-10T22:32:54.398Z",
   "items": [
    {
     "name": "البنزين",
     "category": "وقود وغاز",
     "groups": [
+     {
+      "context": "السعر المعلن للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 16,530",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "وحدد المنشور الصادر في 9 ديسمبر سعر لتر البنزين للمستهلك عند 16,530 جنيهاً"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن لـ 4.5",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 74,385",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "وباحتساب سعر الجالون بسعة 4.5 لترات، وصل سعر البنزين إلى 74,385 جنيهاً"
+       }
+      ]
+     },
      {
       "context": "سعر السوق للجالون",
       "status": "آخر سعر معروف",
@@ -5686,20 +5763,6 @@
         "quote": "إذ تبلغ فاتورة ملء خزان سيارة صغيرة بسعة 10 جالونات نحو 780 ألف جنيه في دنقلا ووادي حلفا، على أساس سعر 78 ألف جنيه للجالون"
        }
       ]
-     },
-     {
-      "context": "السعر المعلن للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "راديو تمازج",
-        "url": "https://www.radiotamazuj.org/en/news/article/fuel-shortages-disrupt-transport-in-al-jazirah-state-as-prices-rise",
-        "price_text": "بيع 16,430",
-        "date_text": "3 ديسمبر في 10:58 ص",
-        "quote": "authorities raised the petrol price to 16,430 Sudanese pounds per litre from Wednesday."
-       }
-      ],
-      "carried": true
      },
      {
       "context": "السعر المعلن للجالون",
@@ -6243,6 +6306,446 @@
     ]
    },
    {
+    "name": "الجازولين",
+    "category": "وقود وغاز",
+    "groups": [
+     {
+      "context": "السعر المعلن للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 16,490",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "بينما بلغ سعر لتر الجازولين 16,490 جنيهاً"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن لـ 4.5",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 74,205",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "فيما بلغ سعر جالون الجازولين 74,205 جنيهات"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن الجزيرة، للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887168",
+        "price_text": "بيع 16,490",
+        "date_text": "10 ديسمبر في 2:02 م",
+        "quote": "مع ارتفاع سعر لتر الجازولين في الجزيرة إلى 16,490 جنيهاً"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، للتر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882061",
+        "price_text": "بيع 14,500",
+        "date_text": "30 نوفمبر في 1:40 ص",
+        "quote": "متوسط سعر لتر الجازولين في ولاية الخرطوم، والبالغ 14,500 جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181167/",
+        "price_text": "بيع 49,000",
+        "date_text": "26 نوفمبر في 6:57 م",
+        "quote": "بلغ سعر جالون الديزل 49 ألف جنيه في بعض الولايات"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181167/",
+        "price_text": "100,000 – 150,000",
+        "date_text": "26 نوفمبر في 6:57 م",
+        "quote": "تراوحت بين 100 ألف و150 ألف جنيه"
+       }
+      ],
+      "carried": true
+     }
+    ]
+   },
+   {
+    "name": "غاز الطبخ",
+    "category": "وقود وغاز",
+    "groups": [
+     {
+      "context": "الأسعار المعلنة لتعبئة الأسطوانة في الخرطوم",
+      "status": "تقرير أحدث",
+      "manual": true,
+      "reports": [
+       {
+        "source": "الحياة اليوم (alhayapress.com)",
+        "url": "https://alhayapress.com/74262/",
+        "price_text": "207,000 – 230,000",
+        "date_text": "1 ديسمبر 2026",
+        "quote": "تراوحت الأسعار المعلنة لاحقاً ما بين 207 – 230 ألف جنيه، ووصلت في بعض الأسواق إلى 250 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر تعبئة أسطوانة 12.5 كغم في الخرطوم، المتداول في بعض المناطق",
+      "status": "تقرير أحدث",
+      "manual": true,
+      "reports": [
+       {
+        "source": "الحياة اليوم (alhayapress.com)",
+        "url": "https://alhayapress.com/74262/",
+        "price_text": "يقترب من 270,000",
+        "date_text": "1 ديسمبر 2026",
+        "quote": "اقترب سعر تعبئة أسطوانة الغاز المنزلية زنة 12.5 كيلوغرام من 270 ألف جنيه، وفق الأسعار المتداولة في بعض المناطق"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "276,000 – 282,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "حيث تراوحت أسعار البيع للمستهلك بين 276 ألفاً و282 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن أبو حمد، لـ 12.5",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/business/economic-news/575745",
+        "price_text": "بيع 280,000",
+        "date_text": "9 ديسمبر في 9:24 م",
+        "quote": "وفي أبو حمد إلى 280 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن أبوحمد، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 280,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "وأبوحمد 280 ألفاً"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن البحيرة، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 282,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "فيما تصدرت محلية البحيرة قائمة الأسعار بـ282 ألف جنيه للأسطوانة"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن التضامن، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 293,675",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "و293,675 جنيهاً في التضامن"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن الدامر، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 276,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "حُدد السعر عند 276 ألف جنيه في محليات الدامر وعطبرة وبربر والزيداب"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن الزيداب، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 276,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "حُدد السعر عند 276 ألف جنيه في محليات الدامر وعطبرة وبربر والزيداب"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن العبيدية، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 277,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "وسجلت العبيدية 277 ألف جنيه"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن الغابة، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 295,175",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "مقابل 295,175 جنيهاً في الغابة"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن المتمة، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 279,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "و279 ألفاً في المتمة"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن النية، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 294,675",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "وبلغ السعر في منطقة النية 294,675 جنيهاً"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن بربر، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 276,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "حُدد السعر عند 276 ألف جنيه في محليات الدامر وعطبرة وبربر والزيداب"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن شندي، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 278,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "بلغ سعر الأسطوانة 278 ألف جنيه في شندي"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن عطبرة، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 276,000",
+        "date_text": "10 ديسمبر في 2:13 م",
+        "quote": "حُدد السعر عند 276 ألف جنيه في محليات الدامر وعطبرة وبربر والزيداب"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن مروي، للأسطوانة",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887168",
+        "price_text": "بيع 295,000",
+        "date_text": "10 ديسمبر في 2:02 م",
+        "quote": "وفي الولاية الشمالية، حددت إدارة البترول بمحلية مروي سعر أسطوانة الغاز عند 295 ألف جنيه."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "الخبز",
+    "category": "خبز وسلع",
+    "groups": [
+     {
+      "context": "سعر السوق لـ 2",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887168",
+        "price_text": "بيع 1,000",
+        "date_text": "10 ديسمبر في 2:02 م",
+        "quote": "وبلغ سعر قطعتين نحو 1,000 جنيه في معظم المناطق، فيما خفضت بعض المخابز وزن القطع، مع بيع 3 قطع بالسعر نفسه."
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، لـ 3",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883609",
+        "price_text": "بيع 2,000",
+        "date_text": "3 ديسمبر في 2:59 ص",
+        "quote": "ويبلغ سعر 3 قطع من الخبز نحو 2,000 جنيه منذ مطلع نوفمبر 2026"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق بورتسودان، للقطعة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883619",
+        "price_text": "بيع 800",
+        "date_text": "3 ديسمبر في 1:59 ص",
+        "quote": "ووصل سعر قطعة الخبز إلى 800 جنيه في بورتسودان، حيث اندلعت احتجاجات على الزيادات الأخيرة."
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق ود مدني، لـ 3",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883619",
+        "price_text": "بيع 2,000",
+        "date_text": "3 ديسمبر في 1:59 ص",
+        "quote": "وقال المواطن جمال التوم، من مدينة ود مدني، إن سعر 3 أرغفة بلغ 2,000 جنيه، معتبراً أن الزيادات المتعاقبة تجاوزت قدرة كثير من الأسر على الشراء."
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق الخرطوم، للقطعة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883609",
+        "price_text": "بيع 2,000",
+        "date_text": "3 ديسمبر في 2:59 ص",
+        "quote": "ويبلغ سعر 3 قطع من الخبز نحو 2,000 جنيه منذ مطلع نوفمبر 2026"
+       },
+       {
+        "source": "independentarabia.com",
+        "url": "https://www.independentarabia.com/node/664223/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9/%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AE%D8%A8%D8%B2-%D8%AA%D8%B4%D9%82-%D8%AC%D9%8A%D9%88%D8%A8-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%8A%D9%86",
+        "price_text": "بيع 500",
+        "date_text": "2 ديسمبر في 4:09 ص",
+        "quote": "ومنذ التاسع من أكتوبر (تشرين الأول) الماضي، بدأت عدد من المخابز في مدن العاصمة الثلاث الخرطوم وبحري وأم درمان، تطبيق زيادة على أسعار الخبز لتباع القطعة الواحدة بسعر 500 جنيه (أربعة سنتات أميركية) نتيجة الارتفاع المتواصل في كلفة الإنتاج، واستمرار تراجع قيمة الجنيه السوداني."
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق كوستي، للقطعة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882543",
+        "price_text": "بيع 1,000",
+        "date_text": "30 نوفمبر في 7:30 م",
+        "quote": "فيما وصل سعر قطعة الخبز إلى 1,000 جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن للقطعة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181254/",
+        "price_text": "بيع 250",
+        "date_text": "28 نوفمبر في 6:54 م",
+        "quote": "الإبقاء على سعر قطعة الخبز عند 250 جنيهًا"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق للقطعة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "sudanile.com",
+        "url": "https://sudanile.com/%d8%a3%d9%88-%d9%82%d9%84-%d8%b3%d8%aa%d9%85%d8%a6%d8%a9-%d9%88%d8%b3%d8%a8%d8%b9%d8%a9-%d9%88%d8%b3%d8%aa%d9%8a%d9%86-%d8%ac%d9%86%d9%8a%d9%87%d8%a7%d9%8b-%d9%87%d8%b0%d8%a7-%d9%87%d9%88-%d8%b3%d8%b9/",
+        "price_text": "بيع 666.6",
+        "date_text": "27 نوفمبر في 5:21 ص",
+        "quote": "666.6 جنيه لقطعة الخبز!"
+       }
+      ],
+      "carried": true
+     }
+    ]
+   },
+   {
     "name": "الدقيق",
     "category": "خبز وسلع",
     "groups": [
@@ -6522,6 +7025,19 @@
       ]
      },
      {
+      "context": "سعر السوق الخرطوم، لـ 50",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181917/",
+        "price_text": "بيع 480,000",
+        "date_text": "9 ديسمبر في 7:33 م",
+        "quote": "سجل السكر زنة 50 كيلو نحو 480,000 جنيه"
+       }
+      ]
+     },
+     {
       "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
       "status": "آخر سعر معروف",
       "reports": [
@@ -6622,251 +7138,28 @@
        }
       ],
       "carried": true
-     },
-     {
-      "context": "سعر السوق الخرطوم، لـ 50",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/business/economic-news/572233",
-        "price_text": "بيع 475,000",
-        "date_text": "30 نوفمبر في 9:08 ص",
-        "quote": "بلغ سعر جوال السكر زنة 50 كيلو نحو 475,000 جنيه،"
-       }
-      ],
-      "carried": true
      }
     ]
-   },
-   {
-    "name": "غاز الطبخ",
-    "category": "وقود وغاز",
-    "groups": [
-     {
-      "context": "سعر تعبئة أسطوانة 12.5 كغم في الخرطوم، المتداول في بعض المناطق",
-      "status": "تقرير أحدث",
-      "manual": true,
-      "reports": [
-       {
-        "source": "الحياة اليوم (alhayapress.com)",
-        "url": "https://alhayapress.com/74262/",
-        "price_text": "يقترب من 270,000",
-        "date_text": "1 ديسمبر 2026",
-        "quote": "اقترب سعر تعبئة أسطوانة الغاز المنزلية زنة 12.5 كيلوغرام من 270 ألف جنيه، وفق الأسعار المتداولة في بعض المناطق"
-       }
-      ]
-     },
-     {
-      "context": "الأسعار المعلنة لتعبئة الأسطوانة في الخرطوم",
-      "status": "تقرير أحدث",
-      "manual": true,
-      "reports": [
-       {
-        "source": "الحياة اليوم (alhayapress.com)",
-        "url": "https://alhayapress.com/74262/",
-        "price_text": "207,000 – 230,000",
-        "date_text": "1 ديسمبر 2026",
-        "quote": "تراوحت الأسعار المعلنة لاحقاً ما بين 207 – 230 ألف جنيه، ووصلت في بعض الأسواق إلى 250 ألف جنيه"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن للأسطوانة",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "alaraby.co.uk",
-        "url": "https://www.alaraby.co.uk/economy/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%88%D9%86-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D9%81%D9%88%D8%B6%D9%89-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1",
-        "price_text": "بيع 216,000",
-        "date_text": "23 نوفمبر في 11:13 م",
-        "quote": "عقب صدور قرارات رسمية تحدد سعر الأسطوانة بـ 216 ألف جنيه"
-       }
-      ],
-      "carried": true
-     }
-    ]
-   },
-   {
-    "name": "الخبز",
-    "category": "خبز وسلع",
-    "groups": [
-     {
-      "context": "سعر السوق الخرطوم، لـ 3",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883609",
-        "price_text": "بيع 2,000",
-        "date_text": "3 ديسمبر في 2:59 ص",
-        "quote": "ويبلغ سعر 3 قطع من الخبز نحو 2,000 جنيه منذ مطلع نوفمبر 2026"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق بورتسودان، للقطعة",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883619",
-        "price_text": "بيع 800",
-        "date_text": "3 ديسمبر في 1:59 ص",
-        "quote": "ووصل سعر قطعة الخبز إلى 800 جنيه في بورتسودان، حيث اندلعت احتجاجات على الزيادات الأخيرة."
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق ود مدني، لـ 3",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883619",
-        "price_text": "بيع 2,000",
-        "date_text": "3 ديسمبر في 1:59 ص",
-        "quote": "وقال المواطن جمال التوم، من مدينة ود مدني، إن سعر 3 أرغفة بلغ 2,000 جنيه، معتبراً أن الزيادات المتعاقبة تجاوزت قدرة كثير من الأسر على الشراء."
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق الخرطوم، للقطعة",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883609",
-        "price_text": "بيع 2,000",
-        "date_text": "3 ديسمبر في 2:59 ص",
-        "quote": "ويبلغ سعر 3 قطع من الخبز نحو 2,000 جنيه منذ مطلع نوفمبر 2026"
-       },
-       {
-        "source": "independentarabia.com",
-        "url": "https://www.independentarabia.com/node/664223/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9/%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AE%D8%A8%D8%B2-%D8%AA%D8%B4%D9%82-%D8%AC%D9%8A%D9%88%D8%A8-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A%D9%8A%D9%86",
-        "price_text": "بيع 500",
-        "date_text": "2 ديسمبر في 4:09 ص",
-        "quote": "ومنذ التاسع من أكتوبر (تشرين الأول) الماضي، بدأت عدد من المخابز في مدن العاصمة الثلاث الخرطوم وبحري وأم درمان، تطبيق زيادة على أسعار الخبز لتباع القطعة الواحدة بسعر 500 جنيه (أربعة سنتات أميركية) نتيجة الارتفاع المتواصل في كلفة الإنتاج، واستمرار تراجع قيمة الجنيه السوداني."
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق كوستي، للقطعة",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1882543",
-        "price_text": "بيع 1,000",
-        "date_text": "30 نوفمبر في 7:30 م",
-        "quote": "فيما وصل سعر قطعة الخبز إلى 1,000 جنيه"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن للقطعة",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181254/",
-        "price_text": "بيع 250",
-        "date_text": "28 نوفمبر في 6:54 م",
-        "quote": "الإبقاء على سعر قطعة الخبز عند 250 جنيهًا"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق للقطعة",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "sudanile.com",
-        "url": "https://sudanile.com/%d8%a3%d9%88-%d9%82%d9%84-%d8%b3%d8%aa%d9%85%d8%a6%d8%a9-%d9%88%d8%b3%d8%a8%d8%b9%d8%a9-%d9%88%d8%b3%d8%aa%d9%8a%d9%86-%d8%ac%d9%86%d9%8a%d9%87%d8%a7%d9%8b-%d9%87%d8%b0%d8%a7-%d9%87%d9%88-%d8%b3%d8%b9/",
-        "price_text": "بيع 666.6",
-        "date_text": "27 نوفمبر في 5:21 ص",
-        "quote": "666.6 جنيه لقطعة الخبز!"
-       }
-      ],
-      "carried": true
-     }
-    ],
-    "carried": true
-   },
-   {
-    "name": "الجازولين",
-    "category": "وقود وغاز",
-    "groups": [
-     {
-      "context": "سعر السوق الخرطوم، للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1882061",
-        "price_text": "بيع 14,500",
-        "date_text": "30 نوفمبر في 1:40 ص",
-        "quote": "متوسط سعر لتر الجازولين في ولاية الخرطوم، والبالغ 14,500 جنيه"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181167/",
-        "price_text": "بيع 49,000",
-        "date_text": "26 نوفمبر في 6:57 م",
-        "quote": "بلغ سعر جالون الديزل 49 ألف جنيه في بعض الولايات"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181167/",
-        "price_text": "100,000 – 150,000",
-        "date_text": "26 نوفمبر في 6:57 م",
-        "quote": "تراوحت بين 100 ألف و150 ألف جنيه"
-       }
-      ],
-      "carried": true
-     }
-    ],
-    "carried": true
    }
   ]
  },
  "gold_local": {
   "name": "الذهب عيار 21",
   "unit": "للجرام",
-  "sell": 1254000,
+  "sell": 1276000,
   "report": {
    "source": "المشهد السوداني",
-   "url": "https://almashhadalsudani.com/economic-news/currency-prices-sudan/181873/",
-   "price_text": "بيع 1,254,000",
-   "date_text": "8 ديسمبر في 8:17 م"
+   "url": "https://almashhadalsudani.com/economic-news/currency-prices-sudan/182005/",
+   "price_text": "بيع 1,276,000",
+   "date_text": "10 ديسمبر في 9:08 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T19:47:51.939Z"
+  "fetched_at": "2026-12-10T22:32:54.398Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T19:47:51.939Z",
+  "fetched_at": "2026-12-10T22:32:54.398Z",
   "items": [
    {
     "city": "نيالا",
@@ -6875,7 +7168,7 @@
    },
    {
     "city": "الخرطوم",
-    "cash": 12200,
+    "cash": 12380,
     "transfer": null
    },
    {
@@ -6888,7 +7181,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T19:47:51.939Z",
+  "fetched_at": "2026-12-10T22:32:54.398Z",
   "items": [
    {
     "item": "sorghum",
@@ -7127,7 +7420,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 23 يوماً",
+        "ago": "قبل 24 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7141,7 +7434,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 23 يوماً",
+        "ago": "قبل 24 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7155,7 +7448,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 23 يوماً",
+        "ago": "قبل 24 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7169,7 +7462,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 23 يوماً",
+        "ago": "قبل 24 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7225,7 +7518,7 @@
     "item": "millet",
     "name": "الدخن",
     "markets": 6,
-    "ago": "قبل 4 أيام",
+    "ago": "قبل 5 أيام",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7238,7 +7531,7 @@
         "lo": 1700000,
         "hi": 1700000,
         "day": "6 ديسمبر",
-        "ago": "قبل 4 أيام",
+        "ago": "قبل 5 أيام",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574470",
@@ -7378,7 +7671,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 23 يوماً",
+        "ago": "قبل 24 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7433,7 +7726,7 @@
     "item": "groundnuts",
     "name": "الفول السوداني",
     "markets": 2,
-    "ago": "قبل 23 يوماً",
+    "ago": "قبل 24 يوماً",
     "groups": [
      {
       "unitName": "للأردب",
@@ -7465,7 +7758,7 @@
         "lo": 350000,
         "hi": 400000,
         "day": "17 نوفمبر",
-        "ago": "قبل 23 يوماً",
+        "ago": "قبل 24 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7479,7 +7772,7 @@
         "lo": 300000,
         "hi": 300000,
         "day": "17 نوفمبر",
-        "ago": "قبل 23 يوماً",
+        "ago": "قبل 24 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7493,7 +7786,7 @@
         "lo": 10000,
         "hi": 10000,
         "day": "2 ديسمبر",
-        "ago": "قبل 8 أيام",
+        "ago": "قبل 9 أيام",
         "stale": true,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
@@ -7507,7 +7800,7 @@
         "lo": 1200000,
         "hi": 1200000,
         "day": "17 نوفمبر",
-        "ago": "قبل 23 يوماً",
+        "ago": "قبل 24 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -8408,10 +8701,18 @@
    "etcurrency": 12420.75,
    "official": null,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-10T22:32:54.398Z",
+   "bazaar": 12381,
+   "elhasel": 12500,
+   "etcurrency": 12467.5,
+   "official": null,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-10T19:47:51.939Z",
+  "fetched_at": "2026-12-10T22:32:54.398Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
