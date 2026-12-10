@@ -253,7 +253,7 @@ try {
   const bz = data.parallel.find((x) => x.id === 'bazaar'), eh = data.parallel.find((x) => x.id === 'elhasel');
   const et = data.parallel.find((x) => x.id === 'etcurrency');
   const of = data.official.find((x) => x.id === 'cbos-quoted'), bm = data.official.find((x) => x.id === 'banks-median');
-  const pt = { t: now, bazaar: bz && bz.fetched_at === now ? bz.sell : null, elhasel: eh && eh.fetched_at === now ? eh.sell : null, etcurrency: et && et.fetched_at === now ? et.sell : null, official: of && of.fetched_at === now ? of.rate : null, banks: bm && bm.fetched_at === now ? bm.rate : null };
+  const pt = { t: now, bazaar: bz ? bz.sell : null, elhasel: eh && eh.fetched_at === now ? eh.sell : null, etcurrency: et && et.fetched_at === now ? et.sell : null, official: of && of.fetched_at === now ? of.rate : null, banks: bm && bm.fetched_at === now ? bm.rate : null };
   const last = h[h.length - 1];
   if (pt.bazaar || pt.elhasel || pt.etcurrency) { if (!last || Date.parse(now) - Date.parse(last.t) > 20 * 60 * 1000) h.push(pt); }
   data.history = h.slice(-700);
