@@ -143,7 +143,7 @@ function fxSection(){
  alerts.forEach((a,i)=>{const v=valOf(a.src);h+=`<div class="row"><div class="rb">${esc(v?v.n:a.src)} ${a.dir==='above'?'أعلى من':'أقل من'} <span class="n">${fmt(a.val)}</span><div class="meta">${v?'الآن: '+fmt(v.v,2):'غير متوفر الآن'}</div></div><button class="ghost" data-ald="${i}">حذف</button></div>`});
  h+=`<div class="f"><select id="al-s">${opts}</select><select id="al-d"><option value="above">أعلى من</option><option value="below">أقل من</option></select><input id="al-v" type="number" inputmode="decimal" placeholder="الرقم"><button id="al-b">إضافة</button></div><div class="note">التنبيه يظهر عند فتح التطبيق فقط. لا توجد إشعارات في الخلفية.</div>`;
  if(c.length){h+=`<h3>العملات الأخرى (سوق موازي)</h3>`;const cx=data.cross_extra||[];
-  for(const x of c){h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span> ${fresh(x.fetched_at)}<div class="meta">${link(x.url,'elhasel.com')} · ${when(x.fetched_at)}</div>`,fmt(x.rate,2));
+  for(const x of c){h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span>${x.rate_hi?' <span class="tag o">نطاق</span>':''} ${fresh(x.fetched_at)}<div class="meta">${link(x.url,'elhasel.com')} · ${when(x.fetched_at)}${x.range_note?'<br>'+esc(x.range_note):''}</div>`,fmt(x.rate,2)+(x.rate_hi?' – '+fmt(x.rate_hi,2):''));
    const y=cx.find(z=>z.code===x.code);if(y)h+=row('cur2:'+x.code,x.name+' '+x.code+' قراءة ثانية '+y.src,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span> <span class="tag c">قراءة ثانية</span> ${fresh(y.fetched_at)}<div class="meta">${link(y.url,y.src)} · جُلب: ${when(y.fetched_at)}. قراءة مستقلة، لا نحسب متوسطاً بينهما.</div>`,fmt(y.rate,2))}}
  return h+`</section>`;
 }
@@ -350,7 +350,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.11.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.11.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
