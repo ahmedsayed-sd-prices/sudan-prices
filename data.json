@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T19:44:15.266Z",
+ "generated_at": "2026-12-11T22:24:36.234Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12409,
-   "buy": 12350.1,
-   "fetched_at": "2026-12-11T19:44:15.266Z",
-   "note": "رصدهم 2026-12-11 19:41 UTC · يتحدث كل ساعة"
+   "sell": 12419,
+   "buy": 12321,
+   "fetched_at": "2026-12-11T22:24:36.234Z",
+   "note": "رصدهم 2026-12-11 22:21 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": 12600,
    "buy": 11950,
    "buy_hi": 12300,
-   "fetched_at": "2026-12-11T19:44:15.266Z",
-   "note": "آخر سعر عندهم قبل 5 ساعات",
+   "fetched_at": "2026-12-11T22:24:36.234Z",
+   "note": "آخر سعر عندهم قبل ساعتين الدولار",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -49,14 +49,14 @@
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   }
  ],
  "cross": [
@@ -67,25 +67,25 @@
    "rate_hi": 3356,
    "range_note": "النطاق كما نشره الحاصل. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
-   "rate": 3430.53,
-   "rate_hi": null,
-   "range_note": "",
+   "rate": 3370,
+   "rate_hi": 3430.53,
+   "range_note": "النطاق كما نشره الحاصل. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 227,
+   "rate": 224.5,
    "rate_hi": 233.5,
    "range_note": "النطاق كما نشره الحاصل. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   },
   {
    "code": "EUR",
@@ -94,7 +94,7 @@
    "rate_hi": 13728.48,
    "range_note": "النطاق كما نشره الحاصل. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   },
   {
    "code": "QAR",
@@ -103,7 +103,7 @@
    "rate_hi": 3461.53,
    "range_note": "النطاق كما نشره الحاصل. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   },
   {
    "code": "KWD",
@@ -112,7 +112,7 @@
    "rate_hi": 39754.36,
    "range_note": "النطاق كما نشره الحاصل. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   },
   {
    "code": "OMR",
@@ -121,7 +121,7 @@
    "rate_hi": 31956.35,
    "range_note": "النطاق كما نشره الحاصل. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   },
   {
    "code": "LYD",
@@ -130,7 +130,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-11T19:44:15.266Z"
+   "fetched_at": "2026-12-11T22:24:36.234Z"
   }
  ],
  "goods": {
@@ -139,7 +139,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-11T19:44:15.266Z",
+  "fetched_at": "2026-12-11T22:24:36.234Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5642,12 +5642,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-11T19:44:15.266Z"
+  "fetched_at": "2026-12-11T22:24:36.234Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-11T19:44:15.266Z",
+  "fetched_at": "2026-12-11T22:24:36.234Z",
   "items": [
    {
     "name": "البنزين",
@@ -5724,11 +5724,24 @@
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/182083/",
         "price_text": "بيع 17,143",
-        "date_text": "11 ديسمبر في 5:14 م",
-        "quote": "ولتر البنزين بـ 17,143 جنيهاً"
+        "date_text": "11 ديسمبر في 9:37 م",
+        "quote": "حددت بموجبها سعر لتر الجازولين عند 17,233 جنيهاً، مقابل 17,143 جنيهاً للتر البنزين."
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن القضارف، للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/182083/",
+        "price_text": "بيع 77,143.5",
+        "date_text": "11 ديسمبر في 9:37 م",
+        "quote": "بلغ سعر جالون الجازولين 77,548.5 جنيهاً، فيما حُدد سعر جالون البنزين عند 77,143.5 جنيهاً."
        }
       ]
      },
@@ -5969,20 +5982,6 @@
         "price_text": "بيع 75,600",
         "date_text": "2 ديسمبر في 6:49 م",
         "quote": "و75,600 جنيه في القضارف"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن القضارف، للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883518",
-        "price_text": "بيع 75,600",
-        "date_text": "2 ديسمبر في 6:49 م",
-        "quote": "القضارف 75,600 جنيه الجالون"
        }
       ],
       "carried": true
@@ -6512,11 +6511,24 @@
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/182083/",
         "price_text": "بيع 17,233",
-        "date_text": "11 ديسمبر في 5:14 م",
-        "quote": "سعر لتر الجازولين للمستهلك بـ 17,233 جنيهاً"
+        "date_text": "11 ديسمبر في 9:37 م",
+        "quote": "حددت بموجبها سعر لتر الجازولين عند 17,233 جنيهاً، مقابل 17,143 جنيهاً للتر البنزين."
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن القضارف، للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/182083/",
+        "price_text": "بيع 77,548.5",
+        "date_text": "11 ديسمبر في 9:37 م",
+        "quote": "بلغ سعر جالون الجازولين 77,548.5 جنيهاً، فيما حُدد سعر جالون البنزين عند 77,143.5 جنيهاً."
        }
       ]
      },
@@ -7401,17 +7413,17 @@
   "sell": 1276000,
   "report": {
    "source": "المشهد السوداني",
-   "url": "https://almashhadalsudani.com/economic-news/currency-prices-sudan/182005/",
+   "url": "https://almashhadalsudani.com/economic-news/currency-prices-sudan/182067/",
    "price_text": "بيع 1,276,000",
-   "date_text": "10 ديسمبر في 9:08 م"
+   "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-11T19:44:15.266Z"
+  "fetched_at": "2026-12-11T22:24:36.234Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-11T19:44:15.266Z",
+  "fetched_at": "2026-12-11T22:24:36.234Z",
   "items": [
    {
     "city": "نيالا",
@@ -7433,7 +7445,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-11T19:44:15.266Z",
+  "fetched_at": "2026-12-11T22:24:36.234Z",
   "items": [
    {
     "item": "sorghum",
@@ -7672,7 +7684,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7686,7 +7698,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7700,7 +7712,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7714,7 +7726,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7770,7 +7782,7 @@
     "item": "millet",
     "name": "الدخن",
     "markets": 6,
-    "ago": "قبل 5 أيام",
+    "ago": "قبل 6 أيام",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7783,7 +7795,7 @@
         "lo": 1700000,
         "hi": 1700000,
         "day": "6 ديسمبر",
-        "ago": "قبل 5 أيام",
+        "ago": "قبل 6 أيام",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574470",
@@ -7904,7 +7916,7 @@
         "lo": 600000,
         "hi": 600000,
         "day": "27 نوفمبر",
-        "ago": "قبل 14 يوماً",
+        "ago": "قبل 15 يوماً",
         "stale": true,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/571255",
@@ -7923,7 +7935,7 @@
         "lo": 1150000,
         "hi": 1150000,
         "day": "17 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -7978,7 +7990,7 @@
     "item": "groundnuts",
     "name": "الفول السوداني",
     "markets": 2,
-    "ago": "قبل 24 يوماً",
+    "ago": "قبل 25 يوماً",
     "groups": [
      {
       "unitName": "للأردب",
@@ -8010,7 +8022,7 @@
         "lo": 350000,
         "hi": 400000,
         "day": "17 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -8024,7 +8036,7 @@
         "lo": 300000,
         "hi": 300000,
         "day": "17 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -8038,7 +8050,7 @@
         "lo": 10000,
         "hi": 10000,
         "day": "2 ديسمبر",
-        "ago": "قبل 9 أيام",
+        "ago": "قبل 10 أيام",
         "stale": true,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
@@ -8052,7 +8064,7 @@
         "lo": 1200000,
         "hi": 1200000,
         "day": "17 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d9%82%d9%81%d8%b2%d8%a9-%d9%83%d8%a8%d9%8a%d8%b1%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%85%d8%ad%d8%a7%d8%b5%d9%8a%d9%84-%d8%a7%d9%84%d8%b2%d8%b1%d8%a7%d8%b9%d9%8a%d8%a9",
@@ -9041,10 +9053,18 @@
    "etcurrency": 12409,
    "official": null,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-11T22:24:36.234Z",
+   "bazaar": 12371,
+   "elhasel": 12500,
+   "etcurrency": 12419,
+   "official": null,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-11T19:44:15.266Z",
+  "fetched_at": "2026-12-11T22:24:36.234Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
