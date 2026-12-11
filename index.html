@@ -104,8 +104,8 @@ function fxSection(){
  const bd=d.bazaar_daily;
  if(bd&&bd.rows&&bd.rows.length){const r0=bd.rows[0],r7=bd.rows[7]||null;
   h+=`<details><summary>سجل بازار اليومي · ${bd.rows.length} يوماً</summary>`;
-  for(const r of bd.rows){const dt=new Date(r.d+'T12:00:00Z');const lab=dt.toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'});h+=`<div class="rep"><span class="n">${fmt(r.v)}</span> · ${esc(lab)}${r.c?' · '+esc(r.c):''}</div>`};
-  h+=`<div class="meta">جدول "آخر 14 يوم" كما ينشره ${link(bd.url,'bazaar.sd')} · قُرئ: ${when(bd.read_at)}. الصفوف التي قرأناها بأنفسنا تحمل قيمتنا ووقتنا (قرأنا ليوم 10 ديسمبر 12,381 مساءً والموقع ينشر له الآن 12,372)، والباقي كما نشره الموقع.</div>`;
+  for(const r of bd.rows){const dt=new Date(r.d+'T12:00:00Z');const lab=dt.toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'});h+=`<div class="rep"><span class="n">${fmt(r.v)}</span> · ${esc(lab)}${r.c?' · '+esc(r.c):''}${r.o?' <span class="tag c">قراءتنا</span>':''}</div>`};
+  h+=`<div class="meta">جدول "آخر 14 يوم" كما ينشره ${link(bd.url,'bazaar.sd')} · قُرئ: ${when(bd.read_at)}. الصفوف المعلّمة «قراءتنا» قرأناها بأنفسنا من الصفحة بوقتها؛ بازار قد يعدّل رقم اليوم لاحقاً فيختلف عن قراءتنا، والباقي كما نشره الموقع.</div>`;
   if(r7){const l0=new Date(r0.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}),l7=new Date(r7.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'});h+=`<div class="meta">محسوب: من ${esc(l7)} (${fmt(r7.v)}) إلى ${esc(l0)} (${fmt(r0.v)}) = ${r0.v-r7.v>0?'+':''}${fmt(r0.v-r7.v)} جنيه (${fmt((r0.v/r7.v-1)*100,1)}٪).</div>`};
   h+=`</details>`}
  if(p.length>1){const fr=p.filter(x=>!x.error),single=fr.filter(x=>!x.sell_hi);
@@ -350,7 +350,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.11.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.11.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
