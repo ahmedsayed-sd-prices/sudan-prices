@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T22:32:54.398Z",
+ "generated_at": "2026-12-11T01:59:29.088Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12467.5,
-   "buy": 12380.13,
-   "fetched_at": "2026-12-10T22:32:54.398Z",
-   "note": "رصدهم 2026-12-10 22:31 UTC · يتحدث كل ساعة"
+   "sell": 12496.18,
+   "buy": 12385,
+   "fetched_at": "2026-12-11T01:59:29.088Z",
+   "note": "رصدهم 2026-12-11 01:56 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": null,
    "buy": 11950,
    "buy_hi": null,
-   "fetched_at": "2026-12-10T22:32:54.398Z",
-   "note": "آخر سعر عندهم قبل 3 ساعات",
+   "fetched_at": "2026-12-11T01:59:29.088Z",
+   "note": "آخر سعر عندهم قبل 7 ساعات",
    "range_note": ""
   },
   {
@@ -49,14 +49,14 @@
    "name": "وسيط أسعار 11 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12250,
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   }
  ],
  "cross": [
@@ -65,56 +65,56 @@
    "name": "الريال السعودي",
    "rate": 3180,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   },
   {
    "code": "AED",
    "name": "الدرهم الإماراتي",
    "rate": 3390.06,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   },
   {
    "code": "EGP",
    "name": "الجنيه المصري",
    "rate": 227,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   },
   {
    "code": "EUR",
    "name": "اليورو",
    "rate": 13430,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
    "rate": 3315,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   },
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
    "rate": 39675,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
    "rate": 31230,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   },
   {
    "code": "LYD",
    "name": "الدينار الليبي",
    "rate": 1078,
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-10T22:32:54.398Z"
+   "fetched_at": "2026-12-11T01:59:29.088Z"
   }
  ],
  "goods": {
@@ -123,7 +123,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-10T22:32:54.398Z",
+  "fetched_at": "2026-12-11T01:59:29.088Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5622,12 +5622,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-10T22:32:54.398Z"
+  "fetched_at": "2026-12-11T01:59:29.088Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T22:32:54.398Z",
+  "fetched_at": "2026-12-11T01:59:29.088Z",
   "items": [
    {
     "name": "البنزين",
@@ -7154,12 +7154,12 @@
    "date_text": "10 ديسمبر في 9:08 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T22:32:54.398Z"
+  "fetched_at": "2026-12-11T01:59:29.088Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T22:32:54.398Z",
+  "fetched_at": "2026-12-11T01:59:29.088Z",
   "items": [
    {
     "city": "نيالا",
@@ -7181,13 +7181,13 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-10T22:32:54.398Z",
+  "fetched_at": "2026-12-11T01:59:29.088Z",
   "items": [
    {
     "item": "sorghum",
     "name": "الذرة",
     "markets": 9,
-    "ago": "قبل يومين",
+    "ago": "قبل 3 أيام",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7200,7 +7200,7 @@
         "lo": 1350000,
         "hi": 1400000,
         "day": "8 ديسمبر",
-        "ago": "قبل يومين",
+        "ago": "قبل 3 أيام",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
@@ -7214,7 +7214,7 @@
         "lo": 1300000,
         "hi": 1300000,
         "day": "8 ديسمبر",
-        "ago": "قبل يومين",
+        "ago": "قبل 3 أيام",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
@@ -7270,7 +7270,7 @@
         "lo": 116000,
         "hi": 116000,
         "day": "8 ديسمبر",
-        "ago": "قبل يومين",
+        "ago": "قبل 3 أيام",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
@@ -7303,7 +7303,7 @@
         "lo": 2000000,
         "hi": 2000000,
         "day": "23 نوفمبر",
-        "ago": "قبل 17 يوماً",
+        "ago": "قبل 18 يوماً",
         "stale": true,
         "src": "النيلين",
         "src_url": "https://www.alnilin.com/13490873.htm",
@@ -7345,7 +7345,7 @@
         "lo": 1800000,
         "hi": 1800000,
         "day": "23 نوفمبر",
-        "ago": "قبل 17 يوماً",
+        "ago": "قبل 18 يوماً",
         "stale": true,
         "src": "النيلين",
         "src_url": "https://www.alnilin.com/13490873.htm",
@@ -7359,7 +7359,7 @@
         "lo": 1800000,
         "hi": 1800000,
         "day": "23 نوفمبر",
-        "ago": "قبل 17 يوماً",
+        "ago": "قبل 18 يوماً",
         "stale": true,
         "src": "النيلين",
         "src_url": "https://www.alnilin.com/13490873.htm",
@@ -7373,7 +7373,7 @@
         "lo": 1800000,
         "hi": 1800000,
         "day": "23 نوفمبر",
-        "ago": "قبل 17 يوماً",
+        "ago": "قبل 18 يوماً",
         "stale": true,
         "src": "النيلين",
         "src_url": "https://www.alnilin.com/13490873.htm",
@@ -7387,7 +7387,7 @@
         "lo": 1650000,
         "hi": 1650000,
         "day": "23 نوفمبر",
-        "ago": "قبل 17 يوماً",
+        "ago": "قبل 18 يوماً",
         "stale": true,
         "src": "النيلين",
         "src_url": "https://www.alnilin.com/13490873.htm",
@@ -7476,7 +7476,7 @@
         "lo": 125000,
         "hi": 125000,
         "day": "8 ديسمبر",
-        "ago": "قبل يومين",
+        "ago": "قبل 3 أيام",
         "stale": false,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
@@ -7490,7 +7490,7 @@
         "lo": 90000,
         "hi": 90000,
         "day": "22 نوفمبر",
-        "ago": "قبل 18 يوماً",
+        "ago": "قبل 19 يوماً",
         "stale": true,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%ac%d8%af%d9%84-%d9%88%d8%a7%d8%b3%d8%b9-%d8%ad%d9%88%d9%84-%d8%ad%d8%b8%d8%b1-%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%b0%d8%b1%d8%a9-%d9%88%d8%a7%d9%84%d9%82%d9%85%d8%ad-%d9%85%d9%86-%d8%a7%d9%84%d8%ac",
@@ -7583,7 +7583,7 @@
         "lo": 35000,
         "hi": 35000,
         "day": "5 ديسمبر",
-        "ago": "قبل 5 أيام",
+        "ago": "قبل 6 أيام",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/business/economic-news/574253",
@@ -7597,7 +7597,7 @@
         "lo": 35000,
         "hi": 35000,
         "day": "5 ديسمبر",
-        "ago": "قبل 5 أيام",
+        "ago": "قبل 6 أيام",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574181",
@@ -7611,7 +7611,7 @@
         "lo": 30000,
         "hi": 30000,
         "day": "5 ديسمبر",
-        "ago": "قبل 5 أيام",
+        "ago": "قبل 6 أيام",
         "stale": false,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574181",
@@ -7639,7 +7639,7 @@
     "item": "wheat",
     "name": "القمح",
     "markets": 3,
-    "ago": "قبل 12 يوماً",
+    "ago": "قبل 13 يوماً",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7685,7 +7685,7 @@
         "lo": 600000,
         "hi": 600000,
         "day": "28 نوفمبر",
-        "ago": "قبل 12 يوماً",
+        "ago": "قبل 13 يوماً",
         "stale": true,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/181225/",
@@ -7699,7 +7699,7 @@
     "item": "sesame",
     "name": "السمسم",
     "markets": 1,
-    "ago": "قبل 17 يوماً",
+    "ago": "قبل 18 يوماً",
     "groups": [
      {
       "unitName": "للقنطار",
@@ -7712,7 +7712,7 @@
         "lo": 860000,
         "hi": 860000,
         "day": "23 نوفمبر",
-        "ago": "قبل 17 يوماً",
+        "ago": "قبل 18 يوماً",
         "stale": true,
         "src": "النيلين",
         "src_url": "https://www.alnilin.com/13490873.htm",
@@ -7814,7 +7814,7 @@
         "lo": 367000,
         "hi": 367000,
         "day": "2 ديسمبر",
-        "ago": "قبل 8 أيام",
+        "ago": "قبل 9 أيام",
         "stale": true,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/181493/",
@@ -7852,7 +7852,7 @@
         "lo": 367000,
         "hi": 367000,
         "day": "8 ديسمبر",
-        "ago": "قبل يومين",
+        "ago": "قبل 3 أيام",
         "stale": false,
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1885665",
@@ -8709,10 +8709,18 @@
    "etcurrency": 12467.5,
    "official": null,
    "banks": 4886
+  },
+  {
+   "t": "2026-12-11T01:59:29.088Z",
+   "bazaar": 12381,
+   "elhasel": 12500,
+   "etcurrency": 12496.18,
+   "official": null,
+   "banks": 4886
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-10T22:32:54.398Z",
+  "fetched_at": "2026-12-11T01:59:29.088Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
