@@ -134,7 +134,9 @@ try {
       const okDay = [d0.getUTCDate() + ' ' + MON[d0.getUTCMonth()], d1.getUTCDate() + ' ' + MON[d1.getUTCMonth()]];
       const kept = rows.filter((r) => Math.abs(r.rate / med - 1) <= 0.15 && okDay.some((p) => r.when.indexOf(p) === 0));
       const dropped = rows.length - kept.length;
-      if (kept.length >= 3) data.banks = { count: kept.length, seen: rows.length, dropped: dropped, median: med, published_median: medM ? num(medM[2]) : null, published_count: medM ? medM[1] : null, items: kept, url: 'https://elhasel.com/prices', note: 'آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.', fetched_at: now };
+      const keptSrt = kept.map((r) => r.rate).sort((a, b) => a - b);
+      const keptMed = keptSrt.length % 2 ? keptSrt[(keptSrt.length - 1) / 2] : (keptSrt[keptSrt.length / 2 - 1] + keptSrt[keptSrt.length / 2]) / 2;
+      if (kept.length >= 3) data.banks = { count: kept.length, seen: rows.length, dropped: dropped, median: keptMed, published_median: medM ? num(medM[2]) : null, published_count: medM ? medM[1] : null, items: kept, url: 'https://elhasel.com/prices', note: 'آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.', fetched_at: now };
       const oldMed = old.banks && old.banks.median;
       const elSell = (data.parallel.find((x) => x.id === 'elhasel') || {}).sell;
       const pubMed = data.banks && (data.banks.published_median || data.banks.median);
