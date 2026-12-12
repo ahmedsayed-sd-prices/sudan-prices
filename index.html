@@ -116,7 +116,7 @@ function fxSection(){
  h+=`<div class="note">موقع بنك السودان المركزي نفسه لا ينشر سعراً يومياً مقروءاً. الرسمي هنا منقول عبر موقع وسيط، فتأكد من البنك قبل أي معاملة.</div>`;
  if(p.length&&(off||bank)){h+=`<div class="cmp"><b>الفرق بين الموازي والرسمي <span class="tag c">محسوب</span></b>`;
   for(const x of p){if(off)h+=`<div>${esc(x.name)}: أعلى من الرسمي بـ <span class="n">${fmt(x.sell-off.rate)}</span> جنيه (<span class="n">${fmt((x.sell/off.rate-1)*100,0)}٪</span>)</div>`;
-   if(bank)h+=`<div>${esc(x.name)}: أعلى من وسيط البنوك بـ <span class="n">${fmt(x.sell-bank.rate)}</span> جنيه (<span class="n">${fmt((x.sell/bank.rate-1)*100,0)}٪</span>)</div>`}
+   if(bank)h+=`<div>${esc(x.name)}: أعلى من وسيط البنوك بـ <span class="n">${fmt(x.sell-bank.rate)}</span> جنيه (<span class="n">${fmt((x.sell/bank.rate-1)*100,0)}٪</span>)${bank.rate*4<x.sell?' <span class="tag s">فجوة قياسية غير مفسّرة — انظر تنبيه قسم البنوك</span>':''}</div>`}
   h+=`</div>`}
  const bk=data.banks;
  if(bk&&bk.items&&bk.items.length){const sb=bk.items.slice().sort((a,b)=>b.rate-a.rate);
@@ -350,7 +350,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.12.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.12.4',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
