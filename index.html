@@ -350,7 +350,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.12.4',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.12.5',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
