@@ -134,13 +134,15 @@ try {
       const okDay = [d0.getUTCDate() + ' ' + MON[d0.getUTCMonth()], d1.getUTCDate() + ' ' + MON[d1.getUTCMonth()]];
       const kept = rows.filter((r) => Math.abs(r.rate / med - 1) <= 0.15 && okDay.some((p) => r.when.indexOf(p) === 0));
       const dropped = rows.length - kept.length;
-      if (kept.length >= 3) data.banks = { count: kept.length, seen: rows.length, dropped: dropped, median: med, items: kept, url: 'https://elhasel.com/prices', note: 'آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.', fetched_at: now };
+      if (kept.length >= 3) data.banks = { count: kept.length, seen: rows.length, dropped: dropped, median: med, published_median: medM ? num(medM[2]) : null, published_count: medM ? medM[1] : null, items: kept, url: 'https://elhasel.com/prices', note: 'آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.', fetched_at: now };
       const oldMed = old.banks && old.banks.median;
       const elSell = (data.parallel.find((x) => x.id === 'elhasel') || {}).sell;
-      const jumped = data.banks && oldMed && Math.abs(data.banks.median / oldMed - 1) > 0.3;
-      const extreme = data.banks && elSell && elSell / data.banks.median > 4;
-      const prevMed = (() => { const hs = (old.history || []).filter((h) => h.banks && data.banks && Math.abs(h.banks / data.banks.median - 1) > 0.3); return hs.length ? hs[hs.length - 1].banks : null; })();
-      if (jumped || extreme) data.banks.note = 'تنبيه: وسيط البنوك المعروض ' + data.banks.median.toLocaleString('en-US') + (jumped ? ' (كان ' + oldMed.toLocaleString('en-US') + ' في قراءتنا السابقة)' : (prevMed ? ' (كان ' + prevMed.toLocaleString('en-US') + ' في سلسلتنا قبل القفزة)' : '')) + ' يجعل السوق الموازي أعلى منه بنحو ' + Math.round((elSell / data.banks.median - 1) * 100).toLocaleString('en-US') + '٪، قفزة دون بيان رسمي نعرفه يفسّرها؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه. ' + data.banks.note;
+      const pubMed = data.banks && (data.banks.published_median || data.banks.median);
+      const oldPub = old.banks && (old.banks.published_median || oldMed);
+      const jumped = data.banks && oldPub && pubMed && Math.abs(pubMed / oldPub - 1) > 0.3;
+      const extreme = data.banks && elSell && pubMed && elSell / pubMed > 4;
+      const prevMed = (() => { const hs = (old.history || []).filter((h) => h.banks && pubMed && Math.abs(h.banks / pubMed - 1) > 0.3); return hs.length ? hs[hs.length - 1].banks : null; })();
+      if (jumped || extreme) data.banks.note = 'تنبيه: وسيط البنوك كما ينشره الحاصل (' + (data.banks.published_count || data.banks.seen) + ' بنكاً) ' + pubMed.toLocaleString('en-US') + (jumped ? ' (كان ' + oldPub.toLocaleString('en-US') + ' في قراءتنا السابقة)' : (prevMed ? ' (كان ' + prevMed.toLocaleString('en-US') + ' في سلسلتنا قبل القفزة)' : '')) + ' يجعل السوق الموازي أعلى منه بنحو ' + Math.round((elSell / pubMed - 1) * 100).toLocaleString('en-US') + '٪، قفزة دون بيان رسمي نعرفه يفسّرها؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه، ولسنا نؤكد بها أي تغيّر رسمي. ' + data.banks.note;
     }
   }
 } catch (e) { data.banks = old.banks || null; data.errors.push('elhasel: ' + e.message); data.parallel = (data.parallel || []).map((x) => x.id === 'elhasel' ? { ...x, error: 'تعذرت القراءة الآلية الآن، والسعر المعروض آخر قراءة ناجحة' } : x); }
