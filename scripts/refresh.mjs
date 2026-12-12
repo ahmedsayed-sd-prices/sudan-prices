@@ -136,7 +136,10 @@ try {
       const dropped = rows.length - kept.length;
       if (kept.length >= 3) data.banks = { count: kept.length, seen: rows.length, dropped: dropped, median: med, items: kept, url: 'https://elhasel.com/prices', note: 'آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.', fetched_at: now };
       const oldMed = old.banks && old.banks.median;
-      if (data.banks && oldMed && Math.abs(data.banks.median / oldMed - 1) > 0.3) data.banks.note = 'تنبيه: وسيط البنوك المعروض كان ' + oldMed.toLocaleString('en-US') + ' في قراءتنا السابقة وصار ' + data.banks.median.toLocaleString('en-US') + ' دفعة واحدة، دون بيان رسمي نعرفه يفسّر القفزة؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه. ' + data.banks.note;
+      const elSell = (data.parallel.find((x) => x.id === 'elhasel') || {}).sell;
+      const jumped = data.banks && oldMed && Math.abs(data.banks.median / oldMed - 1) > 0.3;
+      const extreme = data.banks && elSell && elSell / data.banks.median > 4;
+      if (jumped || extreme) data.banks.note = 'تنبيه: وسيط البنوك المعروض ' + data.banks.median.toLocaleString('en-US') + ' (كان ' + (oldMed ? oldMed.toLocaleString('en-US') : '؟') + ' في سلسلتنا) يجعل السوق الموازي أعلى منه بنحو ' + Math.round((elSell / data.banks.median - 1) * 100).toLocaleString('en-US') + '٪، قفزة دون بيان رسمي نعرفه يفسّرها؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه. ' + data.banks.note;
     }
   }
 } catch (e) { data.banks = old.banks || null; data.errors.push('elhasel: ' + e.message); data.parallel = (data.parallel || []).map((x) => x.id === 'elhasel' ? { ...x, error: 'تعذرت القراءة الآلية الآن، والسعر المعروض آخر قراءة ناجحة' } : x); }
