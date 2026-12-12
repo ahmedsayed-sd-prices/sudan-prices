@@ -139,7 +139,8 @@ try {
       const elSell = (data.parallel.find((x) => x.id === 'elhasel') || {}).sell;
       const jumped = data.banks && oldMed && Math.abs(data.banks.median / oldMed - 1) > 0.3;
       const extreme = data.banks && elSell && elSell / data.banks.median > 4;
-      if (jumped || extreme) data.banks.note = 'تنبيه: وسيط البنوك المعروض ' + data.banks.median.toLocaleString('en-US') + ' (كان ' + (oldMed ? oldMed.toLocaleString('en-US') : '؟') + ' في سلسلتنا) يجعل السوق الموازي أعلى منه بنحو ' + Math.round((elSell / data.banks.median - 1) * 100).toLocaleString('en-US') + '٪، قفزة دون بيان رسمي نعرفه يفسّرها؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه. ' + data.banks.note;
+      const prevMed = (() => { const hs = (old.history || []).filter((h) => h.banks && data.banks && Math.abs(h.banks / data.banks.median - 1) > 0.3); return hs.length ? hs[hs.length - 1].banks : null; })();
+      if (jumped || extreme) data.banks.note = 'تنبيه: وسيط البنوك المعروض ' + data.banks.median.toLocaleString('en-US') + (jumped ? ' (كان ' + oldMed.toLocaleString('en-US') + ' في قراءتنا السابقة)' : (prevMed ? ' (كان ' + prevMed.toLocaleString('en-US') + ' في سلسلتنا قبل القفزة)' : '')) + ' يجعل السوق الموازي أعلى منه بنحو ' + Math.round((elSell / data.banks.median - 1) * 100).toLocaleString('en-US') + '٪، قفزة دون بيان رسمي نعرفه يفسّرها؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه. ' + data.banks.note;
     }
   }
 } catch (e) { data.banks = old.banks || null; data.errors.push('elhasel: ' + e.message); data.parallel = (data.parallel || []).map((x) => x.id === 'elhasel' ? { ...x, error: 'تعذرت القراءة الآلية الآن، والسعر المعروض آخر قراءة ناجحة' } : x); }
