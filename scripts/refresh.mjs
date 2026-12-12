@@ -70,6 +70,9 @@ try {
   const head = t.slice(t.indexOf('الدولار'), t.indexOf('سعر الدولار اليوم في السودان السوق'));
   const cross = [];
   for (const [ar, code] of Object.entries(names)) { const m = head.match(new RegExp(ar + ' ([\\d,.]+)(?:\\s*–\\s*([\\d,.]+))?')); if (m) { const lo = num(m[1]), hi = m[2] ? num(m[2]) : null; cross.push({ code, name: ar, rate: lo, rate_hi: hi && hi !== lo ? hi : null, range_note: hi && hi !== lo ? 'النطاق كما نشره الحاصل. لا ندخله في حساب الفرق بين المصادر.' : '', url: 'https://elhasel.com/prices', fetched_at: now }); } }
+  // hand-checked exclusions, source-verified per run: an endpoint of the summary range that is NOT a cash market quote is removed from the cash row and labeled. Applies only while the parsed low matches exactly; a changed summary simply skips it.
+  const CROSS_FIX = { EGP: { not_cash_lo: 224.5, note: 'نطاق الحاصل (224.5 – 233.5) طرفه الأدنى سعر تحويل بنكك–فودافون كاش فوق 10,000 جنيه مصري من تقرير السودان اليوم، لا سعر سوق نقدي، فاستبعدناه من هنا. التحويل بقائمته الموسومة في السوق الشامل، والرقم المعروض هنا سعر السوق كما ورد في تقرير almashhad.com الصباحي.' } };
+  for (const x of cross) { const f = CROSS_FIX[x.code]; if (f && x.rate === f.not_cash_lo) { if (x.rate_hi) { x.rate = x.rate_hi; x.rate_hi = null; } x.range_note = f.note; } }
   if (cross.length) data.cross = cross;
   const chunks = raw.match(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g) || [];
   let buf = '';
