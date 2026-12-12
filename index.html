@@ -123,7 +123,7 @@ function fxSection(){
   h+=`<h3>الدولار في البنوك، بنكاً بنكاً <span class="tag m">منقول</span></h3><div class="meta">سعر البيع لكل بنك كما نقله مصدره، ولكل رقم يومه · ${link(bk.url,'elhasel.com')} · جُلب: ${when(bk.fetched_at)}</div>`;
   for(const x of sb){const sp=(x.buy&&x.rate)?(x.rate/x.buy-1)*100:null;
    h+=row('bank:'+x.name,'بنك '+x.name+' دولار شراء بيع',`<b>${esc(x.name)}</b><div class="meta">شراء <span class="n">${x.buy?fmt(x.buy):'-'}</span> · بيع <span class="n">${fmt(x.rate,2)}</span>${sp!==null?' · فرق '+fmt(sp,2)+'٪':''}${x.src?' · '+esc(x.src):''}${x.when?' · '+esc(x.when):''} · ${link(bk.url,'elhasel.com')}</div>`,fmt(x.rate,2))}
-  h+=`<div class="note">${esc(bk.note||'')}${(bk.seen&&bk.seen>bk.count)?' نعرض '+bk.count+' من '+bk.seen+' بنكاً نقلهم المصدر.':''} وسيط البنوك المنشور <span class="n">${bk.median?fmt(bk.median):'-'}</span> جنيه.</div>`}
+  h+=`<div class="note">${esc(bk.note||'')}${(bk.seen&&bk.seen>bk.count)?' نعرض '+bk.count+' من '+bk.seen+' بنكاً نقلهم المصدر.':''}${bk.published_median?' وسيط البنوك كما ينشره الحاصل ('+(bk.published_count||bk.seen)+' بنكاً): <span class="n">'+fmt(bk.published_median)+'</span> ·':''} وسيط البنوك المعروضة أعلاه (${bk.count}): <span class="n">${bk.median?fmt(bk.median):'-'}</span> جنيه.</div>`}
  const ct=data.cities;
  if(ct&&ct.items&&ct.items.length){h+=`<h3>الدولار حسب المدينة <span class="tag m">منقول</span></h3>`;
   for(const x of ct.items)h+=row('city:'+x.city,'دولار '+x.city+' مدينة نقداً تحويل',`<b>${esc(x.city)}</b><div class="meta">${x.cash?`نقداً أو دون تحديد <span class="n">${fmt(x.cash)}</span>`:''}${x.cash&&x.transfer?' · ':''}${x.transfer?`بالتحويل (بنكك) <span class="n">${fmt(x.transfer)}</span>`:''}<br>المصدر: ${link(ct.url,'elhasel.com')} · جُلب: ${when(ct.fetched_at)}</div>`,fmt(x.cash||x.transfer));
@@ -350,7 +350,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.12.5',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.12.6',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
