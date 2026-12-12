@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T18:23:28.590Z",
+ "generated_at": "2026-12-12T19:31:07.037Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12339.25,
-   "buy": 12272.5,
-   "fetched_at": "2026-12-12T18:23:28.590Z",
-   "note": "رصدهم 2026-12-12 18:21 UTC · يتحدث كل ساعة"
+   "sell": 12339.5,
+   "buy": 12276.02,
+   "fetched_at": "2026-12-12T19:31:07.037Z",
+   "note": "رصدهم 2026-12-12 19:26 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": 12600,
    "buy": 12300,
    "buy_hi": null,
-   "fetched_at": "2026-12-12T18:23:28.590Z",
-   "note": "آخر سعر عندهم قبل 7 ساعات",
+   "fetched_at": "2026-12-12T19:31:07.037Z",
+   "note": "آخر سعر عندهم قبل 9 ساعات",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -49,14 +49,14 @@
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 1261,
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   }
  ],
  "cross": [
@@ -67,7 +67,7 @@
    "rate_hi": 3356,
    "range_note": "النطاق كما نشره الحاصل · الأدنى: أخبار السودان (12 ديسمبر 8:38 ص) · الأعلى: almashhad.com (12 ديسمبر 1:37 ص) · أوقات التقارير لا وقت الجلب. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   },
   {
    "code": "AED",
@@ -76,7 +76,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   },
   {
    "code": "EGP",
@@ -85,7 +85,7 @@
    "rate_hi": 233.51,
    "range_note": "النطاق كما نشره الحاصل · الأدنى: almashhad.com (12 ديسمبر 1:37 ص) · الأعلى: أخبار السودان (12 ديسمبر 8:38 ص) · أوقات التقارير لا وقت الجلب. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   },
   {
    "code": "EUR",
@@ -94,7 +94,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   },
   {
    "code": "QAR",
@@ -103,7 +103,7 @@
    "rate_hi": 3461.54,
    "range_note": "النطاق كما نشره الحاصل · الأدنى: almashhad.com (12 ديسمبر 1:37 ص) · الأعلى: أخبار السودان (12 ديسمبر 8:38 ص) · أوقات التقارير لا وقت الجلب. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   },
   {
    "code": "KWD",
@@ -112,7 +112,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   },
   {
    "code": "OMR",
@@ -121,7 +121,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   },
   {
    "code": "LYD",
@@ -130,7 +130,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-12T18:23:28.590Z"
+   "fetched_at": "2026-12-12T19:31:07.037Z"
   }
  ],
  "goods": {
@@ -139,7 +139,7 @@
   "month": "2026-10-15",
   "dataset_modified": "2026-11-15T09:05:18.412229",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-12T18:23:28.590Z",
+  "fetched_at": "2026-12-12T19:31:07.037Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5645,12 +5645,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "تنبيه: وسيط البنوك كما ينشره الحاصل (12 بنكاً) 1,261 (كان 4,886 في سلسلتنا قبل القفزة) يجعل السوق الموازي أعلى منه بنحو 879٪، قفزة دون بيان رسمي نعرفه يفسّرها؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه، ولسنا نؤكد بها أي تغيّر رسمي. آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-12T18:23:28.590Z"
+  "fetched_at": "2026-12-12T19:31:07.037Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-12T18:23:28.590Z",
+  "fetched_at": "2026-12-12T19:31:07.037Z",
   "items": [
    {
     "name": "البنزين",
@@ -7445,12 +7445,12 @@
    "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-12T18:23:28.590Z"
+  "fetched_at": "2026-12-12T19:31:07.037Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-12T18:23:28.590Z",
+  "fetched_at": "2026-12-12T19:31:07.037Z",
   "items": [
    {
     "city": "نيالا",
@@ -7472,7 +7472,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-12T18:23:28.590Z",
+  "fetched_at": "2026-12-12T19:31:07.037Z",
   "items": [
    {
     "item": "sorghum",
@@ -9160,10 +9160,18 @@
    "etcurrency": 12339.25,
    "official": null,
    "banks": 1261
+  },
+  {
+   "t": "2026-12-12T19:31:07.037Z",
+   "bazaar": 12281,
+   "elhasel": 12346,
+   "etcurrency": 12339.5,
+   "official": null,
+   "banks": 1261
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-12T18:23:28.590Z",
+  "fetched_at": "2026-12-12T19:31:07.037Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
