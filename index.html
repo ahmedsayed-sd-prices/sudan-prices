@@ -110,13 +110,16 @@ function fxSection(){
   h+=`</details>`}
  if(p.length>1){const fr=p.filter(x=>!x.error),single=fr.filter(x=>!x.sell_hi);
   if(single.length>1){const s=single.map(x=>x.sell);h+=`<div class="note">${fr.length<p.length?'الفرق محسوب بين المصادر التي قُرئت في آخر تحديث فقط. ':''}${fr.length>single.length?'التقرير المجمّع ينشر نطاقاً لا رقماً واحداً، فاستثنيناه من هذا الحساب. ':''}لا نحسب متوسطاً. الفرق بين المصادر التي تنشر رقماً واحداً: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}}
- h+=`<h3>الدولار - الرسمي والبنوك <span class="tag">رسمي</span></h3>`;
- if(!o.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of o)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}<div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
- h+=`<div class="note">موقع بنك السودان المركزي نفسه لا ينشر سعراً يومياً مقروءاً. الرسمي هنا منقول عبر موقع وسيط، فتأكد من البنك قبل أي معاملة.</div>`;
- if(p.length&&(off||bank)){h+=`<div class="cmp"><b>الفرق بين الموازي والرسمي <span class="tag c">محسوب</span></b>`;
-  for(const x of p){if(off)h+=`<div>${esc(x.name)}: أعلى من الرسمي بـ <span class="n">${fmt(x.sell-off.rate)}</span> جنيه (<span class="n">${fmt((x.sell/off.rate-1)*100,0)}٪</span>)</div>`;
-   if(bank)h+=`<div>${esc(x.name)}: أعلى من وسيط البنوك بـ <span class="n">${fmt(x.sell-bank.rate)}</span> جنيه (<span class="n">${fmt((x.sell/bank.rate-1)*100,0)}٪</span>)${bank.rate*4<x.sell?' <span class="tag s">فجوة قياسية غير مفسّرة — انظر تنبيه قسم البنوك</span>':''}</div>`}
+ h+=`<h3>الدولار: سعر منسوب للبنك المركزي وبيانات البنوك <span class="tag m">منقول</span></h3>`;
+ const reported=o.filter(x=>x.id!=='bankak-transfer'), tr=o.find(x=>x.id==='bankak-transfer');
+ if(!reported.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
+ for(const x of reported)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}<div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
+ h+=`<div class="note">موقع بنك السودان المركزي نفسه لا ينشر سعراً يومياً مقروءاً. السعر المنسوب للبنك المركزي ووسيط البنوك رقمان مختلفان. الحاصل وسيط النقل وليس تأكيداً من البنك المركزي. الوقت هنا وقت الجلب، لا وقت صدور السعر.</div>`;
+ if(tr)h+=`<h3>الدولار: تحويل بالسوق الموازي <span class="tag m">بنكك</span></h3>`+row('fx:'+tr.id,'دولار موازي تحويل بنكك',`<b>${esc(tr.name)}</b><div class="meta">المصدر: ${link(tr.url,'الحاصل')} · جُلب: ${when(tr.fetched_at)} · غير داخل في مقارنة النقدي.</div>`,fmt(tr.rate));
+ const comparable=p.filter(x=>!x.sell_hi&&!x.error);
+ if(comparable.length&&(off||bank)){h+=`<div class="cmp"><b>مقارنة أسعار الموازي المفردة ببيانات البنوك <span class="tag c">محسوب</span></b>`;
+  for(const x of comparable){if(off)h+=`<div>${esc(x.name)}: الفرق عن السعر المنسوب للبنك المركزي: <span class="n">${fmt(x.sell-off.rate)}</span> جنيه (<span class="n">${fmt((x.sell/off.rate-1)*100,0)}٪</span>)</div>`;
+   if(bank)h+=`<div>${esc(x.name)}: أعلى من وسيط البنوك بـ <span class="n">${fmt(x.sell-bank.rate)}</span> جنيه (<span class="n">${fmt((x.sell/bank.rate-1)*100,0)}٪</span>)${bank.rate*4<x.sell?' <span class="tag s">فجوة كبيرة · راجع تنبيه قسم البنوك</span>':''}</div>`}
   h+=`</div>`}
  const bk=data.banks;
  if(bk&&bk.items&&bk.items.length){const sb=bk.items.slice().sort((a,b)=>b.rate-a.rate);
@@ -350,7 +353,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.12.8',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.13.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
