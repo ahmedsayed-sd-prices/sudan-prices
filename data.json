@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T08:18:45.619Z",
+ "generated_at": "2026-12-13T10:43:07.777Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12349,
-   "buy": 12277.54,
-   "fetched_at": "2026-12-13T08:18:45.619Z",
-   "note": "رصدهم 2026-12-13 08:15 UTC · يتحدث كل ساعة"
+   "sell": 12339.5,
+   "buy": 12280.55,
+   "fetched_at": "2026-12-13T10:43:07.777Z",
+   "note": "رصدهم 2026-12-13 10:40 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": 12600,
    "buy": 12300,
    "buy_hi": null,
-   "fetched_at": "2026-12-13T08:18:45.619Z",
-   "note": "آخر سعر عندهم قبل 21 ساعة",
+   "fetched_at": "2026-12-13T10:43:07.777Z",
+   "note": "آخر سعر عندهم قبل يوم الدولار",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -49,21 +49,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 1261,
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   }
  ],
  "cross": [
@@ -74,7 +74,7 @@
    "rate_hi": 3356,
    "range_note": "النطاق كما نشره الحاصل · الأدنى: أخبار السودان (12 ديسمبر 8:38 ص) · الأعلى: almashhad.com (12 ديسمبر 1:37 ص) · أوقات التقارير لا وقت الجلب. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "code": "AED",
@@ -83,7 +83,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "code": "EGP",
@@ -92,7 +92,7 @@
    "rate_hi": 233.51,
    "range_note": "النطاق كما نشره الحاصل · الأدنى: almashhad.com (12 ديسمبر 1:37 ص) · الأعلى: أخبار السودان (12 ديسمبر 8:38 ص) · أوقات التقارير لا وقت الجلب. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "code": "EUR",
@@ -101,7 +101,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "code": "QAR",
@@ -110,7 +110,7 @@
    "rate_hi": 3461.54,
    "range_note": "النطاق كما نشره الحاصل · الأدنى: almashhad.com (12 ديسمبر 1:37 ص) · الأعلى: أخبار السودان (12 ديسمبر 8:38 ص) · أوقات التقارير لا وقت الجلب. لا ندخله في حساب الفرق بين المصادر.",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "code": "KWD",
@@ -119,7 +119,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "code": "OMR",
@@ -128,7 +128,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   },
   {
    "code": "LYD",
@@ -137,100 +137,101 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-13T08:18:45.619Z"
+   "fetched_at": "2026-12-13T10:43:07.777Z"
   }
  ],
  "goods": {
   "source": "برنامج الأغذية العالمي (WFP) عبر HDX",
   "url": "https://data.humdata.org/dataset/wfp-food-prices-for-sudan",
-  "month": "2026-10-15",
-  "dataset_modified": "2026-11-15T09:05:18.412229",
+  "month": "2026-11-15",
+  "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-13T08:18:45.619Z",
+  "fetched_at": "2026-12-13T10:43:07.777Z",
   "items": [
    {
     "commodity": "Millet",
     "unit": "3.5 KG",
     "category": "حبوب ودقيق",
-    "month": "2026-10-15",
-    "median": 23313,
-    "min": 12935,
-    "max": 35956,
-    "markets": 13,
-    "prev_median": 16750,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 36031.25,
+    "min": 13650,
+    "max": 54125,
+    "markets": 14,
+    "prev_median": 23313,
+    "prev_month": "2026-10",
     "by_market": [
-     {
-      "market": "Zalingi",
-      "state": "Central Darfur",
-      "price": 12935
-     },
      {
       "market": "El Geneina",
       "state": "West Darfur",
       "price": 13650
      },
      {
-      "market": "Khartoum",
-      "state": "Khartoum",
-      "price": 14250
-     },
-     {
-      "market": "Eddein",
-      "state": "Eastern Darfur",
-      "price": 16000
-     },
-     {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 20000
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 14543.75
      },
      {
       "market": "Damazin",
       "state": "Blue Nile",
-      "price": 20031
+      "price": 18916.5
      },
      {
-      "market": "Dongola",
-      "state": "Northern",
-      "price": 23313
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 22000
      },
      {
-      "market": "Kosti",
-      "state": "White Nile",
-      "price": 24667
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 26500
      },
      {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 27250
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 33750
      },
      {
-      "market": "Wad Medani",
-      "state": "Al Gezira",
-      "price": 27438
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 33812.5
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 28208
+      "price": 38250
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 42125
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 44083.33
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 45000
+     },
+     {
+      "market": "El Gedarif",
+      "state": "Gedaref",
+      "price": 45750
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 50562.5
      },
      {
       "market": "Singa",
       "state": "Sennar",
-      "price": 32875
-     },
-     {
-      "market": "Port Sudan",
-      "state": "Red Sea",
-      "price": 35956
+      "price": 54125
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 7375
-     },
      {
       "month": "2026-06",
       "median": 8594
@@ -250,14 +251,14 @@
      {
       "month": "2026-10",
       "median": 23313
+     },
+     {
+      "month": "2026-11",
+      "median": 36031.25
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 7375
-      },
       {
        "month": "2026-06",
        "price": 9188
@@ -277,13 +278,13 @@
       {
        "month": "2026-10",
        "price": 27438
+      },
+      {
+       "month": "2026-11",
+       "price": 50562.5
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 7906
-      },
       {
        "month": "2026-06",
        "price": 8188
@@ -303,13 +304,13 @@
       {
        "month": "2026-10",
        "price": 20031
+      },
+      {
+       "month": "2026-11",
+       "price": 18916.5
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 4088
-      },
       {
        "month": "2026-06",
        "price": 5081
@@ -329,13 +330,13 @@
       {
        "month": "2026-10",
        "price": 12935
+      },
+      {
+       "month": "2026-11",
+       "price": 14543.75
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 7188
-      },
       {
        "month": "2026-06",
        "price": 6750
@@ -355,13 +356,27 @@
       {
        "month": "2026-10",
        "price": 16000
+      },
+      {
+       "month": "2026-11",
+       "price": 22000
+      }
+     ],
+     "El Gedarif": [
+      {
+       "month": "2026-06",
+       "price": 6781
+      },
+      {
+       "month": "2026-09",
+       "price": 10000
+      },
+      {
+       "month": "2026-11",
+       "price": 45750
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 7250
-      },
       {
        "month": "2026-06",
        "price": 7844
@@ -381,13 +396,13 @@
       {
        "month": "2026-10",
        "price": 28208
+      },
+      {
+       "month": "2026-11",
+       "price": 38250
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 8500
-      },
       {
        "month": "2026-06",
        "price": 9000
@@ -407,13 +422,19 @@
       {
        "month": "2026-10",
        "price": 14250
+      },
+      {
+       "month": "2026-11",
+       "price": 26500
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 33812.5
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 8125
-      },
       {
        "month": "2026-06",
        "price": 9688
@@ -433,13 +454,13 @@
       {
        "month": "2026-10",
        "price": 27250
+      },
+      {
+       "month": "2026-11",
+       "price": 42125
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 9042
-      },
       {
        "month": "2026-06",
        "price": 9719
@@ -459,39 +480,13 @@
       {
        "month": "2026-10",
        "price": 23313
-      }
-     ],
-     "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 5320
       },
       {
-       "month": "2026-06",
-       "price": 11903
-      },
-      {
-       "month": "2026-07",
-       "price": 11778
-      },
-      {
-       "month": "2026-08",
-       "price": 11650
-      },
-      {
-       "month": "2026-09",
-       "price": 19250
-      },
-      {
-       "month": "2026-10",
-       "price": 35956
+       "month": "2026-11",
+       "price": 44083.33
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 9000
-      },
       {
        "month": "2026-06",
        "price": 10500
@@ -511,39 +506,13 @@
       {
        "month": "2026-10",
        "price": 32875
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-05",
-       "price": 17250
       },
       {
-       "month": "2026-06",
-       "price": 16000
-      },
-      {
-       "month": "2026-07",
-       "price": 14000
-      },
-      {
-       "month": "2026-08",
-       "price": 15000
-      },
-      {
-       "month": "2026-09",
-       "price": 13913
-      },
-      {
-       "month": "2026-10",
-       "price": 20000
+       "month": "2026-11",
+       "price": 54125
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 3850
-      },
       {
        "month": "2026-06",
        "price": 4667
@@ -563,13 +532,23 @@
       {
        "month": "2026-10",
        "price": 13650
+      },
+      {
+       "month": "2026-11",
+       "price": 13650
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-07",
+       "price": 15375
+      },
+      {
+       "month": "2026-11",
+       "price": 33750
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 7875
-      },
       {
        "month": "2026-06",
        "price": 8156
@@ -589,6 +568,10 @@
       {
        "month": "2026-10",
        "price": 24667
+      },
+      {
+       "month": "2026-11",
+       "price": 45000
       }
      ]
     }
@@ -597,85 +580,86 @@
     "commodity": "Sorghum",
     "unit": "3 KG",
     "category": "حبوب ودقيق",
-    "month": "2026-10-15",
-    "median": 17000,
-    "min": 9375,
-    "max": 25333,
-    "markets": 13,
-    "prev_median": 10636,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 26984.375,
+    "min": 10666.5,
+    "max": 41458.33,
+    "markets": 14,
+    "prev_median": 17000,
+    "prev_month": "2026-10",
     "by_market": [
      {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 9375
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 10666.5
      },
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 9625
-     },
-     {
-      "market": "Eddein",
-      "state": "Eastern Darfur",
-      "price": 9688
+      "price": 11100
      },
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 10333
+      "price": 11666.5
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 18000
      },
      {
       "market": "Khartoum",
       "state": "Khartoum",
-      "price": 10500
-     },
-     {
-      "market": "Damazin",
-      "state": "Blue Nile",
-      "price": 14625
+      "price": 21250
      },
      {
       "market": "Singa",
       "state": "Sennar",
-      "price": 17000
-     },
-     {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 17125
-     },
-     {
-      "market": "Kosti",
-      "state": "White Nile",
-      "price": 17625
-     },
-     {
-      "market": "Dongola",
-      "state": "Northern",
-      "price": 22563
+      "price": 22250
      },
      {
       "market": "Port Sudan",
       "state": "Red Sea",
-      "price": 22811
+      "price": 25968.75
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 28000
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 31750
      },
      {
       "market": "Wad Medani",
       "state": "Al Gezira",
-      "price": 23219
+      "price": 33375
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 33500
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 25333
+      "price": 36416.67
+     },
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 37062.5
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 41458.33
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 4563
-     },
      {
       "month": "2026-06",
       "median": 5547
@@ -695,14 +679,14 @@
      {
       "month": "2026-10",
       "median": 17000
+     },
+     {
+      "month": "2026-11",
+      "median": 26984.375
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 5375
-      },
       {
        "month": "2026-06",
        "price": 8125
@@ -722,13 +706,13 @@
       {
        "month": "2026-10",
        "price": 23219
+      },
+      {
+       "month": "2026-11",
+       "price": 33375
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 4563
-      },
       {
        "month": "2026-06",
        "price": 4750
@@ -748,13 +732,13 @@
       {
        "month": "2026-10",
        "price": 14625
+      },
+      {
+       "month": "2026-11",
+       "price": 10666.5
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 2550
-      },
       {
        "month": "2026-06",
        "price": 3275
@@ -774,13 +758,13 @@
       {
        "month": "2026-10",
        "price": 9625
+      },
+      {
+       "month": "2026-11",
+       "price": 11100
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 4250
-      },
       {
        "month": "2026-06",
        "price": 3944
@@ -800,13 +784,13 @@
       {
        "month": "2026-10",
        "price": 9688
+      },
+      {
+       "month": "2026-11",
+       "price": 18000
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 5000
-      },
       {
        "month": "2026-06",
        "price": 6500
@@ -826,13 +810,13 @@
       {
        "month": "2026-10",
        "price": 25333
+      },
+      {
+       "month": "2026-11",
+       "price": 36416.67
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 5250
-      },
       {
        "month": "2026-06",
        "price": 5875
@@ -852,13 +836,19 @@
       {
        "month": "2026-10",
        "price": 10500
+      },
+      {
+       "month": "2026-11",
+       "price": 21250
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 37062.5
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 5063
-      },
       {
        "month": "2026-06",
        "price": 5781
@@ -878,13 +868,13 @@
       {
        "month": "2026-10",
        "price": 17125
+      },
+      {
+       "month": "2026-11",
+       "price": 31750
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 7083
-      },
       {
        "month": "2026-06",
        "price": 8000
@@ -904,13 +894,13 @@
       {
        "month": "2026-10",
        "price": 22563
+      },
+      {
+       "month": "2026-11",
+       "price": 41458.33
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 3522
-      },
       {
        "month": "2026-06",
        "price": 7244
@@ -930,13 +920,13 @@
       {
        "month": "2026-10",
        "price": 22811
+      },
+      {
+       "month": "2026-11",
+       "price": 25968.75
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 4000
-      },
       {
        "month": "2026-06",
        "price": 4500
@@ -956,39 +946,13 @@
       {
        "month": "2026-10",
        "price": 17000
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-05",
-       "price": 19292
       },
       {
-       "month": "2026-06",
-       "price": 8000
-      },
-      {
-       "month": "2026-07",
-       "price": 9663
-      },
-      {
-       "month": "2026-08",
-       "price": 8983
-      },
-      {
-       "month": "2026-09",
-       "price": 12125
-      },
-      {
-       "month": "2026-10",
-       "price": 9375
+       "month": "2026-11",
+       "price": 22250
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 3167
-      },
       {
        "month": "2026-06",
        "price": 3777
@@ -1008,13 +972,23 @@
       {
        "month": "2026-10",
        "price": 10333
+      },
+      {
+       "month": "2026-11",
+       "price": 11666.5
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-07",
+       "price": 11125
+      },
+      {
+       "month": "2026-11",
+       "price": 28000
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 4719
-      },
       {
        "month": "2026-06",
        "price": 4125
@@ -1034,6 +1008,10 @@
       {
        "month": "2026-10",
        "price": 17625
+      },
+      {
+       "month": "2026-11",
+       "price": 33500
       }
      ]
     }
@@ -1042,40 +1020,36 @@
     "commodity": "Sorghum (food aid)",
     "unit": "3 KG",
     "category": "حبوب ودقيق",
-    "month": "2026-10-15",
-    "median": 11479,
-    "min": 8875,
-    "max": 13625,
+    "month": "2026-11-15",
+    "median": 15333.335,
+    "min": 11666.5,
+    "max": 22562.5,
     "markets": 4,
-    "prev_median": 8948.5,
-    "prev_month": "2026-09",
+    "prev_median": 11479,
+    "prev_month": "2026-10",
     "by_market": [
-     {
-      "market": "Eddein",
-      "state": "Eastern Darfur",
-      "price": 8875
-     },
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 10333
-     },
-     {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 12625
+      "price": 11666.5
      },
      {
       "market": "Al Fashir",
       "state": "North Darfur",
-      "price": 13625
+      "price": 13000
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 17666.67
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 22562.5
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 3167
-     },
      {
       "month": "2026-06",
       "median": 3779
@@ -1095,6 +1069,10 @@
      {
       "month": "2026-10",
       "median": 11479
+     },
+     {
+      "month": "2026-11",
+      "median": 15333.335
      }
     ],
     "market_history": {
@@ -1102,19 +1080,23 @@
       {
        "month": "2026-10",
        "price": 8875
+      },
+      {
+       "month": "2026-11",
+       "price": 17666.67
       }
      ],
      "Al Fashir": [
       {
        "month": "2026-10",
        "price": 13625
+      },
+      {
+       "month": "2026-11",
+       "price": 13000
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 3219
-      },
       {
        "month": "2026-06",
        "price": 3781
@@ -1134,13 +1116,13 @@
       {
        "month": "2026-10",
        "price": 12625
+      },
+      {
+       "month": "2026-11",
+       "price": 22562.5
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 3167
-      },
       {
        "month": "2026-06",
        "price": 3777
@@ -1160,6 +1142,10 @@
       {
        "month": "2026-10",
        "price": 10333
+      },
+      {
+       "month": "2026-11",
+       "price": 11666.5
       }
      ]
     }
@@ -1168,85 +1154,91 @@
     "commodity": "Meat (beef)",
     "unit": "KG",
     "category": "لحوم",
-    "month": "2026-10-15",
-    "median": 39000,
-    "min": 8500,
-    "max": 52875,
-    "markets": 13,
-    "prev_median": 40000,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 42500,
+    "min": 11666.67,
+    "max": 56562.5,
+    "markets": 15,
+    "prev_median": 39000,
+    "prev_month": "2026-10",
     "by_market": [
      {
       "market": "Eddein",
       "state": "Eastern Darfur",
-      "price": 8500
+      "price": 11666.67
      },
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 15500
+      "price": 13812.5
      },
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 18875
+      "price": 17125
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 18562.5
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 23750
      },
      {
       "market": "El Obeid",
       "state": "North Kordofan",
-      "price": 37625
+      "price": 37000
      },
      {
       "market": "Khartoum",
       "state": "Khartoum",
-      "price": 38125
-     },
-     {
-      "market": "Damazin",
-      "state": "Blue Nile",
-      "price": 39000
-     },
-     {
-      "market": "Port Sudan",
-      "state": "Red Sea",
-      "price": 39000
-     },
-     {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 39250
+      "price": 40750
      },
      {
       "market": "Kosti",
       "state": "White Nile",
-      "price": 41500
+      "price": 42500
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 42875
      },
      {
       "market": "Singa",
       "state": "Sennar",
-      "price": 42250
+      "price": 43125
      },
      {
-      "market": "Dongola",
-      "state": "Northern",
-      "price": 46250
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 44000
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 48550
+      "price": 44000
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 53833.33
+     },
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 56250
      },
      {
       "market": "Wad Medani",
       "state": "Al Gezira",
-      "price": 52875
+      "price": 56562.5
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 28500
-     },
      {
       "month": "2026-06",
       "median": 33469
@@ -1266,14 +1258,14 @@
      {
       "month": "2026-10",
       "median": 39000
+     },
+     {
+      "month": "2026-11",
+      "median": 42500
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 31125
-      },
       {
        "month": "2026-06",
        "price": 37000
@@ -1293,13 +1285,13 @@
       {
        "month": "2026-10",
        "price": 52875
+      },
+      {
+       "month": "2026-11",
+       "price": 56562.5
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 31500
-      },
       {
        "month": "2026-06",
        "price": 32625
@@ -1319,13 +1311,13 @@
       {
        "month": "2026-10",
        "price": 39000
+      },
+      {
+       "month": "2026-11",
+       "price": 44000
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 13938
-      },
       {
        "month": "2026-06",
        "price": 15063
@@ -1345,13 +1337,13 @@
       {
        "month": "2026-10",
        "price": 15500
+      },
+      {
+       "month": "2026-11",
+       "price": 13812.5
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 13875
-      },
       {
        "month": "2026-06",
        "price": 10000
@@ -1371,13 +1363,13 @@
       {
        "month": "2026-10",
        "price": 8500
+      },
+      {
+       "month": "2026-11",
+       "price": 11666.67
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 31125
-      },
       {
        "month": "2026-06",
        "price": 33000
@@ -1397,13 +1389,13 @@
       {
        "month": "2026-10",
        "price": 48550
+      },
+      {
+       "month": "2026-11",
+       "price": 44000
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 28500
-      },
       {
        "month": "2026-06",
        "price": 34000
@@ -1423,13 +1415,25 @@
       {
        "month": "2026-10",
        "price": 38125
+      },
+      {
+       "month": "2026-11",
+       "price": 40750
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 56250
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 18562.5
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 25750
-      },
       {
        "month": "2026-06",
        "price": 37375
@@ -1449,13 +1453,13 @@
       {
        "month": "2026-10",
        "price": 37625
+      },
+      {
+       "month": "2026-11",
+       "price": 37000
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 29000
-      },
       {
        "month": "2026-06",
        "price": 31167
@@ -1475,13 +1479,13 @@
       {
        "month": "2026-10",
        "price": 46250
+      },
+      {
+       "month": "2026-11",
+       "price": 53833.33
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 29000
-      },
       {
        "month": "2026-06",
        "price": 33938
@@ -1501,13 +1505,13 @@
       {
        "month": "2026-10",
        "price": 39000
+      },
+      {
+       "month": "2026-11",
+       "price": 42875
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 33000
-      },
       {
        "month": "2026-06",
        "price": 36000
@@ -1527,35 +1531,13 @@
       {
        "month": "2026-10",
        "price": 42250
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 40000
       },
       {
-       "month": "2026-07",
-       "price": 39906
-      },
-      {
-       "month": "2026-08",
-       "price": 40000
-      },
-      {
-       "month": "2026-09",
-       "price": 43167
-      },
-      {
-       "month": "2026-10",
-       "price": 39250
+       "month": "2026-11",
+       "price": 43125
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 13000
-      },
       {
        "month": "2026-06",
        "price": 15250
@@ -1575,13 +1557,19 @@
       {
        "month": "2026-10",
        "price": 18875
+      },
+      {
+       "month": "2026-11",
+       "price": 17125
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 23750
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 28500
-      },
       {
        "month": "2026-06",
        "price": 28313
@@ -1601,6 +1589,10 @@
       {
        "month": "2026-10",
        "price": 41500
+      },
+      {
+       "month": "2026-11",
+       "price": 42500
       }
      ]
     }
@@ -1609,85 +1601,91 @@
     "commodity": "Meat (goat)",
     "unit": "KG",
     "category": "لحوم",
-    "month": "2026-10-15",
-    "median": 58250,
-    "min": 14500,
-    "max": 75125,
-    "markets": 13,
-    "prev_median": 58750,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 52083.33,
+    "min": 19333.33,
+    "max": 87500,
+    "markets": 15,
+    "prev_median": 58250,
+    "prev_month": "2026-10",
     "by_market": [
      {
       "market": "Eddein",
       "state": "Eastern Darfur",
-      "price": 14500
+      "price": 19333.33
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 19812.5
      },
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 23625
+      "price": 23000
      },
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 24375
+      "price": 23500
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 30000
      },
      {
       "market": "Khartoum",
       "state": "Khartoum",
-      "price": 50000
+      "price": 48500
      },
      {
       "market": "El Obeid",
       "state": "North Kordofan",
-      "price": 51563
+      "price": 50062.5
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 57250
-     },
-     {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 58250
+      "price": 52083.33
      },
      {
       "market": "Kosti",
       "state": "White Nile",
-      "price": 60313
-     },
-     {
-      "market": "Port Sudan",
-      "state": "Red Sea",
-      "price": 62563
-     },
-     {
-      "market": "Damazin",
-      "state": "Blue Nile",
-      "price": 63750
-     },
-     {
-      "market": "Wad Medani",
-      "state": "Al Gezira",
-      "price": 66250
+      "price": 64000
      },
      {
       "market": "Dongola",
       "state": "Northern",
-      "price": 67813
+      "price": 65833.33
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 66000
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 67812.5
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 69000
+     },
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 80625
      },
      {
       "market": "Singa",
       "state": "Sennar",
-      "price": 75125
+      "price": 87500
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 39500
-     },
      {
       "month": "2026-06",
       "median": 42750
@@ -1707,14 +1705,14 @@
      {
       "month": "2026-10",
       "median": 58250
+     },
+     {
+      "month": "2026-11",
+      "median": 52083.33
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 44125
-      },
       {
        "month": "2026-06",
        "price": 49500
@@ -1734,13 +1732,13 @@
       {
        "month": "2026-10",
        "price": 66250
+      },
+      {
+       "month": "2026-11",
+       "price": 67812.5
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 46188
-      },
       {
        "month": "2026-06",
        "price": 48500
@@ -1760,13 +1758,13 @@
       {
        "month": "2026-10",
        "price": 63750
+      },
+      {
+       "month": "2026-11",
+       "price": 66000
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 17781
-      },
       {
        "month": "2026-06",
        "price": 18844
@@ -1786,13 +1784,13 @@
       {
        "month": "2026-10",
        "price": 23625
+      },
+      {
+       "month": "2026-11",
+       "price": 23000
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 17938
-      },
       {
        "month": "2026-06",
        "price": 14375
@@ -1812,13 +1810,13 @@
       {
        "month": "2026-10",
        "price": 14500
+      },
+      {
+       "month": "2026-11",
+       "price": 19333.33
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 41375
-      },
       {
        "month": "2026-06",
        "price": 47250
@@ -1838,13 +1836,13 @@
       {
        "month": "2026-10",
        "price": 57250
+      },
+      {
+       "month": "2026-11",
+       "price": 52083.33
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 36625
-      },
       {
        "month": "2026-06",
        "price": 43000
@@ -1864,13 +1862,25 @@
       {
        "month": "2026-10",
        "price": 50000
+      },
+      {
+       "month": "2026-11",
+       "price": 48500
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 80625
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 19812.5
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 33750
-      },
       {
        "month": "2026-06",
        "price": 42188
@@ -1890,13 +1900,13 @@
       {
        "month": "2026-10",
        "price": 51563
+      },
+      {
+       "month": "2026-11",
+       "price": 50062.5
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 42501
-      },
       {
        "month": "2026-06",
        "price": 42500
@@ -1916,13 +1926,13 @@
       {
        "month": "2026-10",
        "price": 67813
+      },
+      {
+       "month": "2026-11",
+       "price": 65833.33
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 46000
-      },
       {
        "month": "2026-06",
        "price": 47500
@@ -1942,13 +1952,13 @@
       {
        "month": "2026-10",
        "price": 62563
+      },
+      {
+       "month": "2026-11",
+       "price": 69000
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 40000
-      },
       {
        "month": "2026-06",
        "price": 40000
@@ -1968,35 +1978,13 @@
       {
        "month": "2026-10",
        "price": 75125
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 60000
       },
       {
-       "month": "2026-07",
-       "price": 65000
-      },
-      {
-       "month": "2026-08",
-       "price": 70000
-      },
-      {
-       "month": "2026-09",
-       "price": 66667
-      },
-      {
-       "month": "2026-10",
-       "price": 58250
+       "month": "2026-11",
+       "price": 87500
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 19875
-      },
       {
        "month": "2026-06",
        "price": 19188
@@ -2016,13 +2004,19 @@
       {
        "month": "2026-10",
        "price": 24375
+      },
+      {
+       "month": "2026-11",
+       "price": 23500
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 30000
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 39500
-      },
       {
        "month": "2026-06",
        "price": 38625
@@ -2042,6 +2036,10 @@
       {
        "month": "2026-10",
        "price": 60313
+      },
+      {
+       "month": "2026-11",
+       "price": 64000
       }
      ]
     }
@@ -2050,80 +2048,91 @@
     "commodity": "Milk (powder)",
     "unit": "KG",
     "category": "ألبان",
-    "month": "2026-10-15",
-    "median": 59625,
-    "min": 31938,
-    "max": 65625,
-    "markets": 12,
-    "prev_median": 47094,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 63750,
+    "min": 35750,
+    "max": 76250,
+    "markets": 15,
+    "prev_median": 59625,
+    "prev_month": "2026-10",
     "by_market": [
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 31938
+      "price": 35750
      },
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 35083
+      "price": 40500
      },
      {
-      "market": "Singa",
-      "state": "Sennar",
-      "price": 46250
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 53437.5
      },
      {
       "market": "Eddein",
       "state": "Eastern Darfur",
-      "price": 55000
+      "price": 60000
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 60312.5
      },
      {
       "market": "Dongola",
       "state": "Northern",
-      "price": 57500
+      "price": 61000
      },
      {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 59375
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 63250
      },
      {
-      "market": "Damazin",
-      "state": "Blue Nile",
-      "price": 59875
-     },
-     {
-      "market": "Khartoum",
-      "state": "Khartoum",
-      "price": 60125
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 63750
      },
      {
       "market": "Wad Medani",
       "state": "Al Gezira",
-      "price": 61000
+      "price": 65000
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 65666.67
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 61325
+      "price": 66500
      },
      {
-      "market": "Kosti",
-      "state": "White Nile",
-      "price": 62813
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 67687.5
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 69375
      },
      {
       "market": "Port Sudan",
       "state": "Red Sea",
-      "price": 65625
+      "price": 74375
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 76250
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 27125
-     },
      {
       "month": "2026-06",
       "median": 31000
@@ -2143,14 +2152,14 @@
      {
       "month": "2026-10",
       "median": 59625
+     },
+     {
+      "month": "2026-11",
+      "median": 63750
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 30625
-      },
       {
        "month": "2026-06",
        "price": 34625
@@ -2170,13 +2179,13 @@
       {
        "month": "2026-10",
        "price": 61000
+      },
+      {
+       "month": "2026-11",
+       "price": 65000
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 29625
-      },
       {
        "month": "2026-06",
        "price": 34938
@@ -2196,13 +2205,13 @@
       {
        "month": "2026-10",
        "price": 59875
+      },
+      {
+       "month": "2026-11",
+       "price": 65666.67
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 22625
-      },
       {
        "month": "2026-06",
        "price": 24625
@@ -2222,13 +2231,13 @@
       {
        "month": "2026-10",
        "price": 35083
+      },
+      {
+       "month": "2026-11",
+       "price": 40500
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 25125
-      },
       {
        "month": "2026-06",
        "price": 42188
@@ -2248,13 +2257,13 @@
       {
        "month": "2026-10",
        "price": 55000
+      },
+      {
+       "month": "2026-11",
+       "price": 60000
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 25781
-      },
       {
        "month": "2026-06",
        "price": 33250
@@ -2274,13 +2283,13 @@
       {
        "month": "2026-10",
        "price": 61325
+      },
+      {
+       "month": "2026-11",
+       "price": 66500
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 21250
-      },
       {
        "month": "2026-06",
        "price": 27000
@@ -2300,13 +2309,25 @@
       {
        "month": "2026-10",
        "price": 60125
+      },
+      {
+       "month": "2026-11",
+       "price": 69375
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 63250
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 53437.5
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 27125
-      },
       {
        "month": "2026-06",
        "price": 29125
@@ -2326,13 +2347,13 @@
       {
        "month": "2026-10",
        "price": 59375
+      },
+      {
+       "month": "2026-11",
+       "price": 67687.5
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 41833
-      },
       {
        "month": "2026-06",
        "price": 27000
@@ -2352,13 +2373,13 @@
       {
        "month": "2026-10",
        "price": 57500
+      },
+      {
+       "month": "2026-11",
+       "price": 61000
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 36500
-      },
       {
        "month": "2026-06",
        "price": 34375
@@ -2378,13 +2399,13 @@
       {
        "month": "2026-10",
        "price": 65625
+      },
+      {
+       "month": "2026-11",
+       "price": 74375
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 20000
-      },
       {
        "month": "2026-06",
        "price": 25500
@@ -2404,13 +2425,13 @@
       {
        "month": "2026-10",
        "price": 46250
+      },
+      {
+       "month": "2026-11",
+       "price": 60312.5
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 18313
-      },
       {
        "month": "2026-06",
        "price": 19813
@@ -2430,13 +2451,19 @@
       {
        "month": "2026-10",
        "price": 31938
+      },
+      {
+       "month": "2026-11",
+       "price": 35750
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 63750
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 29063
-      },
       {
        "month": "2026-06",
        "price": 31000
@@ -2456,6 +2483,10 @@
       {
        "month": "2026-10",
        "price": 62813
+      },
+      {
+       "month": "2026-11",
+       "price": 76250
       }
      ]
     }
@@ -2464,85 +2495,91 @@
     "commodity": "Sugar",
     "unit": "KG",
     "category": "سكر وملح",
-    "month": "2026-10-15",
-    "median": 8563,
-    "min": 6000,
-    "max": 10250,
-    "markets": 13,
-    "prev_median": 7506,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 9833.33,
+    "min": 6875,
+    "max": 12500,
+    "markets": 15,
+    "prev_median": 8563,
+    "prev_month": "2026-10",
     "by_market": [
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 6000
+      "price": 6875
      },
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 7250
-     },
-     {
-      "market": "Khartoum",
-      "state": "Khartoum",
-      "price": 7438
+      "price": 7543.75
      },
      {
       "market": "Eddein",
       "state": "Eastern Darfur",
-      "price": 7500
+      "price": 8000
      },
      {
-      "market": "Wad Medani",
-      "state": "Al Gezira",
-      "price": 8250
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 9000
+     },
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 9500
      },
      {
       "market": "Kosti",
       "state": "White Nile",
-      "price": 8344
-     },
-     {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 8563
+      "price": 9500
      },
      {
       "market": "Singa",
       "state": "Sennar",
-      "price": 8594
-     },
-     {
-      "market": "Port Sudan",
-      "state": "Red Sea",
-      "price": 8625
-     },
-     {
-      "market": "Kassala",
-      "state": "Kassala",
-      "price": 8800
-     },
-     {
-      "market": "Dongola",
-      "state": "Northern",
-      "price": 8925
+      "price": 9687.5
      },
      {
       "market": "Damazin",
       "state": "Blue Nile",
-      "price": 8969
+      "price": 9833.33
      },
      {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 10250
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 10000
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 10083.33
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 10125
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 10500
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 10937.5
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 12493.75
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 12500
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 4083
-     },
      {
       "month": "2026-06",
       "median": 4781.5
@@ -2562,14 +2599,14 @@
      {
       "month": "2026-10",
       "median": 8563
+     },
+     {
+      "month": "2026-11",
+      "median": 9833.33
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 4063
-      },
       {
        "month": "2026-06",
        "price": 4750
@@ -2589,13 +2626,13 @@
       {
        "month": "2026-10",
        "price": 8250
+      },
+      {
+       "month": "2026-11",
+       "price": 10125
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 4025
-      },
       {
        "month": "2026-06",
        "price": 4344
@@ -2615,13 +2652,13 @@
       {
        "month": "2026-10",
        "price": 8969
+      },
+      {
+       "month": "2026-11",
+       "price": 9833.33
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 4888
-      },
       {
        "month": "2026-06",
        "price": 5706
@@ -2641,13 +2678,13 @@
       {
        "month": "2026-10",
        "price": 7250
+      },
+      {
+       "month": "2026-11",
+       "price": 7543.75
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 4613
-      },
       {
        "month": "2026-06",
        "price": 5694
@@ -2667,13 +2704,13 @@
       {
        "month": "2026-10",
        "price": 7500
+      },
+      {
+       "month": "2026-11",
+       "price": 8000
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 3975
-      },
       {
        "month": "2026-06",
        "price": 4313
@@ -2693,13 +2730,13 @@
       {
        "month": "2026-10",
        "price": 8800
+      },
+      {
+       "month": "2026-11",
+       "price": 10000
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 3875
-      },
       {
        "month": "2026-06",
        "price": 4688
@@ -2719,13 +2756,25 @@
       {
        "month": "2026-10",
        "price": 7438
+      },
+      {
+       "month": "2026-11",
+       "price": 9000
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 9500
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 12493.75
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 4375
-      },
       {
        "month": "2026-06",
        "price": 5156
@@ -2745,13 +2794,13 @@
       {
        "month": "2026-10",
        "price": 8563
+      },
+      {
+       "month": "2026-11",
+       "price": 10937.5
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 4083
-      },
       {
        "month": "2026-06",
        "price": 4375
@@ -2771,13 +2820,13 @@
       {
        "month": "2026-10",
        "price": 8925
+      },
+      {
+       "month": "2026-11",
+       "price": 10083.33
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 4000
-      },
       {
        "month": "2026-06",
        "price": 4313
@@ -2797,13 +2846,13 @@
       {
        "month": "2026-10",
        "price": 8625
+      },
+      {
+       "month": "2026-11",
+       "price": 10500
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 4275
-      },
       {
        "month": "2026-06",
        "price": 5000
@@ -2823,35 +2872,13 @@
       {
        "month": "2026-10",
        "price": 8594
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 6333
       },
       {
-       "month": "2026-07",
-       "price": 7000
-      },
-      {
-       "month": "2026-08",
-       "price": 7000
-      },
-      {
-       "month": "2026-09",
-       "price": 9125
-      },
-      {
-       "month": "2026-10",
-       "price": 10250
+       "month": "2026-11",
+       "price": 9687.5
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 4500
-      },
       {
        "month": "2026-06",
        "price": 4813
@@ -2871,13 +2898,19 @@
       {
        "month": "2026-10",
        "price": 6000
+      },
+      {
+       "month": "2026-11",
+       "price": 6875
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 12500
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 3963
-      },
       {
        "month": "2026-06",
        "price": 4531
@@ -2897,6 +2930,10 @@
       {
        "month": "2026-10",
        "price": 8344
+      },
+      {
+       "month": "2026-11",
+       "price": 9500
       }
      ]
     }
@@ -2905,85 +2942,91 @@
     "commodity": "Oil (vegetable)",
     "unit": "L",
     "category": "زيوت",
-    "month": "2026-10-15",
-    "median": 28250,
-    "min": 11344,
-    "max": 44656,
-    "markets": 13,
-    "prev_median": 23219,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 32500,
+    "min": 18531.25,
+    "max": 48333.33,
+    "markets": 15,
+    "prev_median": 28250,
+    "prev_month": "2026-10",
     "by_market": [
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 11344
+      "price": 18531.25
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 20031.25
      },
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 15563
-     },
-     {
-      "market": "Eddein",
-      "state": "Eastern Darfur",
-      "price": 16000
+      "price": 22125
      },
      {
       "market": "Dongola",
       "state": "Northern",
-      "price": 19500
+      "price": 23666.67
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 24750
      },
      {
       "market": "Singa",
       "state": "Sennar",
-      "price": 23000
-     },
-     {
-      "market": "Khartoum",
-      "state": "Khartoum",
-      "price": 27375
-     },
-     {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 28250
-     },
-     {
-      "market": "Kosti",
-      "state": "White Nile",
-      "price": 29625
-     },
-     {
-      "market": "Wad Medani",
-      "state": "Al Gezira",
-      "price": 30250
-     },
-     {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 30500
+      "price": 26000
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 31650
+      "price": 29666.67
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 32500
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 33000
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 35000
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 36000
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 41062.5
      },
      {
       "market": "Port Sudan",
       "state": "Red Sea",
-      "price": 34281
+      "price": 43187.5
+     },
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 48000
      },
      {
       "market": "Damazin",
       "state": "Blue Nile",
-      "price": 44656
+      "price": 48333.33
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 11000
-     },
      {
       "month": "2026-06",
       "median": 12869
@@ -3003,14 +3046,14 @@
      {
       "month": "2026-10",
       "median": 28250
+     },
+     {
+      "month": "2026-11",
+      "median": 32500
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 13063
-      },
       {
        "month": "2026-06",
        "price": 12813
@@ -3030,13 +3073,13 @@
       {
        "month": "2026-10",
        "price": 30250
+      },
+      {
+       "month": "2026-11",
+       "price": 33000
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 13375
-      },
       {
        "month": "2026-06",
        "price": 16525
@@ -3056,13 +3099,13 @@
       {
        "month": "2026-10",
        "price": 44656
+      },
+      {
+       "month": "2026-11",
+       "price": 48333.33
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 4450
-      },
       {
        "month": "2026-06",
        "price": 7750
@@ -3082,13 +3125,13 @@
       {
        "month": "2026-10",
        "price": 11344
+      },
+      {
+       "month": "2026-11",
+       "price": 18531.25
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 5925
-      },
       {
        "month": "2026-06",
        "price": 5531
@@ -3108,13 +3151,13 @@
       {
        "month": "2026-10",
        "price": 16000
+      },
+      {
+       "month": "2026-11",
+       "price": 32500
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 12469
-      },
       {
        "month": "2026-06",
        "price": 13625
@@ -3134,13 +3177,13 @@
       {
        "month": "2026-10",
        "price": 31650
+      },
+      {
+       "month": "2026-11",
+       "price": 29666.67
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 11250
-      },
       {
        "month": "2026-06",
        "price": 13000
@@ -3160,13 +3203,25 @@
       {
        "month": "2026-10",
        "price": 27375
+      },
+      {
+       "month": "2026-11",
+       "price": 41062.5
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 48000
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 20031.25
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 10063
-      },
       {
        "month": "2026-06",
        "price": 13000
@@ -3186,13 +3241,13 @@
       {
        "month": "2026-10",
        "price": 28250
+      },
+      {
+       "month": "2026-11",
+       "price": 35000
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 13500
-      },
       {
        "month": "2026-06",
        "price": 12925
@@ -3212,13 +3267,13 @@
       {
        "month": "2026-10",
        "price": 19500
+      },
+      {
+       "month": "2026-11",
+       "price": 23666.67
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 12750
-      },
       {
        "month": "2026-06",
        "price": 13469
@@ -3238,13 +3293,13 @@
       {
        "month": "2026-10",
        "price": 34281
+      },
+      {
+       "month": "2026-11",
+       "price": 43187.5
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 11000
-      },
       {
        "month": "2026-06",
        "price": 12500
@@ -3264,35 +3319,13 @@
       {
        "month": "2026-10",
        "price": 23000
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 14667
       },
       {
-       "month": "2026-07",
-       "price": 16000
-      },
-      {
-       "month": "2026-08",
-       "price": 24417
-      },
-      {
-       "month": "2026-09",
-       "price": 30667
-      },
-      {
-       "month": "2026-10",
-       "price": 30500
+       "month": "2026-11",
+       "price": 26000
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 7281
-      },
       {
        "month": "2026-06",
        "price": 7750
@@ -3312,13 +3345,19 @@
       {
        "month": "2026-10",
        "price": 15563
+      },
+      {
+       "month": "2026-11",
+       "price": 22125
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 24750
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 8781
-      },
       {
        "month": "2026-06",
        "price": 12188
@@ -3338,6 +3377,10 @@
       {
        "month": "2026-10",
        "price": 29625
+      },
+      {
+       "month": "2026-11",
+       "price": 36000
       }
      ]
     }
@@ -3346,85 +3389,91 @@
     "commodity": "Onions",
     "unit": "KG",
     "category": "خضروات",
-    "month": "2026-10-15",
-    "median": 4291,
-    "min": 1269,
-    "max": 10031,
-    "markets": 13,
-    "prev_median": 3625,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 7575,
+    "min": 3500,
+    "max": 13500,
+    "markets": 15,
+    "prev_median": 4291,
+    "prev_month": "2026-10",
     "by_market": [
-     {
-      "market": "Zalingi",
-      "state": "Central Darfur",
-      "price": 1269
-     },
-     {
-      "market": "Khartoum",
-      "state": "Khartoum",
-      "price": 2500
-     },
-     {
-      "market": "Dongola",
-      "state": "Northern",
-      "price": 2681
-     },
      {
       "market": "Eddein",
       "state": "Eastern Darfur",
-      "price": 3000
+      "price": 3500
      },
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 3125
+      "price": 4156.25
      },
      {
-      "market": "Wad Medani",
-      "state": "Al Gezira",
-      "price": 3338
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 4166.67
      },
      {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 4291
-     },
-     {
-      "market": "Kosti",
-      "state": "White Nile",
-      "price": 5100
-     },
-     {
-      "market": "Port Sudan",
-      "state": "Red Sea",
-      "price": 5188
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 5968.75
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 5600
+      "price": 6416.67
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 6875
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 7531.25
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 7575
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 7933.06
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 8687.5
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 8812.5
+     },
+     {
+      "market": "Kosti",
+      "state": "White Nile",
+      "price": 11250
      },
      {
       "market": "Singa",
       "state": "Sennar",
-      "price": 6188
+      "price": 11625
      },
      {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 9775
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 12083.33
      },
      {
       "market": "Damazin",
       "state": "Blue Nile",
-      "price": 10031
+      "price": 13500
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 1445
-     },
      {
       "month": "2026-06",
       "median": 1886
@@ -3444,14 +3493,14 @@
      {
       "month": "2026-10",
       "median": 4291
+     },
+     {
+      "month": "2026-11",
+      "median": 7575
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 778
-      },
       {
        "month": "2026-06",
        "price": 1200
@@ -3471,13 +3520,13 @@
       {
        "month": "2026-10",
        "price": 3338
+      },
+      {
+       "month": "2026-11",
+       "price": 6875
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 2031
-      },
       {
        "month": "2026-06",
        "price": 2175
@@ -3497,13 +3546,13 @@
       {
        "month": "2026-10",
        "price": 10031
+      },
+      {
+       "month": "2026-11",
+       "price": 13500
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 869
-      },
       {
        "month": "2026-06",
        "price": 1088
@@ -3523,13 +3572,13 @@
       {
        "month": "2026-10",
        "price": 1269
+      },
+      {
+       "month": "2026-11",
+       "price": 7575
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 813
-      },
       {
        "month": "2026-06",
        "price": 2000
@@ -3549,13 +3598,13 @@
       {
        "month": "2026-10",
        "price": 3000
+      },
+      {
+       "month": "2026-11",
+       "price": 3500
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 1445
-      },
       {
        "month": "2026-06",
        "price": 1222
@@ -3575,13 +3624,13 @@
       {
        "month": "2026-10",
        "price": 5600
+      },
+      {
+       "month": "2026-11",
+       "price": 6416.67
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 859
-      },
       {
        "month": "2026-06",
        "price": 913
@@ -3601,13 +3650,25 @@
       {
        "month": "2026-10",
        "price": 2500
+      },
+      {
+       "month": "2026-11",
+       "price": 5968.75
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 12083.33
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 8687.5
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 1104
-      },
       {
        "month": "2026-06",
        "price": 1520
@@ -3627,13 +3688,13 @@
       {
        "month": "2026-10",
        "price": 4291
+      },
+      {
+       "month": "2026-11",
+       "price": 7933.06
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 833
-      },
       {
        "month": "2026-06",
        "price": 842
@@ -3653,13 +3714,13 @@
       {
        "month": "2026-10",
        "price": 2681
+      },
+      {
+       "month": "2026-11",
+       "price": 4166.67
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 2000
-      },
       {
        "month": "2026-06",
        "price": 2188
@@ -3679,13 +3740,13 @@
       {
        "month": "2026-10",
        "price": 5188
+      },
+      {
+       "month": "2026-11",
+       "price": 7531.25
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 1156
-      },
       {
        "month": "2026-06",
        "price": 2000
@@ -3705,35 +3766,13 @@
       {
        "month": "2026-10",
        "price": 6188
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 2984
       },
       {
-       "month": "2026-07",
-       "price": 4081
-      },
-      {
-       "month": "2026-08",
-       "price": 5333
-      },
-      {
-       "month": "2026-09",
-       "price": 11875
-      },
-      {
-       "month": "2026-10",
-       "price": 9775
+       "month": "2026-11",
+       "price": 11625
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 3031
-      },
       {
        "month": "2026-06",
        "price": 2688
@@ -3753,13 +3792,19 @@
       {
        "month": "2026-10",
        "price": 3125
+      },
+      {
+       "month": "2026-11",
+       "price": 4156.25
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 8812.5
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 2438
-      },
       {
        "month": "2026-06",
        "price": 1772
@@ -3779,6 +3824,10 @@
       {
        "month": "2026-10",
        "price": 5100
+      },
+      {
+       "month": "2026-11",
+       "price": 11250
       }
      ]
     }
@@ -3787,80 +3836,91 @@
     "commodity": "Tomatoes (dried)",
     "unit": "KG",
     "category": "خضروات",
-    "month": "2026-10-15",
-    "median": 21469,
-    "min": 12425,
-    "max": 33975,
-    "markets": 12,
-    "prev_median": 19578,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 29812.5,
+    "min": 15583.33,
+    "max": 37800,
+    "markets": 15,
+    "prev_median": 21469,
+    "prev_month": "2026-10",
     "by_market": [
-     {
-      "market": "Zalingi",
-      "state": "Central Darfur",
-      "price": 12425
-     },
      {
       "market": "Eddein",
       "state": "Eastern Darfur",
-      "price": 14000
-     },
-     {
-      "market": "Dongola",
-      "state": "Northern",
-      "price": 15000
-     },
-     {
-      "market": "Kassala",
-      "state": "Kassala",
-      "price": 18650
-     },
-     {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 19250
-     },
-     {
-      "market": "El Geneina",
-      "state": "West Darfur",
-      "price": 19688
-     },
-     {
-      "market": "Khartoum",
-      "state": "Khartoum",
-      "price": 23250
-     },
-     {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 23750
+      "price": 15583.33
      },
      {
       "market": "Singa",
       "state": "Sennar",
+      "price": 20000
+     },
+     {
+      "market": "Dongola",
+      "state": "Northern",
+      "price": 20250
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 24000
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
       "price": 25000
      },
      {
       "market": "Kosti",
       "state": "White Nile",
-      "price": 25688
+      "price": 25000
      },
      {
-      "market": "Port Sudan",
-      "state": "Red Sea",
-      "price": 33063
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 27500
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 29812.5
+     },
+     {
+      "market": "Zalingi",
+      "state": "Central Darfur",
+      "price": 30500
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 30687.5
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 33937.5
+     },
+     {
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 34875
      },
      {
       "market": "Damazin",
       "state": "Blue Nile",
-      "price": 33975
+      "price": 35225
+     },
+     {
+      "market": "Port Sudan",
+      "state": "Red Sea",
+      "price": 36218.75
+     },
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 37800
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 12000
-     },
      {
       "month": "2026-06",
       "median": 13395
@@ -3880,14 +3940,28 @@
      {
       "month": "2026-10",
       "median": 21469
+     },
+     {
+      "month": "2026-11",
+      "median": 29812.5
      }
     ],
     "market_history": {
-     "Damazin": [
+     "Wad Medani": [
       {
-       "month": "2026-05",
-       "price": 12125
+       "month": "2026-06",
+       "price": 18875
       },
+      {
+       "month": "2026-07",
+       "price": 24500
+      },
+      {
+       "month": "2026-11",
+       "price": 25000
+      }
+     ],
+     "Damazin": [
       {
        "month": "2026-06",
        "price": 12000
@@ -3907,13 +3981,13 @@
       {
        "month": "2026-10",
        "price": 33975
+      },
+      {
+       "month": "2026-11",
+       "price": 35225
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 6069
-      },
       {
        "month": "2026-06",
        "price": 9325
@@ -3933,13 +4007,13 @@
       {
        "month": "2026-10",
        "price": 12425
+      },
+      {
+       "month": "2026-11",
+       "price": 30500
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 5456
-      },
       {
        "month": "2026-06",
        "price": 10106
@@ -3959,13 +4033,13 @@
       {
        "month": "2026-10",
        "price": 14000
+      },
+      {
+       "month": "2026-11",
+       "price": 15583.33
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 17063
-      },
       {
        "month": "2026-06",
        "price": 8906
@@ -3985,13 +4059,13 @@
       {
        "month": "2026-10",
        "price": 18650
+      },
+      {
+       "month": "2026-11",
+       "price": 27500
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 8563
-      },
       {
        "month": "2026-06",
        "price": 11625
@@ -4011,13 +4085,25 @@
       {
        "month": "2026-10",
        "price": 23250
+      },
+      {
+       "month": "2026-11",
+       "price": 33937.5
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 37800
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 29812.5
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 12094
-      },
       {
        "month": "2026-06",
        "price": 13206
@@ -4037,13 +4123,13 @@
       {
        "month": "2026-10",
        "price": 23750
+      },
+      {
+       "month": "2026-11",
+       "price": 30687.5
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 10000
-      },
       {
        "month": "2026-06",
        "price": 13584
@@ -4063,13 +4149,13 @@
       {
        "month": "2026-10",
        "price": 15000
+      },
+      {
+       "month": "2026-11",
+       "price": 20250
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 12000
-      },
       {
        "month": "2026-06",
        "price": 13875
@@ -4089,13 +4175,13 @@
       {
        "month": "2026-10",
        "price": 33063
+      },
+      {
+       "month": "2026-11",
+       "price": 36218.75
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 12000
-      },
       {
        "month": "2026-06",
        "price": 21429
@@ -4115,35 +4201,13 @@
       {
        "month": "2026-10",
        "price": 25000
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 31111
       },
       {
-       "month": "2026-07",
-       "price": 20115
-      },
-      {
-       "month": "2026-08",
-       "price": 28458
-      },
-      {
-       "month": "2026-09",
-       "price": 24000
-      },
-      {
-       "month": "2026-10",
-       "price": 19250
+       "month": "2026-11",
+       "price": 20000
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 7500
-      },
       {
        "month": "2026-06",
        "price": 8313
@@ -4163,13 +4227,19 @@
       {
        "month": "2026-10",
        "price": 19688
+      },
+      {
+       "month": "2026-11",
+       "price": 34875
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 24000
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 14344
-      },
       {
        "month": "2026-06",
        "price": 14188
@@ -4189,6 +4259,10 @@
       {
        "month": "2026-10",
        "price": 25688
+      },
+      {
+       "month": "2026-11",
+       "price": 25000
       }
      ]
     }
@@ -4197,85 +4271,91 @@
     "commodity": "Salt (iodised)",
     "unit": "KG",
     "category": "سكر وملح",
-    "month": "2026-10-15",
-    "median": 3900,
-    "min": 1531,
-    "max": 15313,
-    "markets": 13,
-    "prev_median": 2875,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 4225,
+    "min": 1500,
+    "max": 16333.33,
+    "markets": 15,
+    "prev_median": 3900,
+    "prev_month": "2026-10",
     "by_market": [
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 1500
+     },
      {
       "market": "Khartoum",
       "state": "Khartoum",
-      "price": 1531
+      "price": 1843.75
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 2000
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 1875
-     },
-     {
-      "market": "Singa",
-      "state": "Sennar",
       "price": 2000
      },
      {
       "market": "Kosti",
       "state": "White Nile",
-      "price": 2000
+      "price": 2437.5
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 2625
      },
      {
       "market": "Dongola",
       "state": "Northern",
-      "price": 3281
-     },
-     {
-      "market": "Wad Medani",
-      "state": "Al Gezira",
-      "price": 3750
+      "price": 3083.33
      },
      {
       "market": "El Obeid",
       "state": "North Kordofan",
-      "price": 3900
+      "price": 4225
      },
      {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 4625
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 6000
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 6093.75
      },
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 6456
+      "price": 6993.75
      },
      {
       "market": "Port Sudan",
       "state": "Red Sea",
-      "price": 6750
-     },
-     {
-      "market": "Eddein",
-      "state": "Eastern Darfur",
-      "price": 9000
+      "price": 7812.5
      },
      {
       "market": "Damazin",
       "state": "Blue Nile",
-      "price": 9406
+      "price": 10000
      },
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 15313
+      "price": 15187.5
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 16333.33
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 1909.5
-     },
      {
       "month": "2026-06",
       "median": 1937.5
@@ -4295,14 +4375,14 @@
      {
       "month": "2026-10",
       "median": 3900
+     },
+     {
+      "month": "2026-11",
+      "median": 4225
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 1025
-      },
       {
        "month": "2026-06",
        "price": 1188
@@ -4322,13 +4402,13 @@
       {
        "month": "2026-10",
        "price": 3750
+      },
+      {
+       "month": "2026-11",
+       "price": 2000
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 3006
-      },
       {
        "month": "2026-06",
        "price": 5531
@@ -4348,13 +4428,13 @@
       {
        "month": "2026-10",
        "price": 9406
+      },
+      {
+       "month": "2026-11",
+       "price": 10000
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 4613
-      },
       {
        "month": "2026-06",
        "price": 5306
@@ -4374,13 +4454,13 @@
       {
        "month": "2026-10",
        "price": 6456
+      },
+      {
+       "month": "2026-11",
+       "price": 6993.75
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 4800
-      },
       {
        "month": "2026-06",
        "price": 7750
@@ -4400,13 +4480,13 @@
       {
        "month": "2026-10",
        "price": 9000
+      },
+      {
+       "month": "2026-11",
+       "price": 16333.33
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 1969
-      },
       {
        "month": "2026-06",
        "price": 1875
@@ -4426,13 +4506,13 @@
       {
        "month": "2026-10",
        "price": 1875
+      },
+      {
+       "month": "2026-11",
+       "price": 2000
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 1000
-      },
       {
        "month": "2026-06",
        "price": 938
@@ -4452,13 +4532,25 @@
       {
        "month": "2026-10",
        "price": 1531
+      },
+      {
+       "month": "2026-11",
+       "price": 1843.75
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 1500
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 6093.75
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 3188
-      },
       {
        "month": "2026-06",
        "price": 3500
@@ -4478,13 +4570,13 @@
       {
        "month": "2026-10",
        "price": 3900
+      },
+      {
+       "month": "2026-11",
+       "price": 4225
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 1233
-      },
       {
        "month": "2026-06",
        "price": 1358
@@ -4504,13 +4596,13 @@
       {
        "month": "2026-10",
        "price": 3281
+      },
+      {
+       "month": "2026-11",
+       "price": 3083.33
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 1500
-      },
       {
        "month": "2026-06",
        "price": 2000
@@ -4530,13 +4622,13 @@
       {
        "month": "2026-10",
        "price": 6750
+      },
+      {
+       "month": "2026-11",
+       "price": 7812.5
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 1000
-      },
       {
        "month": "2026-06",
        "price": 1250
@@ -4556,35 +4648,13 @@
       {
        "month": "2026-10",
        "price": 2000
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 12125
       },
       {
-       "month": "2026-07",
-       "price": 4859
-      },
-      {
-       "month": "2026-08",
-       "price": 5150
-      },
-      {
-       "month": "2026-09",
-       "price": 5708
-      },
-      {
-       "month": "2026-10",
-       "price": 4625
+       "month": "2026-11",
+       "price": 2625
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 4813
-      },
       {
        "month": "2026-06",
        "price": 5219
@@ -4604,13 +4674,19 @@
       {
        "month": "2026-10",
        "price": 15313
+      },
+      {
+       "month": "2026-11",
+       "price": 15187.5
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 6000
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 1225
-      },
       {
        "month": "2026-06",
        "price": 1169
@@ -4630,6 +4706,10 @@
       {
        "month": "2026-10",
        "price": 2000
+      },
+      {
+       "month": "2026-11",
+       "price": 2437.5
       }
      ]
     }
@@ -4638,85 +4718,91 @@
     "commodity": "Beans (fava, egyptian)",
     "unit": "KG",
     "category": "بقوليات",
-    "month": "2026-10-15",
-    "median": 15000,
-    "min": 7656,
-    "max": 20375,
-    "markets": 13,
-    "prev_median": 11991,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 16562.5,
+    "min": 10500,
+    "max": 24250,
+    "markets": 15,
+    "prev_median": 15000,
+    "prev_month": "2026-10",
     "by_market": [
-     {
-      "market": "Khartoum",
-      "state": "Khartoum",
-      "price": 7656
-     },
      {
       "market": "El Geneina",
       "state": "West Darfur",
-      "price": 9250
+      "price": 10500
      },
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 9444
+      "price": 11487.5
+     },
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 12625
      },
      {
       "market": "Port Sudan",
       "state": "Red Sea",
-      "price": 13688
+      "price": 13375
      },
      {
-      "market": "Eddein",
-      "state": "Eastern Darfur",
-      "price": 14000
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 15062.5
      },
      {
       "market": "Dongola",
       "state": "Northern",
-      "price": 14938
+      "price": 15416.67
      },
      {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 15000
-     },
-     {
-      "market": "Singa",
-      "state": "Sennar",
-      "price": 15000
-     },
-     {
-      "market": "Kassala",
-      "state": "Kassala",
-      "price": 15175
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 15562.5
      },
      {
       "market": "Wad Medani",
       "state": "Al Gezira",
-      "price": 16100
+      "price": 16562.5
      },
      {
-      "market": "Damazin",
-      "state": "Blue Nile",
-      "price": 16906
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 17562.5
+     },
+     {
+      "market": "Kassala",
+      "state": "Kassala",
+      "price": 18291.67
      },
      {
       "market": "Kosti",
       "state": "White Nile",
-      "price": 17000
+      "price": 18750
      },
      {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 20375
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 19500
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 19500
+     },
+     {
+      "market": "Eddein",
+      "state": "Eastern Darfur",
+      "price": 20000
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 24250
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 7875
-     },
      {
       "month": "2026-06",
       "median": 8153
@@ -4736,14 +4822,14 @@
      {
       "month": "2026-10",
       "median": 15000
+     },
+     {
+      "month": "2026-11",
+      "median": 16562.5
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 5863
-      },
       {
        "month": "2026-06",
        "price": 7044
@@ -4763,13 +4849,13 @@
       {
        "month": "2026-10",
        "price": 16100
+      },
+      {
+       "month": "2026-11",
+       "price": 16562.5
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 7875
-      },
       {
        "month": "2026-06",
        "price": 8756
@@ -4789,13 +4875,13 @@
       {
        "month": "2026-10",
        "price": 16906
+      },
+      {
+       "month": "2026-11",
+       "price": 19500
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 9019
-      },
       {
        "month": "2026-06",
        "price": 8025
@@ -4815,13 +4901,13 @@
       {
        "month": "2026-10",
        "price": 9444
+      },
+      {
+       "month": "2026-11",
+       "price": 11487.5
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 8700
-      },
       {
        "month": "2026-06",
        "price": 7438
@@ -4841,13 +4927,13 @@
       {
        "month": "2026-10",
        "price": 14000
+      },
+      {
+       "month": "2026-11",
+       "price": 20000
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 8438
-      },
       {
        "month": "2026-06",
        "price": 8281
@@ -4867,13 +4953,13 @@
       {
        "month": "2026-10",
        "price": 15175
+      },
+      {
+       "month": "2026-11",
+       "price": 18291.67
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 3750
-      },
       {
        "month": "2026-06",
        "price": 4250
@@ -4893,13 +4979,25 @@
       {
        "month": "2026-10",
        "price": 7656
+      },
+      {
+       "month": "2026-11",
+       "price": 15062.5
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 12625
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 15562.5
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 8000
-      },
       {
        "month": "2026-06",
        "price": 10438
@@ -4919,13 +5017,13 @@
       {
        "month": "2026-10",
        "price": 15000
+      },
+      {
+       "month": "2026-11",
+       "price": 17562.5
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 6534
-      },
       {
        "month": "2026-06",
        "price": 6875
@@ -4945,13 +5043,13 @@
       {
        "month": "2026-10",
        "price": 14938
+      },
+      {
+       "month": "2026-11",
+       "price": 15416.67
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 10000
-      },
       {
        "month": "2026-06",
        "price": 11000
@@ -4971,13 +5069,13 @@
       {
        "month": "2026-10",
        "price": 13688
+      },
+      {
+       "month": "2026-11",
+       "price": 13375
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 6250
-      },
       {
        "month": "2026-06",
        "price": 7000
@@ -4997,31 +5095,13 @@
       {
        "month": "2026-10",
        "price": 15000
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 20000
       },
       {
-       "month": "2026-08",
-       "price": 20000
-      },
-      {
-       "month": "2026-09",
-       "price": 20500
-      },
-      {
-       "month": "2026-10",
-       "price": 20375
+       "month": "2026-11",
+       "price": 19500
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 7469
-      },
       {
        "month": "2026-06",
        "price": 9313
@@ -5041,13 +5121,19 @@
       {
        "month": "2026-10",
        "price": 9250
+      },
+      {
+       "month": "2026-11",
+       "price": 10500
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 24250
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 7625
-      },
       {
        "month": "2026-06",
        "price": 7500
@@ -5067,6 +5153,10 @@
       {
        "month": "2026-10",
        "price": 17000
+      },
+      {
+       "month": "2026-11",
+       "price": 18750
       }
      ]
     }
@@ -5075,85 +5165,91 @@
     "commodity": "Wheat flour",
     "unit": "KG",
     "category": "حبوب ودقيق",
-    "month": "2026-10-15",
-    "median": 6813,
-    "min": 5525,
-    "max": 9975,
-    "markets": 13,
-    "prev_median": 5375,
-    "prev_month": "2026-09",
+    "month": "2026-11-15",
+    "median": 9666.67,
+    "min": 7000,
+    "max": 12125,
+    "markets": 15,
+    "prev_median": 6813,
+    "prev_month": "2026-10",
     "by_market": [
      {
-      "market": "Kadugli",
-      "state": "South Kordofan",
-      "price": 5525
+      "market": "El Geneina",
+      "state": "West Darfur",
+      "price": 7000
      },
      {
       "market": "Zalingi",
       "state": "Central Darfur",
-      "price": 6319
-     },
-     {
-      "market": "Khartoum",
-      "state": "Khartoum",
-      "price": 6375
+      "price": 7168.75
      },
      {
       "market": "Dongola",
       "state": "Northern",
-      "price": 6394
-     },
-     {
-      "market": "El Geneina",
-      "state": "West Darfur",
-      "price": 6688
-     },
-     {
-      "market": "El Obeid",
-      "state": "North Kordofan",
-      "price": 6781
+      "price": 7647.22
      },
      {
       "market": "Port Sudan",
       "state": "Red Sea",
-      "price": 6813
-     },
-     {
-      "market": "Singa",
-      "state": "Sennar",
-      "price": 6875
-     },
-     {
-      "market": "Damazin",
-      "state": "Blue Nile",
-      "price": 7125
-     },
-     {
-      "market": "Wad Medani",
-      "state": "Al Gezira",
-      "price": 7500
+      "price": 8562.5
      },
      {
       "market": "Eddein",
       "state": "Eastern Darfur",
-      "price": 8000
+      "price": 8750
+     },
+     {
+      "market": "Khartoum",
+      "state": "Khartoum",
+      "price": 9468.75
+     },
+     {
+      "market": "Al Fashir",
+      "state": "North Darfur",
+      "price": 9500
+     },
+     {
+      "market": "Damazin",
+      "state": "Blue Nile",
+      "price": 9666.67
+     },
+     {
+      "market": "Wad Medani",
+      "state": "Al Gezira",
+      "price": 9750
+     },
+     {
+      "market": "Singa",
+      "state": "Sennar",
+      "price": 9937.5
+     },
+     {
+      "market": "El Obeid",
+      "state": "North Kordofan",
+      "price": 10062.5
      },
      {
       "market": "Kosti",
       "state": "White Nile",
-      "price": 8269
+      "price": 10500
      },
      {
       "market": "Kassala",
       "state": "Kassala",
-      "price": 9975
+      "price": 10916.67
+     },
+     {
+      "market": "El Fula",
+      "state": "West Kordofan",
+      "price": 11250
+     },
+     {
+      "market": "Ed Damer",
+      "state": "Nile",
+      "price": 12125
      }
     ],
     "history": [
-     {
-      "month": "2026-05",
-      "median": 3378
-     },
      {
       "month": "2026-06",
       "median": 3687.5
@@ -5173,14 +5269,14 @@
      {
       "month": "2026-10",
       "median": 6813
+     },
+     {
+      "month": "2026-11",
+      "median": 9666.67
      }
     ],
     "market_history": {
      "Wad Medani": [
-      {
-       "month": "2026-05",
-       "price": 3000
-      },
       {
        "month": "2026-06",
        "price": 3375
@@ -5200,13 +5296,13 @@
       {
        "month": "2026-10",
        "price": 7500
+      },
+      {
+       "month": "2026-11",
+       "price": 9750
       }
      ],
      "Damazin": [
-      {
-       "month": "2026-05",
-       "price": 4025
-      },
       {
        "month": "2026-06",
        "price": 3725
@@ -5226,13 +5322,13 @@
       {
        "month": "2026-10",
        "price": 7125
+      },
+      {
+       "month": "2026-11",
+       "price": 9666.67
       }
      ],
      "Zalingi": [
-      {
-       "month": "2026-05",
-       "price": 4450
-      },
       {
        "month": "2026-06",
        "price": 4481
@@ -5252,13 +5348,13 @@
       {
        "month": "2026-10",
        "price": 6319
+      },
+      {
+       "month": "2026-11",
+       "price": 7168.75
       }
      ],
      "Eddein": [
-      {
-       "month": "2026-05",
-       "price": 4175
-      },
       {
        "month": "2026-06",
        "price": 6000
@@ -5278,13 +5374,13 @@
       {
        "month": "2026-10",
        "price": 8000
+      },
+      {
+       "month": "2026-11",
+       "price": 8750
       }
      ],
      "Kassala": [
-      {
-       "month": "2026-05",
-       "price": 3378
-      },
       {
        "month": "2026-06",
        "price": 2904
@@ -5304,13 +5400,13 @@
       {
        "month": "2026-10",
        "price": 9975
+      },
+      {
+       "month": "2026-11",
+       "price": 10916.67
       }
      ],
      "Khartoum": [
-      {
-       "month": "2026-05",
-       "price": 2500
-      },
       {
        "month": "2026-06",
        "price": 2850
@@ -5330,13 +5426,25 @@
       {
        "month": "2026-10",
        "price": 6375
+      },
+      {
+       "month": "2026-11",
+       "price": 9468.75
+      }
+     ],
+     "Ed Damer": [
+      {
+       "month": "2026-11",
+       "price": 12125
+      }
+     ],
+     "Al Fashir": [
+      {
+       "month": "2026-11",
+       "price": 9500
       }
      ],
      "El Obeid": [
-      {
-       "month": "2026-05",
-       "price": 3156
-      },
       {
        "month": "2026-06",
        "price": 3813
@@ -5356,13 +5464,13 @@
       {
        "month": "2026-10",
        "price": 6781
+      },
+      {
+       "month": "2026-11",
+       "price": 10062.5
       }
      ],
      "Dongola": [
-      {
-       "month": "2026-05",
-       "price": 1929
-      },
       {
        "month": "2026-06",
        "price": 1933
@@ -5382,13 +5490,13 @@
       {
        "month": "2026-10",
        "price": 6394
+      },
+      {
+       "month": "2026-11",
+       "price": 7647.22
       }
      ],
      "Port Sudan": [
-      {
-       "month": "2026-05",
-       "price": 4350
-      },
       {
        "month": "2026-06",
        "price": 5738
@@ -5408,13 +5516,13 @@
       {
        "month": "2026-10",
        "price": 6813
+      },
+      {
+       "month": "2026-11",
+       "price": 8562.5
       }
      ],
      "Singa": [
-      {
-       "month": "2026-05",
-       "price": 3094
-      },
       {
        "month": "2026-06",
        "price": 3000
@@ -5434,27 +5542,13 @@
       {
        "month": "2026-10",
        "price": 6875
-      }
-     ],
-     "Kadugli": [
-      {
-       "month": "2026-06",
-       "price": 10800
       },
       {
-       "month": "2026-09",
-       "price": 5017
-      },
-      {
-       "month": "2026-10",
-       "price": 5525
+       "month": "2026-11",
+       "price": 9937.5
       }
      ],
      "El Geneina": [
-      {
-       "month": "2026-05",
-       "price": 3631
-      },
       {
        "month": "2026-06",
        "price": 3650
@@ -5474,13 +5568,19 @@
       {
        "month": "2026-10",
        "price": 6688
+      },
+      {
+       "month": "2026-11",
+       "price": 7000
+      }
+     ],
+     "El Fula": [
+      {
+       "month": "2026-11",
+       "price": 11250
       }
      ],
      "Kosti": [
-      {
-       "month": "2026-05",
-       "price": 3338
-      },
       {
        "month": "2026-06",
        "price": 3331
@@ -5496,6 +5596,10 @@
       {
        "month": "2026-10",
        "price": 8269
+      },
+      {
+       "month": "2026-11",
+       "price": 10500
       }
      ]
     }
@@ -5627,7 +5731,7 @@
     "words": "بنك العمال الوطني: 1,200 جنيه للشراء، و1,209 جنيهات للبيع."
    },
    {
-    "name": "بنك أم درمان الوطني",
+    "name": "بنك أمدرمان الوطني",
     "rate": 1209,
     "buy": 1200,
     "src": "almashhad.com",
@@ -5653,12 +5757,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "تنبيه: وسيط البنوك كما ينشره الحاصل (12 بنكاً) 1,261 (كان 4,886 في سلسلتنا قبل القفزة) يجعل السوق الموازي أعلى منه بنحو 879٪، قفزة دون بيان رسمي نعرفه يفسّرها؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه، ولسنا نؤكد بها أي تغيّر رسمي. آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-13T08:18:45.619Z"
+  "fetched_at": "2026-12-13T10:43:07.777Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-13T08:18:45.619Z",
+  "fetched_at": "2026-12-13T10:43:07.777Z",
   "items": [
    {
     "name": "البنزين",
@@ -7453,12 +7557,12 @@
    "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-13T08:18:45.619Z"
+  "fetched_at": "2026-12-13T10:43:07.777Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-13T08:18:45.619Z",
+  "fetched_at": "2026-12-13T10:43:07.777Z",
   "items": [
    {
     "city": "نيالا",
@@ -7475,7 +7579,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-13T08:18:45.619Z",
+  "fetched_at": "2026-12-13T10:43:07.777Z",
   "items": [
    {
     "item": "sorghum",
@@ -7826,7 +7930,7 @@
         "hi": 1700000,
         "day": "6 ديسمبر",
         "ago": "قبل 7 أيام",
-        "stale": false,
+        "stale": true,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574470",
         "src_when": "6 ديسمبر في 11:57 ص"
@@ -9203,10 +9307,18 @@
    "etcurrency": 12349,
    "official": 4886,
    "banks": 1261
+  },
+  {
+   "t": "2026-12-13T10:43:07.777Z",
+   "bazaar": 12305,
+   "elhasel": 12346,
+   "etcurrency": 12339.5,
+   "official": 4886,
+   "banks": 1261
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-13T08:18:45.619Z",
+  "fetched_at": "2026-12-13T10:43:07.777Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
