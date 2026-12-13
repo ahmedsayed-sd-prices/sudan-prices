@@ -93,7 +93,7 @@ function spark(pts,fmtv){ // pts [{l,v}] ascending
 const rates=()=>{const p=data.parallel||[],o=data.official||[];return {par:p,off:o.find(x=>x.id==='cbos-quoted'),bank:o.find(x=>x.id==='banks-median')}};
 const alerts0=()=>{let a=store.get('alerts',null);if(a)return a;const o=store.get('alert',null);return o?[{src:'p:'+o.src,dir:o.dir,val:o.val}]:[]};
 let alerts=alerts0(),mkSel=store.get('mk',''),gSort=store.get('gs','cat'),hRange=store.get('hr','7d'),basket=store.get('basket',{}),deferredInstall=null;
-const valOf=src=>{if(!data)return null;const[t,k]=src.split(':');if(t==='p'){const x=(data.parallel||[]).find(z=>z.id===k);return x?{v:x.sell,n:'الدولار ('+x.name.split(' ')[0]+')'}:null}const x=(data.cross||[]).find(z=>z.code===k);return x?{v:x.rate,n:x.name}:null};
+const valOf=src=>{if(!data)return null;const[t,k]=src.split(':');if(t==='p'){const x=(data.parallel||[]).find(z=>z.id===k);return x&&!x.sell_hi&&!x.error?{v:x.sell,n:'الدولار ('+x.name.split(' ')[0]+')'}:null}const x=(data.cross||[]).find(z=>z.code===k);return x&&!x.rate_hi&&!x.unclassified?{v:x.rate,n:x.name}:null};
 const prevOf=key=>{const h=(data.history||[]).filter(e=>e[key]);if(h.length<2)return null;const last=h[h.length-1],tg=Date.now()-20*36e5;let ref=null;for(let i=h.length-2;i>=0;i--){if(new Date(h[i].t)<=tg){ref=h[i];break}}if(!ref)ref=h[0];if(new Date(last.t)-new Date(ref.t)<36e5)return null;return ref};
 const chg=(key,cur)=>{const r=prevOf(key);if(!r)return '';const d=cur-r[key],p=d/r[key]*100;if(Math.abs(p)<0.05)return `<span class="meta">بلا تغيير ${ago(r.t)}</span>`;return `<span class="${d>0?'up':'down'} n">${d>0?'▲ +':'▼ '}${fmt(d)} (${fmt(p,1)}٪)</span> <span class="meta">${ago(r.t)}</span>`};
 function fxSection(){
@@ -141,10 +141,10 @@ function fxSection(){
  if(all.some(e=>e.elhasel))h+=`<div class="meta">سلسلة الحاصل لا تُرسم: أرقامه نطاق لا سعر واحد، فتُعرض في بطاقته بتاريخها بدل رسمها كسعر.</div>`;
  if(!any)h+=`<div class="meta">التسجيل بدأ من تحديثاتنا فقط (كل 3 ساعات تقريباً وقد تتأخر). لا نخترع أرقاماً قديمة. يظهر الرسم بعد قراءتين على الأقل في المدة المختارة.</div>`;
  // alerts
- const opts=[...p.map(x=>`<option value="p:${esc(x.id)}">الدولار (${esc(x.name.split(' ')[0])})</option>`),...c.map(x=>`<option value="c:${esc(x.code)}">${esc(x.name)}</option>`)].join('');
+ const opts=[...p.filter(x=>!x.sell_hi&&!x.error).map(x=>`<option value="p:${esc(x.id)}">الدولار (${esc(x.name.split(' ')[0])})</option>`),...c.filter(x=>!x.rate_hi&&!x.unclassified).map(x=>`<option value="c:${esc(x.code)}">${esc(x.name)}</option>`)].join('');
  h+=`<h3>تنبيهات الأسعار (${alerts.length}/5)</h3>`;
  alerts.forEach((a,i)=>{const v=valOf(a.src);h+=`<div class="row"><div class="rb">${esc(v?v.n:a.src)} ${a.dir==='above'?'أعلى من':'أقل من'} <span class="n">${fmt(a.val)}</span><div class="meta">${v?'الآن: '+fmt(v.v,2):'غير متوفر الآن'}</div></div><button class="ghost" data-ald="${i}">حذف</button></div>`});
- h+=`<div class="f"><select id="al-s">${opts}</select><select id="al-d"><option value="above">أعلى من</option><option value="below">أقل من</option></select><input id="al-v" type="number" inputmode="decimal" placeholder="الرقم"><button id="al-b">إضافة</button></div><div class="note">التنبيه يظهر عند فتح التطبيق فقط. لا توجد إشعارات في الخلفية.</div>`;
+ h+=`<div class="f"><select id="al-s">${opts}</select><select id="al-d"><option value="above">أعلى من</option><option value="below">أقل من</option></select><input id="al-v" type="number" inputmode="decimal" placeholder="الرقم"><button id="al-b">إضافة</button></div><div class="note">التنبيه يظهر عند فتح التطبيق فقط، ويعمل على الأسعار المفردة لا النطاقات. إذا تحوّل سعر إلى نطاق يتوقف تنبيهه حتى يعود سعراً مفرداً.</div>`;
  if(c.length){h+=`<h3>العملات الأخرى (سوق موازي)</h3>`;const cx=data.cross_extra||[];
   for(const x of c){h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span>${x.rate_hi?(x.unclassified?' <span class="tag s">غير مصنّف</span>':' <span class="tag o">نطاق</span>'):''} ${fresh(x.fetched_at)}<div class="meta">${link(x.url,'elhasel.com')} · ${when(x.fetched_at)}${x.range_note?'<br>'+esc(x.range_note):''}</div>`,fmt(x.rate,2)+(x.rate_hi?' – '+fmt(x.rate_hi,2):''));
    const y=cx.find(z=>z.code===x.code);if(y)h+=row('cur2:'+x.code,x.name+' '+x.code+' قراءة ثانية '+y.src,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span> <span class="tag c">قراءة ثانية</span> ${fresh(y.fetched_at)}<div class="meta">${link(y.url,y.src)} · جُلب: ${when(y.fetched_at)}. قراءة مستقلة، لا نحسب متوسطاً بينهما.</div>`,fmt(y.rate,2))}}
@@ -157,11 +157,22 @@ function convSection(){
  h+=convOut(p,off,bank,c)+`</div><div class="note">حساب مباشر من الأسعار أعلاه، بلا رسوم أو فروق صرف. السعر الفعلي عند الصراف يختلف.</div></section>`;return h;
 }
 function convOut(p,off,bank,c){
- const a=Number(conv.amt)||0,L=[];
- if(conv.cur==='USD'){for(const x of p)L.push(['موازي - '+x.name,x.sell]);if(off)L.push(['رسمي (كما نقله الحاصل)',off.rate]);if(bank)L.push(['وسيط البنوك',bank.rate])}
- else{const x=c.find(z=>z.code===conv.cur);if(x)L.push(['موازي - الحاصل',x.rate])}
- if(!L.length)return '<div class="meta">لا توجد أسعار.</div>';
- return L.map(([n,r])=>`<div class="row" style="border-top:1px solid var(--bd)"><div class="rb"><b>${esc(n)}</b><div class="meta n">1 ${esc(conv.cur)} = ${fmt(r,2)} جنيه</div></div><div class="big n">${conv.dir==='toSDG'?fmt(a*r)+' جنيه':fmt(a/r,2)+' '+esc(conv.cur)}</div></div>`).join('');
+ const a=Math.max(0,Number(conv.amt)||0),L=[];
+ const add=(name,lo,hi)=>{if(Number.isFinite(lo)&&lo>0)L.push([name,lo,Number.isFinite(hi)&&hi>lo?hi:null])};
+ if(conv.cur==='USD'){
+  for(const x of p)if(!x.error)add('موازي - '+x.name,x.sell,x.sell_hi);
+  if(off)add('سعر منسوب للبنك المركزي عبر الحاصل',off.rate);
+  if(bank)add(bank.name,bank.rate);
+ }else{
+  const x=c.find(z=>z.code===conv.cur);if(x&&!x.unclassified)add('موازي - الحاصل',x.rate,x.rate_hi);
+  const y=(data.cross_extra||[]).find(z=>z.code===conv.cur);if(y)add('قراءة مستقلة - '+y.src,y.rate);
+ }
+ if(!L.length)return '<div class="meta">لا توجد قراءة مصنّفة تصلح للحساب الآن.</div>';
+ const range=(l,h,d)=>fmt(l,d)+(h!==null?' – '+fmt(h,d):'');
+ return L.map(([n,r,h])=>{
+  const to=conv.dir==='toSDG', lo=to?a*r:a/(h||r), hi=h===null?null:(to?a*h:a/r);
+  return `<div class="row" style="border-top:1px solid var(--bd)"><div class="rb"><b>${esc(n)}</b><div class="meta n">1 ${esc(conv.cur)} = ${range(r,h,2)} جنيه${h!==null?' · نطاق':''}</div></div><div class="big n">${range(lo,hi,2)} ${to?'جنيه':esc(conv.cur)}</div></div>`;
+ }).join('');
 }
 function goldSection(){
  const p=data.parallel||[];const gl=data.gold_local;
@@ -353,7 +364,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.13.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.13.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
