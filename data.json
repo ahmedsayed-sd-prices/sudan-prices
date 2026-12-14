@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T14:11:25.603Z",
+ "generated_at": "2026-12-14T16:55:06.216Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12540,
-   "buy": 12484.01,
-   "fetched_at": "2026-12-14T14:11:25.603Z",
-   "note": "رصدهم 2026-12-14 14:11 UTC · يتحدث كل ساعة"
+   "sell": 12517.85,
+   "buy": 12442.22,
+   "fetched_at": "2026-12-14T16:55:06.216Z",
+   "note": "رصدهم 2026-12-14 16:51 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": 12542,
    "buy": 12300,
    "buy_hi": null,
-   "fetched_at": "2026-12-14T14:11:25.603Z",
-   "note": "آخر سعر عندهم قبل 21 ساعة",
+   "fetched_at": "2026-12-14T16:55:06.216Z",
+   "note": "آخر سعر عندهم قبل يوم الدولار",
    "range_note": "النطاق كما نشره الحاصل. لا ندخل النطاق في حساب الفرق بين المصادر ولا في نسبة التغيّر."
   },
   {
@@ -49,21 +49,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 1210,
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   }
  ],
  "cross": [
@@ -74,7 +74,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "code": "AED",
@@ -83,7 +83,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "code": "EGP",
@@ -92,7 +92,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "code": "EUR",
@@ -101,7 +101,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "code": "QAR",
@@ -110,7 +110,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "code": "KWD",
@@ -119,7 +119,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "code": "OMR",
@@ -128,7 +128,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   },
   {
    "code": "LYD",
@@ -137,7 +137,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-14T14:11:25.603Z"
+   "fetched_at": "2026-12-14T16:55:06.216Z"
   }
  ],
  "goods": {
@@ -146,7 +146,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-14T14:11:25.603Z",
+  "fetched_at": "2026-12-14T16:55:06.216Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5774,12 +5774,12 @@
   ],
   "url": "https://elhasel.com/prices",
   "note": "تنبيه: وسيط البنوك كما ينشره الحاصل (12 بنكاً) 1,210 (كان 4,886 في سلسلتنا قبل القفزة) يجعل السوق الموازي أعلى منه بنحو 935٪، قفزة دون بيان رسمي نعرفه يفسّرها؛ الأرقام منقولة كما ينشرها المصدر بتاريخها وقد تكون تحديثاً جارياً منه، ولسنا نؤكد بها أي تغيّر رسمي. آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
-  "fetched_at": "2026-12-14T14:11:25.603Z"
+  "fetched_at": "2026-12-14T16:55:06.216Z"
  },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-14T14:11:25.603Z",
+  "fetched_at": "2026-12-14T16:55:06.216Z",
   "items": [
    {
     "name": "البنزين",
@@ -5963,19 +5963,6 @@
       ]
      },
      {
-      "context": "سعر السوق للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181785/",
-        "price_text": "بيع 78,000",
-        "date_text": "7 ديسمبر في 6:33 م",
-        "quote": "ارتفع سعر جالون البنزين في مدن بالولاية الشمالية إلى 78 ألف جنيه سوداني"
-       }
-      ]
-     },
-     {
       "context": "سعر السوق أم درمان، للجالون",
       "status": "آخر سعر معروف",
       "reports": [
@@ -6002,6 +5989,20 @@
       ]
      },
      {
+      "context": "سعر السوق للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181785/",
+        "price_text": "بيع 78,000",
+        "date_text": "7 ديسمبر في 6:33 م",
+        "quote": "ارتفع سعر جالون البنزين في مدن بالولاية الشمالية إلى 78 ألف جنيه سوداني"
+       }
+      ],
+      "carried": true
+     },
+     {
       "context": "سعر السوق بورتسودان، للجالون",
       "status": "آخر سعر معروف",
       "reports": [
@@ -6012,7 +6013,8 @@
         "date_text": "7 ديسمبر في 6:33 م",
         "quote": "حُدد سعر الجالون في بورتسودان عند 65 ألف جنيه"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق دنقلا، للجالون",
@@ -6025,7 +6027,8 @@
         "date_text": "7 ديسمبر في 6:33 م",
         "quote": "إذ تبلغ فاتورة ملء خزان سيارة صغيرة بسعة 10 جالونات نحو 780 ألف جنيه في دنقلا ووادي حلفا، على أساس سعر 78 ألف جنيه للجالون"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق كسلا، للجالون",
@@ -6038,7 +6041,8 @@
         "date_text": "7 ديسمبر في 6:33 م",
         "quote": "بالتزامن مع ارتفاع سعر الجالون إلى 76 ألف جنيه"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق وادي حلفا، للجالون",
@@ -6051,7 +6055,8 @@
         "date_text": "7 ديسمبر في 6:33 م",
         "quote": "إذ تبلغ فاتورة ملء خزان سيارة صغيرة بسعة 10 جالونات نحو 780 ألف جنيه في دنقلا ووادي حلفا، على أساس سعر 78 ألف جنيه للجالون"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "السعر المعلن لـ 4.5",
@@ -7460,7 +7465,8 @@
         "date_text": "7 ديسمبر في 5:51 م",
         "quote": "إذ ارتفع سعر كيلو السكر من 10 آلاف إلى 18 ألف جنيه،"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق للجوال",
@@ -7547,12 +7553,12 @@
    "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-14T14:11:25.603Z"
+  "fetched_at": "2026-12-14T16:55:06.216Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-14T14:11:25.603Z",
+  "fetched_at": "2026-12-14T16:55:06.216Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7564,7 +7570,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-14T14:11:25.603Z",
+  "fetched_at": "2026-12-14T16:55:06.216Z",
   "items": [
    {
     "item": "sorghum",
@@ -7714,7 +7720,7 @@
         "lo": 1900000,
         "hi": 1900000,
         "day": "26 نوفمبر",
-        "ago": "قبل 18 يوماً",
+        "ago": "قبل 19 يوماً",
         "stale": true,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/181126/",
@@ -7789,7 +7795,7 @@
         "lo": 2100000,
         "hi": 2100000,
         "day": "20 نوفمبر",
-        "ago": "قبل 24 يوماً",
+        "ago": "قبل 25 يوماً",
         "stale": true,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/180671/",
@@ -9388,10 +9394,18 @@
    "etcurrency": 12540,
    "official": 4886,
    "banks": 1210
+  },
+  {
+   "t": "2026-12-14T16:55:06.216Z",
+   "bazaar": 12380,
+   "elhasel": 12520,
+   "etcurrency": 12517.85,
+   "official": 4886,
+   "banks": 1210
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-14T14:11:25.603Z",
+  "fetched_at": "2026-12-14T16:55:06.216Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
