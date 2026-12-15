@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-15T16:53:40.555Z",
+ "generated_at": "2026-12-15T18:20:35.512Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12639,
+   "sell": 12666,
    "buy": null,
-   "fetched_at": "2026-12-15T11:18:00.000Z",
-   "note": "قُرئ من صفحة بازار بمتصفح حقيقي · الصفحة تقول: مباشر · السوق الموازي · آخر تحديث منذ دقيقتين · آخر 24 ساعة: من 12,378 إلى 12,639 (+2.11%)",
-   "pub_chg": "▲ +261 (+2.11%)"
+   "fetched_at": "2026-12-15T18:19:00.000Z",
+   "note": "قُرئ من صفحة بازار بمتصفح حقيقي · الصفحة تقول: مباشر · السوق الموازي · آخر تحديث منذ 7 دقائق · آخر 24 ساعة: من 12,470 إلى 12,666 (+1.57%)",
+   "pub_chg": "▲ +196 (+1.57%)"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12800,
-   "buy": 12720,
-   "fetched_at": "2026-12-15T16:53:40.555Z",
-   "note": "رصدهم 2026-12-15 16:51 UTC · يتحدث كل ساعة"
+   "sell": 12794,
+   "buy": 12670,
+   "fetched_at": "2026-12-15T18:20:35.512Z",
+   "note": "رصدهم 2026-12-15 18:16 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,14 +29,21 @@
    "sell_hi": null,
    "buy": 12300,
    "buy_hi": null,
-   "fetched_at": "2026-12-15T16:53:40.555Z",
-   "note": "آخر سعر عندهم قبل 6 ساعات",
+   "fetched_at": "2026-12-15T18:20:35.512Z",
+   "note": "آخر سعر عندهم قبل 8 ساعات",
    "range_note": "",
-   "report": {
-    "source": "almashhad.com",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/436744011759589-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%84%D8%A7-%D9%8A%D9%86%D9%87%D9%8A-%D8%A7%D9%84%D8%A3%D8%B2%D9%85%D8%A9/",
-    "when": "15 ديسمبر في 4:48 ص"
-   }
+   "reports": [
+    {
+     "source": "خليجيون",
+     "url": "https://www.khaligyoun.com/739115/",
+     "when": "15 ديسمبر في 12:27 م"
+    },
+    {
+     "source": "almashhad.com",
+     "url": "https://www.almashhad.com/article/174515324408726-economy/436744011759589-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%84%D8%A7-%D9%8A%D9%86%D9%87%D9%8A-%D8%A7%D9%84%D8%A3%D8%B2%D9%85%D8%A9/",
+     "when": "15 ديسمبر في 4:48 ص"
+    }
+   ]
   },
   {
    "id": "khartoum-shops",
@@ -54,21 +61,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4710,
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   }
  ],
  "cross": [
@@ -79,7 +86,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "code": "AED",
@@ -88,7 +95,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "code": "EGP",
@@ -97,7 +104,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "code": "EUR",
@@ -106,7 +113,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "code": "QAR",
@@ -115,7 +122,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "code": "KWD",
@@ -124,7 +131,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "code": "OMR",
@@ -133,7 +140,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   },
   {
    "code": "LYD",
@@ -142,7 +149,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T16:53:40.555Z"
+   "fetched_at": "2026-12-15T18:20:35.512Z"
   }
  ],
  "goods": {
@@ -151,7 +158,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-15T16:53:40.555Z",
+  "fetched_at": "2026-12-15T18:20:35.512Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5614,13 +5621,13 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2026-12-15T11:18:00.000Z",
+  "read_at": "2026-12-15T18:19:00.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
     "d": "2026-12-15",
-    "v": 12639,
-    "c": "+2.0%",
+    "v": 12666,
+    "c": "+2.2%",
     "o": 1
    },
    {
@@ -5698,25 +5705,25 @@
   ]
  },
  "bazaar_egp": {
-  "rate": 225,
-  "change": "▲ +4.0 (+1.81٪)",
-  "read_at": "2026-12-15T11:18:00.000Z",
+  "rate": 226,
+  "change": "▲ +4.0 (+1.80٪)",
+  "read_at": "2026-12-15T18:19:00.000Z",
   "url": "https://bazaar.sd/exchange-rate/sdg-to-egp"
  },
  "cross_extra": [
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 225,
+   "rate": 226,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2026-12-15T11:18:00.000Z"
+   "fetched_at": "2026-12-15T18:19:00.000Z"
   }
  ],
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-15T16:53:40.555Z",
+  "fetched_at": "2026-12-15T18:20:35.512Z",
   "items": [
    {
     "name": "البنزين",
@@ -7096,6 +7103,137 @@
     ]
    },
    {
+    "name": "السكر",
+    "category": "خبز وسلع",
+    "groups": [
+     {
+      "context": "سعر السوق الخرطوم، لـ 50",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181917/",
+        "price_text": "بيع 480,000",
+        "date_text": "9 ديسمبر في 7:33 م",
+        "quote": "سجل السكر زنة 50 كيلو نحو 480,000 جنيه"
+       }
+      ]
+     },
+     {
+      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/business/economic-news/575406",
+        "price_text": "بيع 465,000",
+        "date_text": "8 ديسمبر في 8:10 م",
+        "quote": "سجل السكر 465,000"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق أم درمان، للجوال",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1885665",
+        "price_text": "بيع 470,000",
+        "date_text": "8 ديسمبر في 2:25 م",
+        "quote": "جوال السكر زنة 50 كيلوغراماً: 470 ألف جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق زالنجي، للكيلو",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "دارفور24",
+        "url": "https://darfur24.com/2026/12/07/%d8%a7%d8%b9%d8%aa%d9%82%d8%a7%d9%84-%d8%aa%d8%ac%d8%a7%d8%b1-%d9%81%d9%8a-%d8%b2%d8%a7%d9%84%d9%86%d8%ac%d9%8a-%d8%a8%d9%88%d8%b3%d8%b7-%d8%af%d8%a7%d8%b1%d9%81%d9%88%d8%b1-%d8%a8%d8%b3%d8%a8%d8%a8/",
+        "price_text": "بيع 18,000",
+        "date_text": "7 ديسمبر في 5:51 م",
+        "quote": "إذ ارتفع سعر كيلو السكر من 10 آلاف إلى 18 ألف جنيه،"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق للجوال",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1885511",
+        "price_text": "بيع 550,000",
+        "date_text": "7 ديسمبر في 7:54 ص",
+        "quote": "وسجل جوال السكر نحو 550 ألف جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق نيالا، للجوال",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883760",
+        "price_text": "بيع 510,000",
+        "date_text": "3 ديسمبر في 3:39 ص",
+        "quote": "جوال السكر يباع بنحو 510 آلاف جنيه عند الدفع النقدي"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق نيالا، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883760",
+        "price_text": "بيع 850,000",
+        "date_text": "3 ديسمبر في 3:39 ص",
+        "quote": "يصل سعره في بعض المتاجر إلى 850 ألف جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1883474",
+        "price_text": "بيع 467,000",
+        "date_text": "2 ديسمبر في 3:50 م",
+        "quote": "بلغ سعر السكر الكبير 467,000 جنيه"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق أم درمان، لـ 50",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%8a%d9%81%d8%a7%d9%82%d9%85-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5",
+        "price_text": "بيع 470,000",
+        "date_text": "7 ديسمبر في 12:51 م",
+        "quote": "بلغ سعر جوال السكر زنة 50 كيلو 470 ألف جنيه"
+       }
+      ],
+      "carried": true
+     }
+    ]
+   },
+   {
     "name": "الدقيق",
     "category": "خبز وسلع",
     "groups": [
@@ -7110,7 +7248,8 @@
         "date_text": "8 ديسمبر في 8:10 م",
         "quote": "والدقيق 205,000"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق الخرطوم، للجوال",
@@ -7123,7 +7262,8 @@
         "date_text": "8 ديسمبر في 8:10 م",
         "quote": "غالية جوال 117,000"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق أم درمان، للجوال",
@@ -7349,137 +7489,8 @@
       ],
       "carried": true
      }
-    ]
-   },
-   {
-    "name": "السكر",
-    "category": "خبز وسلع",
-    "groups": [
-     {
-      "context": "سعر السوق الخرطوم، لـ 50",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181917/",
-        "price_text": "بيع 480,000",
-        "date_text": "9 ديسمبر في 7:33 م",
-        "quote": "سجل السكر زنة 50 كيلو نحو 480,000 جنيه"
-       }
-      ]
-     },
-     {
-      "context": "سعر السوق الخرطوم، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/business/economic-news/575406",
-        "price_text": "بيع 465,000",
-        "date_text": "8 ديسمبر في 8:10 م",
-        "quote": "سجل السكر 465,000"
-       }
-      ]
-     },
-     {
-      "context": "سعر السوق أم درمان، للجوال",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1885665",
-        "price_text": "بيع 470,000",
-        "date_text": "8 ديسمبر في 2:25 م",
-        "quote": "جوال السكر زنة 50 كيلوغراماً: 470 ألف جنيه"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق زالنجي، للكيلو",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "دارفور24",
-        "url": "https://darfur24.com/2026/12/07/%d8%a7%d8%b9%d8%aa%d9%82%d8%a7%d9%84-%d8%aa%d8%ac%d8%a7%d8%b1-%d9%81%d9%8a-%d8%b2%d8%a7%d9%84%d9%86%d8%ac%d9%8a-%d8%a8%d9%88%d8%b3%d8%b7-%d8%af%d8%a7%d8%b1%d9%81%d9%88%d8%b1-%d8%a8%d8%b3%d8%a8%d8%a8/",
-        "price_text": "بيع 18,000",
-        "date_text": "7 ديسمبر في 5:51 م",
-        "quote": "إذ ارتفع سعر كيلو السكر من 10 آلاف إلى 18 ألف جنيه،"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق للجوال",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1885511",
-        "price_text": "بيع 550,000",
-        "date_text": "7 ديسمبر في 7:54 ص",
-        "quote": "وسجل جوال السكر نحو 550 ألف جنيه"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق نيالا، للجوال",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883760",
-        "price_text": "بيع 510,000",
-        "date_text": "3 ديسمبر في 3:39 ص",
-        "quote": "جوال السكر يباع بنحو 510 آلاف جنيه عند الدفع النقدي"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق نيالا، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883760",
-        "price_text": "بيع 850,000",
-        "date_text": "3 ديسمبر في 3:39 ص",
-        "quote": "يصل سعره في بعض المتاجر إلى 850 ألف جنيه"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883474",
-        "price_text": "بيع 467,000",
-        "date_text": "2 ديسمبر في 3:50 م",
-        "quote": "بلغ سعر السكر الكبير 467,000 جنيه"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق أم درمان، لـ 50",
-      "status": "تقرير واحد",
-      "reports": [
-       {
-        "source": "راديو دبنقا",
-        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%8a%d9%81%d8%a7%d9%82%d9%85-%d8%a3%d8%b2%d9%85%d8%a9-%d8%a7%d9%84%d9%85%d9%88%d8%a7%d8%b5",
-        "price_text": "بيع 470,000",
-        "date_text": "7 ديسمبر في 12:51 م",
-        "quote": "بلغ سعر جوال السكر زنة 50 كيلو 470 ألف جنيه"
-       }
-      ],
-      "carried": true
-     }
-    ]
+    ],
+    "carried": true
    }
   ]
  },
@@ -7494,12 +7505,12 @@
    "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-15T16:53:40.555Z"
+  "fetched_at": "2026-12-15T18:20:35.512Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-15T16:53:40.555Z",
+  "fetched_at": "2026-12-15T18:20:35.512Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7520,7 +7531,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-15T16:53:40.555Z",
+  "fetched_at": "2026-12-15T18:20:35.512Z",
   "items": [
    {
     "item": "sorghum",
@@ -7581,7 +7592,7 @@
         "lo": 700000,
         "hi": 700000,
         "day": "27 نوفمبر",
-        "ago": "قبل 18 يوماً",
+        "ago": "قبل 19 يوماً",
         "stale": true,
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1880388",
@@ -7656,7 +7667,7 @@
         "lo": 1950000,
         "hi": 1950000,
         "day": "27 نوفمبر",
-        "ago": "قبل 18 يوماً",
+        "ago": "قبل 19 يوماً",
         "stale": true,
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1880388",
@@ -7884,7 +7895,7 @@
         "lo": 1000,
         "hi": 1000,
         "day": "27 نوفمبر",
-        "ago": "قبل 18 يوماً",
+        "ago": "قبل 19 يوماً",
         "stale": true,
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1880388",
@@ -7903,7 +7914,7 @@
         "lo": 2250000,
         "hi": 2250000,
         "day": "27 نوفمبر",
-        "ago": "قبل 18 يوماً",
+        "ago": "قبل 19 يوماً",
         "stale": true,
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1880388",
@@ -9440,10 +9451,18 @@
    "etcurrency": 12800,
    "official": 4886,
    "banks": 4710
+  },
+  {
+   "t": "2026-12-15T18:20:35.512Z",
+   "bazaar": 12666,
+   "elhasel": 12520,
+   "etcurrency": 12794,
+   "official": 4886,
+   "banks": 4710
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-15T16:53:40.555Z",
+  "fetched_at": "2026-12-15T18:20:35.512Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
