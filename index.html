@@ -101,7 +101,7 @@ function fxSection(){
  const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=d.cross||[];
  let h=`<section data-cat="fx"><h2>العملات</h2><h3>الدولار - السوق الموازي <span class="tag o">غير رسمي</span></h3>`;
  if(!p.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>${(()=>{const delta=x.sell_hi||x.error?'':chg(x.id,x.sell);return delta?`<div class="meta">مقارنة بسجل التطبيق: ${delta}</div>`:''})()}${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span></div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
+ for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}${x.report?`<br>التقرير: ${link(x.report.url,x.report.source)} · ${esc(x.report.when)}`:''}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>${(()=>{const delta=x.sell_hi||x.error||x.id==='elhasel'?'':chg(x.id,x.sell);return delta?`<div class="meta">مقارنة بسجل التطبيق: ${delta}</div>`:''})()}${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span></div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
  const bd=d.bazaar_daily;
  if(bd&&bd.rows&&bd.rows.length){const r0=bd.rows[0],r7=bd.rows[7]||null;
   h+=`<details><summary>سجل بازار اليومي · ${bd.rows.length} يوماً</summary>`;
@@ -132,7 +132,10 @@ function fxSection(){
  else if(bank)h+=`<h3>الدولار في البنوك، بنكاً بنكاً</h3><div class="note">لا توجد صفوف حديثة كافية لعرض جدول البنوك وحساب وسيطه الآن. الوسيط المنشور أعلاه من ${link(bank.url,'الحاصل')}، ولا نحسبه من جدول التطبيق.</div>`;
  const ct=data.cities;
  if(ct&&ct.items&&ct.items.length){h+=`<h3>الدولار حسب المدينة <span class="tag m">منقول</span></h3>`;
-  for(const x of ct.items)h+=row('city:'+x.city,'دولار '+x.city+' مدينة نقداً تحويل',`<b>${esc(x.city)}</b><div class="meta">${x.cash?`نقداً أو دون تحديد <span class="n">${fmt(x.cash)}</span>`:''}${x.cash&&x.transfer?' · ':''}${x.transfer?`بالتحويل (بنكك) <span class="n">${fmt(x.transfer)}</span>`:''}<br>المصدر: ${link(ct.url,'elhasel.com')} · جُلب: ${when(ct.fetched_at)}</div>`,fmt(x.cash||x.transfer));
+  for(const x of ct.items){
+   const cr=(k,label)=>{if(!x[k])return '';const r=x[k+'_report'],hi=x[k+'_hi'],vals=fmt(x[k],2)+(hi&&hi!==x[k]?' – '+fmt(hi,2):'');return `<div>${label} <span class="n">${vals}</span>${r?.older?' <span class="tag o">آخر سعر معروف</span>':''}${r?` · ${link(r.url,r.source)} · ${esc(r.when)}`:''}</div>`};
+   h+=row('city:'+x.city,'دولار '+x.city+' مدينة نقداً تحويل',`<b>${esc(x.city)}</b><div class="meta">${cr('cash','نقداً أو دون تحديد')}${cr('transfer','بالتحويل (بنكك)')}المصدر: ${link(ct.url,'elhasel.com')} · جُلب: ${when(ct.fetched_at)}</div>`,fmt(x.cash||x.transfer,2));
+  }
   h+=`<div class="note">المدن التي ذكرتها المصادر بالاسم فقط. النقد شحيح في بعض المناطق فيرتفع سعر التحويل.</div>`}
  const all=(d.history||[]);const lim=hRange==='7d'?Date.now()-7*864e5:0;
  h+=`<h3>تاريخ سعر الدولار الموازي <span class="tag m">من تسجيلنا</span></h3><div class="sel"><select id="hr-s"><option value="7d" ${hRange==='7d'?'selected':''}>آخر 7 أيام</option><option value="all" ${hRange==='all'?'selected':''}>كل المسجل</option></select></div>`;
@@ -465,7 +468,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.15.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.15.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
