@@ -40,6 +40,7 @@ html[data-fs=lg] body{zoom:1.15}html[data-fs=xl] body{zoom:1.3}
 .sel{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
 textarea{width:100%;font:inherit;font-size:12px;color:var(--tx);background:var(--inp);border:1px solid var(--bd);border-radius:10px;padding:8px;min-height:70px;direction:ltr}
 .q{width:76px}.ghost{background:var(--bd);color:var(--tx)}
+#ml-current>[data-market-group]+[data-market-group]{border-top:1px solid var(--bd)}#ml-current .big{font-size:clamp(15px,4.4vw,20px)}.market-extra{margin-top:12px}.market-extra details{margin-inline-start:10px}.market-extra>summary{font-weight:600}#ml-more{margin-top:8px}#ml-current [hidden],#ml-more[hidden]{display:none}
 </style></head><body>
 <header><div><h1>أسعار اليوم - السودان <span id="gr" hidden></span></h1><p id="stamp">الدولار والعملات والذهب والسلع. كل رقم معه مصدره ووقته.</p></div><div class="hb"><button id="th" title="الوضع الليلي">◐</button></div></header>
 <div id="upd"></div>
@@ -243,20 +244,114 @@ function cropsSection(){
     h+=row('crop:'+it.item+'|'+(l.town||'')+'|'+(l.variety||'')+'|'+l.lo,it.name+' '+(l.town||'')+' '+(l.variety||''),`<b>${esc(l.town||'دون ذكر بلدة')}</b> <span class="meta">${esc([l.state,l.variety].filter(Boolean).join(' · '))}</span>${l.transfer?' <span class="tag c">تحويل</span>':''}${l.stale?' <span class="tag m">أقدم من أسبوع</span>':''}<div class="meta">${esc(l.day)} (${esc(l.ago)})${l.src?' · '+link(l.src_url,l.src)+' · '+esc(l.src_when):''}</div>`,price)}}}
  h+=`<div class="note">الوحدات تختلف بين الأسواق (جوال، أردب، قنطار، طن) وأحجامها غير موحدة، فلا تُحوَّل الأسعار بين وحدة وأخرى ولا تُقارن إلا بالوحدة نفسها. تقارير منشورة وليست أسعاراً رسمية.</div></section>`;return h;
 }
+// Use report dates, not the time the data file was fetched. An item date takes
+// precedence over the list date, and a mixed date with no item date is unknown.
+const marketMonths='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' ');
+function marketDay(text){
+ const dates=[...String(text||'').matchAll(/(\d{1,2})\s+(\S+)\s+(\d{4})/g)];
+ if(dates.length!==1||/\d+\s*[-–]\s*\d+|[،()]|\s[–-]\s/.test(text))return 0;
+ const [,day,month,year]=dates[0],m=marketMonths.findIndex(x=>norm(x)===norm(month));
+ return m<0?0:Number(year)*10000+(m+1)*100+Number(day);
+}
+const marketTime={
+ 
+ 'cross-morning-dec11':97,'cross-evening-dec10':1268,'cross-evening-dec11-mashhad':1286,
+ 'cross-evening-dec11':1352,'cross-morning-dec12':518,'usd-noon-dec12':675,'usd-afternoon-dec12':776,
+ 'usd-noon-dec13-khaleej':751,'cross-evening-dec13-almashhad':1146
+};
+const marketSequence={'usd-parallel-dec7':0,'usd-parallel-noon-dec7':1};
+const marketBank={'bank-fx-dec5':'بنك فيصل الإسلامي','bank-fx-amderman-dec6':'بنك أمدرمان الوطني','bank-khartoum-dec6':'بنك الخرطوم','bank-khartoum-dec7':'بنك الخرطوم'};
+const marketNorm=s=>norm(s||'').trim().replace(/\s+/g,' ');
+function marketIdentity(l,i){
+ let place=marketBank[l.id]||(l.market==='البنوك'?l.id:l.market), name=i.name, unit=i.unit;
+ let cat=i.cat, scope='';
+ if(l.id==='egp-transfer-dec6'){
+  const names={'تحويل أكثر من 10,000 جنيه مصري':'جنيه مصري (تحويل فوق 10 آلاف)','تحويل أقل من 10,000 جنيه مصري':'جنيه مصري (تحويل تحت 10 آلاف)','إنستا باي مع تحويل بنكي':'جنيه مصري (إنستا باي + تحويل بنكي)'};
+  if(names[name]){name=names[name];place='السوق الموازي';unit='البيع'}
+ }
+ if(/^جنيه مصري \(تحويل (فوق|تحت) 10 آلاف\)$/.test(name)||name==='جنيه مصري (إنستا باي + تحويل بنكي)')cat='تحويل عملات';
+ if(name==='جنيه مصري (تحويل)'&&unit==='تحويل بنكك–فودافون كاش فوق 10,000'){name='جنيه مصري (تحويل فوق 10 آلاف)';unit='البيع';cat='تحويل عملات'}
+ if(l.market==='السوق الموازي'&&cat==='عملات (موازي)'&&/^\s*(الشراء\s*[–/-]\s*البيع|البيع)\s*$/.test(unit))unit='سعر صرف';
+ // Unspecified units only match within the same reporting series. Keep price
+ // caps, averages, distinct banks, packages, and transfer channels separate.
+ if(/غير مذكورة|غير واضحة|غير مؤكد/.test(unit))scope=i.src||l.source;
+ return [place,name,unit,scope,Boolean(i.upto)].map(marketNorm).join('|');
+}
+const marketOldKey=(l,i)=>'ml:'+l.id+'|'+i.name+'|'+i.unit;
+function marketSplit(lists){
+ const groups=new Map();
+ for(const l of lists)for(const i of l.items){
+  const date=i.date||l.date,day=marketDay(date), minute=marketTime[l.id]??-1, sequence=marketSequence[l.id]??-1;
+  const key=marketIdentity(l,i),v={l,i,date,day,minute,sequence,key,old:marketOldKey(l,i)};
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(v);
+ }
+ const current=[],past=[];
+ const sameDayOrder=(a,b)=>a.minute>=0&&b.minute>=0?a.minute-b.minute:a.sequence>=0&&b.sequence>=0?a.sequence-b.sequence:0;
+ const sort=(a,b)=>b.day-a.day||sameDayOrder(b,a);
+ for(const rows of groups.values()){
+  rows.sort(sort);
+  const keep=[];
+  for(const v of rows){
+   const last=rows[0],older=v.day&&last.day&&(v.day<last.day||(v.day===last.day&&sameDayOrder(v,last)<0));
+   const dup=keep.some(x=>x.day&&x.day===v.day&&String(x.i.price)===String(v.i.price));
+   if(older||dup)past.push(v);else keep.push(v);
+  }
+  for(const v of keep){
+   v.fav=keep.length===1?'ml-now:'+v.key:v.old;
+   v.aliases=keep.length===1?rows.map(x=>x.old):[v.old];
+   current.push(v);
+  }
+ }
+ return {current:current.sort(sort),past:past.sort(sort)};
+}
+let marketExpanded=false, marketCat='';
 function marketSection(){
  const m=data.market_lists;if(!m||!m.lists||!m.lists.length)return '';
- let n=0;m.lists.forEach(l=>n+=l.items.length);
- let h=`<section data-cat="market"><h2>السوق الشامل <span class="tag m">قوائم منشورة</span></h2><div class="meta">${n} صنفاً من قوائم أسعار نشرتها الصحف، كل صنف بسوقه ووحدته وتاريخه ومصدره. ليست أسعاراً رسمية وقد تختلف بين المحلات والمدن. الأسعار بالجنيه. الوحدة كما نُشرت، ولا نحوّل بين وحدة وأخرى.</div>`;
- for(const l of m.lists){
-  h+=`<h3>${esc(l.title)}</h3><div class="meta">${esc(l.market)} · ${esc(l.date)} · ${l.url?link(l.url,l.source):esc(l.source)}</div>`+(l.note?`<div class="note">${esc(l.note)}</div>`:'');
-  const cats=[...new Set(l.items.map(i=>i.cat))];
-  for(const c of cats){h+=`<div class="meta"><b>${esc(c)}</b></div>`;
-   for(const i of l.items.filter(x=>x.cat===c)){
-    const pr=typeof i.price==='number'?fmt(i.price):esc(i.price);
-    h+=row('ml:'+l.id+'|'+i.name+'|'+i.unit,i.name+' '+c+' '+l.market+' '+i.unit,`<b>${esc(i.name)}</b> <span class="meta">/ ${esc(i.unit)}</span>${i.upto?' <span class="tag o">حتى (سقف مذكور)</span>':''}${i.range?' <span class="tag o">نطاق</span>':''}<div class="meta">${esc(l.market)} · ${esc(i.date||l.date)} · ${i.url?link(i.url,i.src):link(l.url,l.source.split('،')[0].split(' (')[0])}</div>`,pr)}}}
- h+=`<h3>أصناف نبحث لها عن سعر منشور</h3><div class="meta">لم نجد لها سعراً منشوراً حديثاً بمصدر موثوق، فلا نضع لها رقماً. ستضاف أسعارها عند توفر مصدر.</div>`;
- for(const u of (m.unpriced||[]))h+=`<div class="row" data-k="mlu:${esc(u.cat)}" data-s="${esc(u.cat+' '+u.names.join(' '))}"><div class="rb"><b>${esc(u.cat)}</b><div class="meta">${u.names.map(esc).join(' · ')}</div></div></div>`;
- h+=`<h3>الوحدات في السوق</h3><div class="note">${(m.units||[]).map(u=>'<b>'+esc(u[0])+'</b>: '+esc(u[1])).join('<br>')}</div></section>`;return h;
+ const {current,past}=marketSplit(m.lists);
+ // Preserve existing favorites when a published price is superseded.
+ let migrated=false;
+ for(const v of current)if(v.aliases.some(k=>k!==v.fav&&favs.has(k))){v.aliases.filter(k=>k!==v.fav).forEach(k=>favs.delete(k));favs.add(v.fav);migrated=true}
+ if(migrated)store.set('favs',[...favs]);
+ const label=v=>v.l.market==='البنوك'?marketBank[v.l.id]||v.l.title:v.l.market;
+ const reported=v=>[v.date||'التاريخ غير مذكور',v.minute>=0?new Intl.DateTimeFormat('ar-SD',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(new Date(Date.UTC(2026,0,1,0,v.minute-120))):''].filter(Boolean).join('، ');
+ const price=i=>typeof i.price==='number'?fmt(i.price,4):esc(i.price);
+ const source=({l,i})=>{const url=i.url||l.url, name=i.src||l.source;return url?link(url,name):esc(name)};
+ const cats=[...new Set(current.map(v=>v.i.cat))].sort((a,b)=>a.localeCompare(b,'ar'));
+ let h=`<section data-cat="market"><h2>السوق الشامل</h2><h3>آخر الأسعار المنشورة</h3><div class="meta">آخر سعر متاح لكل صنف في نفس السوق والوحدة ونوع التسعير. يبقى بتاريخ نشره حتى يأتي سعر أحدث. الأسعار بالجنيه السوداني.</div>`;
+ h+=`<div class="sel" id="ml-filter"><label for="ml-cat">القسم</label><select id="ml-cat"><option value="">كل الأقسام</option>${cats.map(c=>`<option value="${esc(c)}"${c===marketCat?' selected':''}>${esc(c)}</option>`).join('')}</select><span id="ml-count" class="meta" aria-live="polite"></span></div>`;
+ h+='<div id="ml-current">';
+ for(const v of current){
+  const {i,fav}=v, market=label(v);
+  h+=`<div data-market-group="${esc(i.cat)}">`+row(fav,[i.name,i.cat,market,i.unit].join(' '),`<b>${esc(i.name)}</b> <span class="meta">/ ${esc(i.unit)}</span>${i.upto?' <span class="tag o">حتى (سقف)</span>':''}${i.range?' <span class="tag o">نطاق</span>':''}<div class="meta">${esc(market)} · ${esc(reported(v))} · ${source(v)}</div>`,price(i))+'</div>';
+ }
+ h+=`</div><button type="button" id="ml-more" class="ghost" hidden></button>`;
+ if(past.length){
+  const byList=new Map();for(const v of [...current,...past].sort((a,b)=>b.day-a.day||b.minute-a.minute)){if(!byList.has(v.l))byList.set(v.l,[]);byList.get(v.l).push(v)}
+  h+=`<details class="market-extra"><summary>أرشيف التقارير والأسعار السابقة (${past.length} قراءة سابقة)</summary>`;
+  for(const [l,rows] of byList){
+   h+=`<details><summary>${esc(l.title)}</summary>${l.note?`<div class="note">${esc(l.note)}</div>`:''}`;
+   for(const v of rows){const {i,date}=v;h+=`<div class="rep"><b>${esc(i.name)}</b> · <span class="n">${price(i)}</span> · ${esc(i.unit)} · ${esc(label(v))} · ${esc(date)} · ${source(v)}</div>`}
+   h+='</details>';
+  }
+  h+='</details>';
+ }
+ h+=`<details class="market-extra"><summary>أصناف بلا سعر منشور والوحدات</summary><div class="meta">لم نجد لهذه الأصناف سعراً منشوراً بمصدر موثوق. لن نضع رقماً قبل توفر مصدر.</div>`;
+ for(const u of (m.unpriced||[]))h+=`<div class="rep"><b>${esc(u.cat)}</b><div class="meta">${u.names.map(esc).join(' · ')}</div></div>`;
+ h+=`<div class="note">${(m.units||[]).map(u=>'<b>'+esc(u[0])+'</b>: '+esc(u[1])).join('<br>')}</div></details></section>`;return h;
+}
+function filterMarket(toks){
+ const list=$('#ml-current');if(!list)return false;
+ let n=0;
+ for(const g of list.children){
+  const match=(!marketCat||g.dataset.marketGroup===marketCat)&&toks.every(k=>norm(g.firstElementChild.dataset.s).includes(k));
+  if(match)n++;
+  g.hidden=!match||(!marketExpanded&&!toks.length&&n>12);
+ }
+ const more=$('#ml-more');more.hidden=Boolean(toks.length)||n<=12;
+ more.textContent=marketExpanded?'عرض أول 12 سعراً':'عرض بقية الأسعار ('+Math.max(0,n-12)+')';
+ more.setAttribute('aria-expanded',String(marketExpanded));
+ $('#ml-count').textContent=n?n+' سعراً متاحاً':'لا توجد أسعار مطابقة';
+ return n>0;
 }
 function srcSection(){
  const d=data,g=d.goods||{},r=d.reports||{};const e=(d.errors||[]);
@@ -301,6 +396,8 @@ function checkAlert(){const e=$('#alertb');e.style.display='none';if(!alerts.len
 const snap=()=>JSON.stringify({v:1,favs:[...favs],conv,gcalc,alerts,mk:mkSel,gs:gSort,basket,fs:document.documentElement.dataset.fs||'',theme:document.documentElement.dataset.t});
 function bind(){
  const g=id=>document.getElementById(id);
+ if(g('ml-cat'))g('ml-cat').onchange=e=>{marketCat=e.target.value;marketExpanded=false;applyFilter()};
+ if(g('ml-more'))g('ml-more').onclick=()=>{marketExpanded=!marketExpanded;applyFilter()};
  const cv=()=>{conv={amt:g('cv-a').value,cur:g('cv-c').value,dir:g('cv-d').value};store.set('conv',conv);const {par,off,bank}=rates();g('cv-o').innerHTML=convOut(par,off,bank,data.cross||[])};
  ['cv-a','cv-c','cv-d'].forEach(i=>{const e=g(i);if(e){e.oninput=cv;e.onchange=()=>{cv();if(i!=='cv-a')render()}}});
  const gc=()=>{gcalc={k:Number(g('gc-k').value),g:g('gc-g').value};store.set('gcalc',gcalc);g('gc-o').innerHTML=gcOut(gold.usd/31.1035*gcalc.k/24,data.parallel||[])};
@@ -323,7 +420,8 @@ function applyFilter(){
  const toks=norm(q).split(/\s+/).filter(Boolean);
  document.querySelectorAll('section[data-cat]').forEach(s=>{
   let vis=cat==='all'?!['fav','src','set','basket'].includes(s.dataset.cat):s.dataset.cat===cat;
-  if(vis&&toks.length){let any=false;s.querySelectorAll('[data-s]').forEach(r=>{const t=norm(r.dataset.s);const m=toks.every(k=>t.includes(k));r.style.display=m?'':'none';if(m)any=true});vis=any}
+  if(vis&&s.dataset.cat==='market'){const matches=filterMarket(toks);vis=!toks.length||matches||cat==='market'}
+  else if(vis&&toks.length){let any=false;s.querySelectorAll('[data-s]').forEach(r=>{const t=norm(r.dataset.s);const m=toks.every(k=>t.includes(k));r.style.display=m?'':'none';if(m)any=true});vis=any}
   else if(vis)s.querySelectorAll('[data-s]').forEach(r=>r.style.display='');
   s.style.display=vis?'':'none'});
  const any=[...document.querySelectorAll('section[data-cat]')].some(s=>s.style.display!=='none');
@@ -366,7 +464,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.14.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.15.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
