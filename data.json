@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T11:21:28.740Z",
+ "generated_at": "2026-12-15T13:58:53.628Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12789.99,
-   "buy": 12605.1,
-   "fetched_at": "2026-12-15T11:21:28.740Z",
-   "note": "رصدهم 2026-12-15 11:21 UTC · يتحدث كل ساعة"
+   "sell": 12750.1,
+   "buy": 12610.11,
+   "fetched_at": "2026-12-15T13:58:53.628Z",
+   "note": "رصدهم 2026-12-15 13:56 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": null,
    "buy": 12300,
    "buy_hi": null,
-   "fetched_at": "2026-12-15T11:21:28.740Z",
-   "note": "آخر سعر عندهم قبل 9 ساعات",
+   "fetched_at": "2026-12-15T13:58:53.628Z",
+   "note": "آخر سعر عندهم قبل 4 ساعات",
    "range_note": "",
    "report": {
     "source": "almashhad.com",
@@ -54,21 +54,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4710,
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   }
  ],
  "cross": [
@@ -79,7 +79,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "code": "AED",
@@ -88,7 +88,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "code": "EGP",
@@ -97,7 +97,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "code": "EUR",
@@ -106,7 +106,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "code": "QAR",
@@ -115,7 +115,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "code": "KWD",
@@ -124,7 +124,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "code": "OMR",
@@ -133,7 +133,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   },
   {
    "code": "LYD",
@@ -142,7 +142,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-15T11:21:28.740Z"
+   "fetched_at": "2026-12-15T13:58:53.628Z"
   }
  ],
  "goods": {
@@ -151,7 +151,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-15T11:21:28.740Z",
+  "fetched_at": "2026-12-15T13:58:53.628Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5716,7 +5716,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-15T11:21:28.740Z",
+  "fetched_at": "2026-12-15T13:58:53.628Z",
   "items": [
    {
     "name": "البنزين",
@@ -5910,7 +5910,8 @@
         "date_text": "8 ديسمبر في 2:25 م",
         "quote": "إن سعر جالون البنزين ارتفع من 49,500 جنيه إلى 71,500 جنيه"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق أم درمان، الوحدة غير مذكورة في المصدر",
@@ -5923,7 +5924,8 @@
         "date_text": "8 ديسمبر في 2:25 م",
         "quote": "فيما وصل السعر إلى 76 ألف جنيه في بعض المحطات"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق للجالون",
@@ -7134,7 +7136,8 @@
         "date_text": "8 ديسمبر في 2:25 م",
         "quote": "جوال الدقيق زنة 25 كيلوغراماً: 220 ألف جنيه"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق لـ 25",
@@ -7389,7 +7392,8 @@
         "date_text": "8 ديسمبر في 2:25 م",
         "quote": "جوال السكر زنة 50 كيلوغراماً: 470 ألف جنيه"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "سعر السوق زالنجي، للكيلو",
@@ -7490,12 +7494,12 @@
    "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-15T11:21:28.740Z"
+  "fetched_at": "2026-12-15T13:58:53.628Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-15T11:21:28.740Z",
+  "fetched_at": "2026-12-15T13:58:53.628Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7516,7 +7520,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-15T11:21:28.740Z",
+  "fetched_at": "2026-12-15T13:58:53.628Z",
   "items": [
    {
     "item": "sorghum",
@@ -7536,7 +7540,7 @@
         "hi": 1400000,
         "day": "8 ديسمبر",
         "ago": "قبل 7 أيام",
-        "stale": false,
+        "stale": true,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
         "src_when": "8 ديسمبر في 3:16 م"
@@ -7550,7 +7554,7 @@
         "hi": 1300000,
         "day": "8 ديسمبر",
         "ago": "قبل 7 أيام",
-        "stale": false,
+        "stale": true,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
         "src_when": "8 ديسمبر في 3:16 م"
@@ -7606,7 +7610,7 @@
         "hi": 116000,
         "day": "8 ديسمبر",
         "ago": "قبل 7 أيام",
-        "stale": false,
+        "stale": true,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
         "src_when": "8 ديسمبر في 3:16 م"
@@ -7812,7 +7816,7 @@
         "hi": 125000,
         "day": "8 ديسمبر",
         "ago": "قبل 7 أيام",
-        "stale": false,
+        "stale": true,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
         "src_when": "8 ديسمبر في 3:16 م"
@@ -8188,7 +8192,7 @@
         "hi": 367000,
         "day": "8 ديسمبر",
         "ago": "قبل 7 أيام",
-        "stale": false,
+        "stale": true,
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1885665",
         "src_when": "8 ديسمبر في 2:25 م"
@@ -9420,10 +9424,18 @@
    "etcurrency": 12789.99,
    "official": 4886,
    "banks": 4710
+  },
+  {
+   "t": "2026-12-15T13:58:53.628Z",
+   "bazaar": 12639,
+   "elhasel": 12520,
+   "etcurrency": 12750.1,
+   "official": 4886,
+   "banks": 4710
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-15T11:21:28.740Z",
+  "fetched_at": "2026-12-15T13:58:53.628Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
