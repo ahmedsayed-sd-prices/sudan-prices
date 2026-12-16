@@ -370,8 +370,9 @@ function reportsSection(){
  for(const it of r.items){h+=`<h3>${esc(it.name)}</h3>`;
   for(const g of it.groups){
    const car=g.carried||it.carried;
-   const reps=g.reports.map(x=>`<div class="rep">${link(x.url,x.source)} · <span class="n">${esc(x.price_text)}</span> · ${esc(x.date_text)}</div>`).join('');
-   h+=row('rep:'+it.name+'|'+g.context,it.name+' '+g.context,`<b>${esc(it.name)}</b> <span class="meta">${esc(g.context)}</span> <span class="tag ${car?'o':'m'}">${car?'آخر سعر منشور (ليس سعر اليوم)':esc(g.status)}</span>${car?'<div class="meta">لم يعد المصدر ينشر هذا السعر. نعرض آخر قيمة منشورة بتاريخها الأصلي أدناه، حتى يصدر تقرير أحدث.</div>':''}<details><summary>${g.reports.length>1?g.reports.length+' تقارير':'التقرير'}</summary>${reps}</details>`,esc(g.reports[0].price_text.replace(/^بيع /,'')))}}
+   const shown=g.reports.filter((x,i)=>i===0||x.date_text===g.reports[0].date_text);
+   const reps=shown.map(x=>`<div class="rep">${link(x.url,x.source)} · <span class="n">${esc(x.price_text)}</span> · ${esc(x.date_text)}</div>`).join('');
+   h+=row('rep:'+it.name+'|'+g.context,it.name+' '+g.context,`<b>${esc(it.name)}</b> <span class="meta">${esc(g.context)}</span> <span class="tag ${car?'o':'m'}">${car?'آخر سعر منشور (ليس سعر اليوم)':esc(g.status)}</span>${car?'<div class="meta">لم يعد المصدر ينشر هذا السعر. نعرض آخر قيمة منشورة بتاريخها الأصلي أدناه، حتى يصدر تقرير أحدث.</div>':''}<details><summary>${shown.length>1?shown.length+' تقارير':'التقرير'}</summary>${reps}</details>`,esc(g.reports[0].price_text.replace(/^بيع /,'')))}}
  h+=`<div class="note">هذه تقارير منشورة وليست أسعاراً رسمية. قد تكون لوحدة أو مدينة محددة كما هو مكتوب.</div></section>`;return h;
 }
 function render(){
@@ -459,7 +460,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.16.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.16.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
