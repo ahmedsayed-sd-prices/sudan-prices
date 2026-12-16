@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T05:20:14.011Z",
+ "generated_at": "2026-12-16T06:12:58.882Z",
  "errors": [],
  "parallel": [
   {
@@ -16,10 +16,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12885.1,
-   "buy": 12727.38,
-   "fetched_at": "2026-12-16T05:20:14.011Z",
-   "note": "رصدهم 2026-12-16 05:16 UTC · يتحدث كل ساعة"
+   "sell": 12820,
+   "buy": 12730.3,
+   "fetched_at": "2026-12-16T06:12:58.882Z",
+   "note": "رصدهم 2026-12-16 06:11 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -29,8 +29,8 @@
    "sell_hi": null,
    "buy": 12300,
    "buy_hi": null,
-   "fetched_at": "2026-12-16T05:20:14.011Z",
-   "note": "آخر سعر عندهم قبل 19 ساعة",
+   "fetched_at": "2026-12-16T06:12:58.882Z",
+   "note": "آخر سعر عندهم قبل 20 ساعة",
    "range_note": "",
    "reports": [
     {
@@ -44,15 +44,6 @@
      "when": "15 ديسمبر في 4:48 ص"
     }
    ]
-  },
-  {
-   "id": "khartoum-shops",
-   "name": "شركات صرافة الخرطوم (نقلاً عن الحاصل)",
-   "url": "https://elhasel.com/prices",
-   "sell": 12380,
-   "buy": 12250,
-   "fetched_at": "2026-12-12T09:15:00.000Z",
-   "note": "آخر تقرير نقله الحاصل: أخبار السودان · 12 ديسمبر في 11:15 ص"
   }
  ],
  "official": [
@@ -61,21 +52,21 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "id": "banks-median",
    "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4710,
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   }
  ],
  "cross": [
@@ -86,7 +77,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "code": "AED",
@@ -95,7 +86,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "code": "EGP",
@@ -104,7 +95,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "code": "EUR",
@@ -113,7 +104,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "code": "QAR",
@@ -122,7 +113,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "code": "KWD",
@@ -131,7 +122,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "code": "OMR",
@@ -140,7 +131,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   },
   {
    "code": "LYD",
@@ -149,7 +140,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-16T05:20:14.011Z"
+   "fetched_at": "2026-12-16T06:12:58.882Z"
   }
  ],
  "goods": {
@@ -158,7 +149,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-16T05:20:14.011Z",
+  "fetched_at": "2026-12-16T06:12:58.882Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5724,7 +5715,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-16T05:20:14.011Z",
+  "fetched_at": "2026-12-16T06:12:58.882Z",
   "items": [
    {
     "name": "البنزين",
@@ -5738,15 +5729,13 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887839",
         "price_text": "بيع 75,640",
-        "date_text": "12 ديسمبر في 7:40 ص",
-        "quote": "بعد زيادة سابقة لجالون البنزين إلى 75,640 جنيهاً"
+        "date_text": "12 ديسمبر في 7:40 ص"
        },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 75,640",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "زيادة جالون البنزين إلى 75,640 جنيهاً"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -5758,15 +5747,13 @@
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 17,143",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "ولتر البنزين بـ 17,143 جنيهاً"
+        "date_text": "11 ديسمبر في 4:48 م"
        },
        {
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 16,530",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "وحدد المنشور الصادر في 9 ديسمبر سعر لتر البنزين للمستهلك عند 16,530 جنيهاً"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -5778,8 +5765,7 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887839",
         "price_text": "بيع 16,530",
-        "date_text": "12 ديسمبر في 7:40 ص",
-        "quote": "حُدد سعر لتر البنزين عند 16,530 جنيهاً"
+        "date_text": "12 ديسمبر في 7:40 ص"
        }
       ]
      },
@@ -5791,8 +5777,7 @@
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 16,809",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "بواقع 16,809 جنيهات للتر في محليات كوستي وربك والقطينة والدويم"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -5804,8 +5789,7 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887839",
         "price_text": "بيع 17,143",
-        "date_text": "12 ديسمبر في 7:40 ص",
-        "quote": "والبنزين عند 17,143 جنيهاً"
+        "date_text": "12 ديسمبر في 7:40 ص"
        }
       ]
      },
@@ -5817,8 +5801,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/182083/",
         "price_text": "بيع 17,143",
-        "date_text": "11 ديسمبر في 9:37 م",
-        "quote": "حددت بموجبها سعر لتر الجازولين عند 17,233 جنيهاً، مقابل 17,143 جنيهاً للتر البنزين."
+        "date_text": "11 ديسمبر في 9:37 م"
        }
       ]
      },
@@ -5830,8 +5813,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/182083/",
         "price_text": "بيع 77,143.5",
-        "date_text": "11 ديسمبر في 9:37 م",
-        "quote": "بلغ سعر جالون الجازولين 77,548.5 جنيهاً، فيما حُدد سعر جالون البنزين عند 77,143.5 جنيهاً."
+        "date_text": "11 ديسمبر في 9:37 م"
        }
       ]
      },
@@ -5843,8 +5825,7 @@
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 16,809",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "بواقع 16,809 جنيهات للتر في محليات كوستي وربك والقطينة والدويم"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -5856,8 +5837,7 @@
         "source": "السودان اليوم",
         "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
         "price_text": "بيع 75,640",
-        "date_text": "11 ديسمبر في 5:14 م",
-        "quote": "زيادة جالون البنزين إلى 75,640 جنيهاً"
+        "date_text": "11 ديسمبر في 5:14 م"
        }
       ]
      },
@@ -5869,8 +5849,7 @@
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 16,809",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "بواقع 16,809 جنيهات للتر في محليات كوستي وربك والقطينة والدويم"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -5882,15 +5861,13 @@
         "source": "السودان اليوم",
         "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
         "price_text": "بيع 16,809",
-        "date_text": "11 ديسمبر في 5:14 م",
-        "quote": "بواقع 16,809 جنيهات للتر في محليات كوستي وربك والقطينة والدويم"
+        "date_text": "11 ديسمبر في 5:14 م"
        },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 16,809",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "بواقع 16,809 جنيهات للتر في محليات كوستي وربك والقطينة والدويم"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -5902,8 +5879,7 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887839",
         "price_text": "بيع 16,809",
-        "date_text": "12 ديسمبر في 7:40 ص",
-        "quote": "بما يعادل 16,809 جنيهات للتر في محليات كوستي وربك والقطينة والدويم"
+        "date_text": "12 ديسمبر في 7:40 ص"
        }
       ]
      },
@@ -6516,15 +6492,13 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887839",
         "price_text": "بيع 75,287.5",
-        "date_text": "12 ديسمبر في 7:40 ص",
-        "quote": "فارتفع السعر الرسمي لجالون الجازولين إلى 75,287.5 جنيه"
+        "date_text": "12 ديسمبر في 7:40 ص"
        },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 75,287.5",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "رفع السعر الرسمي لجالون الجازولين ليصل إلى 75,287.5 جنيه"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -6536,15 +6510,13 @@
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 17,233",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "سعر لتر الجازولين للمستهلك بـ 17,233 جنيهاً"
+        "date_text": "11 ديسمبر في 4:48 م"
        },
        {
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 16,490",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "بينما بلغ سعر لتر الجازولين 16,490 جنيهاً"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6556,8 +6528,7 @@
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 16,490",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "والجازولين إلى 16,490 جنيهاً"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -6569,8 +6540,7 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887839",
         "price_text": "بيع 16,490",
-        "date_text": "12 ديسمبر في 7:40 ص",
-        "quote": "والجازولين عند 16,490 جنيهاً"
+        "date_text": "12 ديسمبر في 7:40 ص"
        }
       ]
      },
@@ -6582,8 +6552,7 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887168",
         "price_text": "بيع 16,490",
-        "date_text": "10 ديسمبر في 2:02 م",
-        "quote": "مع ارتفاع سعر لتر الجازولين في الجزيرة إلى 16,490 جنيهاً"
+        "date_text": "10 ديسمبر في 2:02 م"
        }
       ]
      },
@@ -6595,8 +6564,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/182083/",
         "price_text": "بيع 17,233",
-        "date_text": "11 ديسمبر في 9:37 م",
-        "quote": "حددت بموجبها سعر لتر الجازولين عند 17,233 جنيهاً، مقابل 17,143 جنيهاً للتر البنزين."
+        "date_text": "11 ديسمبر في 9:37 م"
        }
       ]
      },
@@ -6608,8 +6576,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/182083/",
         "price_text": "بيع 77,548.5",
-        "date_text": "11 ديسمبر في 9:37 م",
-        "quote": "بلغ سعر جالون الجازولين 77,548.5 جنيهاً، فيما حُدد سعر جالون البنزين عند 77,143.5 جنيهاً."
+        "date_text": "11 ديسمبر في 9:37 م"
        }
       ]
      },
@@ -6621,8 +6588,7 @@
         "source": "السودان اليوم",
         "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
         "price_text": "بيع 75,287.5",
-        "date_text": "11 ديسمبر في 5:14 م",
-        "quote": "رفع السعر الرسمي لجالون الجازولين ليصل إلى 75,287.5 جنيه"
+        "date_text": "11 ديسمبر في 5:14 م"
        }
       ]
      },
@@ -6634,8 +6600,7 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887839",
         "price_text": "بيع 16,717",
-        "date_text": "12 ديسمبر في 7:40 ص",
-        "quote": "كما وصل سعر لتر الجازولين إلى 16,717 جنيهاً"
+        "date_text": "12 ديسمبر في 7:40 ص"
        }
       ]
      },
@@ -6647,15 +6612,13 @@
         "source": "السودان اليوم",
         "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
         "price_text": "بيع 16,717",
-        "date_text": "11 ديسمبر في 5:14 م",
-        "quote": "كما ارتفع سعرالجازولين إلى 16,717 جنيهاً"
+        "date_text": "11 ديسمبر في 5:14 م"
        },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 16,717",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "كما ارتفع سعرالجازولين إلى 16,717 جنيهاً"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -6667,8 +6630,7 @@
         "source": "السودان اليوم",
         "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
         "price_text": "بيع 16,490",
-        "date_text": "11 ديسمبر في 5:14 م",
-        "quote": "والجازولين إلى 16,490 جنيهاً"
+        "date_text": "11 ديسمبر في 5:14 م"
        }
       ]
      },
@@ -6743,8 +6705,7 @@
         "source": "الحياة اليوم (alhayapress.com)",
         "url": "https://alhayapress.com/74262/",
         "price_text": "207,000 – 230,000",
-        "date_text": "1 ديسمبر 2026",
-        "quote": "تراوحت الأسعار المعلنة لاحقاً ما بين 207 – 230 ألف جنيه، ووصلت في بعض الأسواق إلى 250 ألف جنيه"
+        "date_text": "1 ديسمبر 2026"
        }
       ]
      },
@@ -6757,8 +6718,7 @@
         "source": "الحياة اليوم (alhayapress.com)",
         "url": "https://alhayapress.com/74262/",
         "price_text": "يقترب من 270,000",
-        "date_text": "1 ديسمبر 2026",
-        "quote": "اقترب سعر تعبئة أسطوانة الغاز المنزلية زنة 12.5 كيلوغرام من 270 ألف جنيه، وفق الأسعار المتداولة في بعض المناطق"
+        "date_text": "1 ديسمبر 2026"
        }
       ]
      },
@@ -6770,8 +6730,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "276,000 – 282,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "حيث تراوحت أسعار البيع للمستهلك بين 276 ألفاً و282 ألف جنيه"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6783,8 +6742,7 @@
         "source": "السودان اليوم",
         "url": "https://alsudantoday.com/business/economic-news/575745",
         "price_text": "بيع 280,000",
-        "date_text": "9 ديسمبر في 9:24 م",
-        "quote": "وفي أبو حمد إلى 280 ألف جنيه"
+        "date_text": "9 ديسمبر في 9:24 م"
        }
       ]
      },
@@ -6796,8 +6754,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 280,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "وأبوحمد 280 ألفاً"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6809,8 +6766,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 282,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "فيما تصدرت محلية البحيرة قائمة الأسعار بـ282 ألف جنيه للأسطوانة"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6822,8 +6778,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 293,675",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "و293,675 جنيهاً في التضامن"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6835,8 +6790,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 276,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "حُدد السعر عند 276 ألف جنيه في محليات الدامر وعطبرة وبربر والزيداب"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6848,8 +6802,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 276,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "حُدد السعر عند 276 ألف جنيه في محليات الدامر وعطبرة وبربر والزيداب"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6861,8 +6814,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 277,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "وسجلت العبيدية 277 ألف جنيه"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6874,8 +6826,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 295,175",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "مقابل 295,175 جنيهاً في الغابة"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6887,8 +6838,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 279,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "و279 ألفاً في المتمة"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6900,8 +6850,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 294,675",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "وبلغ السعر في منطقة النية 294,675 جنيهاً"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6913,8 +6862,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 276,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "حُدد السعر عند 276 ألف جنيه في محليات الدامر وعطبرة وبربر والزيداب"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6926,8 +6874,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 278,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "بلغ سعر الأسطوانة 278 ألف جنيه في شندي"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6939,8 +6886,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181987/",
         "price_text": "بيع 276,000",
-        "date_text": "10 ديسمبر في 2:13 م",
-        "quote": "حُدد السعر عند 276 ألف جنيه في محليات الدامر وعطبرة وبربر والزيداب"
+        "date_text": "10 ديسمبر في 2:13 م"
        }
       ]
      },
@@ -6952,15 +6898,13 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887839",
         "price_text": "بيع 263,500",
-        "date_text": "12 ديسمبر في 7:40 ص",
-        "quote": "بلغ سعر أسطوانة غاز الطهي بوزن 12.5 كيلوغرام 263,500 جنيه في مراكز التوزيع"
+        "date_text": "12 ديسمبر في 7:40 ص"
        },
        {
         "source": "راديو دبنقا",
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 263,500",
-        "date_text": "11 ديسمبر في 4:48 م",
-        "quote": "سعر أسطوانة الغاز زنة 12.5 كيلوغرام بمراكز التوزيع عند 263,500 جنيه"
+        "date_text": "11 ديسمبر في 4:48 م"
        }
       ]
      },
@@ -6972,8 +6916,7 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887168",
         "price_text": "بيع 295,000",
-        "date_text": "10 ديسمبر في 2:02 م",
-        "quote": "وفي الولاية الشمالية، حددت إدارة البترول بمحلية مروي سعر أسطوانة الغاز عند 295 ألف جنيه."
+        "date_text": "10 ديسمبر في 2:02 م"
        }
       ]
      }
@@ -6991,8 +6934,7 @@
         "source": "أخبار السودان",
         "url": "https://www.sudanakhbar.com/1887168",
         "price_text": "بيع 1,000",
-        "date_text": "10 ديسمبر في 2:02 م",
-        "quote": "وبلغ سعر قطعتين نحو 1,000 جنيه في معظم المناطق، فيما خفضت بعض المخابز وزن القطع، مع بيع 3 قطع بالسعر نفسه."
+        "date_text": "10 ديسمبر في 2:02 م"
        }
       ]
      },
@@ -7115,8 +7057,7 @@
         "source": "المشهد السوداني",
         "url": "https://almashhadalsudani.com/economic-news/181917/",
         "price_text": "بيع 480,000",
-        "date_text": "9 ديسمبر في 7:33 م",
-        "quote": "سجل السكر زنة 50 كيلو نحو 480,000 جنيه"
+        "date_text": "9 ديسمبر في 7:33 م"
        }
       ]
      },
@@ -7506,12 +7447,12 @@
    "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-16T05:20:14.011Z"
+  "fetched_at": "2026-12-16T06:12:58.882Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-16T05:20:14.011Z",
+  "fetched_at": "2026-12-16T06:12:58.882Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7532,7 +7473,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-16T05:20:14.011Z",
+  "fetched_at": "2026-12-16T06:12:58.882Z",
   "items": [
    {
     "item": "sorghum",
@@ -9500,10 +9441,18 @@
    "etcurrency": 12885.1,
    "official": 4886,
    "banks": 4710
+  },
+  {
+   "t": "2026-12-16T06:12:58.882Z",
+   "bazaar": 12729,
+   "elhasel": 12520,
+   "etcurrency": 12820,
+   "official": 4886,
+   "banks": 4710
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-16T05:20:14.011Z",
+  "fetched_at": "2026-12-16T06:12:58.882Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
