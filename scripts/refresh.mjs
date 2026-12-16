@@ -225,6 +225,7 @@ try {
     else for (const g of p.groups) if (!cur.groups.some(x => x.context === g.context)) cur.groups.push({ ...g, carried: true });
   }
   if (!items.length) throw new Error('no commodity reports');
+  for (const it of items) for (const g of it.groups) { g.reports = g.reports.filter((x, i) => i === 0 || x.date_text === g.reports[0].date_text); for (const x of g.reports) delete x.quote; } // newest announced report per item only, no long quotes
   data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items };
 } catch(e) { data.reports = old.reports || null; data.errors.push('reports: ' + e.message); }
 
