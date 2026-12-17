@@ -19,9 +19,9 @@ const arWhen = (w) => { const m = String(w).match(/(\d{1,2})\s+(\S+)\s+في\s+(\
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12860, buy: null, read_at: '2026-12-17T05:19:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 3 دقائق', egp: 229.0, egp_change: '▲ +2.0 (+0.88٪)', chg24: '▲ +134 (+1.05%)', range24: 'من 12,726 إلى 12,860',
+const BAZAAR = { sell: 12919, buy: null, read_at: '2026-12-17T11:18:54.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 7 دقائق', egp: 230.0, egp_change: '▲ +3.0 (+1.32٪)', chg24: '▲ +194 (+1.52%)', range24: 'من 12,725 إلى 12,919',
  daily: [
-  { d: '2026-12-17', v: 12860, c: '+0.8%', o: 1 },
+  { d: '2026-12-17', v: 12919, c: '+1.3%', o: 1 },
   { d: '2026-12-16', v: 12800, c: '+1.1%', o: 1 },  { d: '2026-12-15', v: 12666, c: '+2.2%', o: 1 },  { d: '2026-12-14', v: 12470, c: '+1.3%', o: 1 }, { d: '2026-12-13', v: 12350, c: '+0.4%', o: 1 }, { d: '2026-12-12', v: 12281, c: '-0.8%', o: 1 }, { d: '2026-12-11', v: 12371, c: '0.0%', o: 1 }, { d: '2026-12-10', v: 12381, c: '+0.3%', o: 1 }, { d: '2026-12-09', v: 12364, c: '+1.4%', o: 1 }, { d: '2026-12-08', v: 12206, c: '+0.9%', o: 1 }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
   { d: '2026-12-05', v: 12074, c: '-0.6%' }, { d: '2026-12-04', v: 12145, c: '+0.1%' },
  
@@ -101,7 +101,14 @@ try {
   const currentUsd = p.find(x=>x.id==='elhasel');
   const usdRaw=buf.match(/"key":"usd\|parallel\|\|\|\|unit\|"[^]*?"reports":(\[.*?\])\},"/);
   if(usdRaw&&currentUsd){
-    try{const reps=JSON.parse(usdRaw[1]); const sells=[currentUsd.sell,currentUsd.sell_hi].filter(Number.isFinite); const buys=[currentUsd.buy,currentUsd.buy_hi].filter(Number.isFinite); currentUsd.reports=reps.filter(r=>r.inFigure&&sells.includes(r.sell)&&(!buys.length||buys.includes(r.buy))&&r.source&&r.when&&/^https?:\/\//.test(r.url)).map(({source,url,when,buy,sell})=>({source,url,when,buy,sell}));}catch(e){}
+    try {
+      const reps=JSON.parse(usdRaw[1]);
+      const sells=[currentUsd.sell,currentUsd.sell_hi].filter(Number.isFinite), buys=[currentUsd.buy,currentUsd.buy_hi].filter(Number.isFinite);
+      currentUsd.reports=reps.filter(r=>r.inFigure&&(sells.includes(r.sell)||buys.includes(r.buy))&&r.source&&r.when&&/^https?:\/\//.test(r.url)).map(({source,url,when,buy,sell,words})=>{
+        const threshold=String(words||'').match(/تجاوز حاجز\s*([\d,]+)\s+جنيه سوداني نقد/);
+        return {source,url,when,buy:buys.includes(buy)?buy:null,sell:sells.includes(sell)?sell:null,cashThreshold:!!(threshold&&num(threshold[1])===sell&&sells.includes(sell))};
+      });
+    } catch(e) {}
   }
   const kh = buf.match(/"key":"khartoum"[\s\S]{0,1500}?"reports":\[\{"source":"([^"]+)","url":"([^"]+)","when":"([^"]+)","buy":([\d.]+),"sell":([\d.]+)/);
   if (kh) {
