@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T13:14:55.430Z",
+ "generated_at": "2026-12-17T15:54:01.273Z",
  "errors": [],
  "parallel": [
   {
@@ -17,10 +17,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12938,
-   "buy": 12870,
-   "fetched_at": "2026-12-17T13:14:55.430Z",
-   "note": "رصدهم 2026-12-17 13:11 UTC · يتحدث كل ساعة"
+   "sell": 12912.5,
+   "buy": 12835,
+   "fetched_at": "2026-12-17T15:54:01.273Z",
+   "note": "رصدهم 2026-12-17 15:51 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -30,8 +30,8 @@
    "sell_hi": 12900,
    "buy": 12370,
    "buy_hi": 12600,
-   "fetched_at": "2026-12-17T13:14:55.430Z",
-   "note": "آخر سعر عندهم قبل 5 ساعات",
+   "fetched_at": "2026-12-17T15:54:01.273Z",
+   "note": "آخر سعر عندهم قبل 47 دقيقة",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -67,21 +67,14 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-17T13:14:55.430Z"
-  },
-  {
-   "id": "banks-median",
-   "name": "وسيط أسعار 12 بنكاً (كما نقله الحاصل)",
-   "url": "https://elhasel.com/prices",
-   "rate": 4710,
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   }
  ],
  "cross": [
@@ -92,7 +85,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   },
   {
    "code": "AED",
@@ -101,7 +94,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   },
   {
    "code": "EGP",
@@ -110,7 +103,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   },
   {
    "code": "EUR",
@@ -119,7 +112,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   },
   {
    "code": "QAR",
@@ -128,7 +121,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   },
   {
    "code": "KWD",
@@ -137,7 +130,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   },
   {
    "code": "OMR",
@@ -146,7 +139,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   },
   {
    "code": "LYD",
@@ -155,7 +148,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T13:14:55.430Z"
+   "fetched_at": "2026-12-17T15:54:01.273Z"
   }
  ],
  "goods": {
@@ -164,7 +157,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-17T13:14:55.430Z",
+  "fetched_at": "2026-12-17T15:54:01.273Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5731,7 +5724,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-17T13:14:55.430Z",
+  "fetched_at": "2026-12-17T15:54:01.273Z",
   "items": [
    {
     "name": "البنزين",
@@ -7345,12 +7338,12 @@
    "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-17T13:14:55.430Z"
+  "fetched_at": "2026-12-17T15:54:01.273Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-17T13:14:55.430Z",
+  "fetched_at": "2026-12-17T15:54:01.273Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7371,7 +7364,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-17T13:14:55.430Z",
+  "fetched_at": "2026-12-17T15:54:01.273Z",
   "items": [
    {
     "item": "sorghum",
@@ -7507,7 +7500,7 @@
         "lo": 1900000,
         "hi": 1900000,
         "day": "26 نوفمبر",
-        "ago": "قبل 21 يوماً",
+        "ago": "قبل 22 يوماً",
         "stale": true,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/181126/",
@@ -7582,7 +7575,7 @@
         "lo": 2100000,
         "hi": 2100000,
         "day": "20 نوفمبر",
-        "ago": "قبل 27 يوماً",
+        "ago": "قبل 28 يوماً",
         "stale": true,
         "src": "المشهد السوداني",
         "src_url": "https://almashhadalsudani.com/economic-news/180671/",
@@ -7829,6 +7822,20 @@
      {
       "unitName": "الوحدة غير مذكورة في المصدر",
       "lines": [
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 30000,
+        "hi": 30000,
+        "day": "17 ديسمبر",
+        "ago": "قبل 47 دقيقة",
+        "stale": false,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%81%d9%8a-%d9%85%d9%86%d8%b7%d9%82%d8%a9-%d8%b4%d8%b1%d9%85-%d8%a8%d8%af%d8%a7%d8%b1%d9%81%d9%88%d8%b1-%d9%88%d8%a3%d8%b3",
+        "src_when": "17 ديسمبر في 5:06 م"
+       },
        {
         "town": "كوستي",
         "state": "النيل الأبيض",
@@ -9295,10 +9302,18 @@
    "etcurrency": 12938,
    "official": 4886,
    "banks": 4710
+  },
+  {
+   "t": "2026-12-17T15:54:01.273Z",
+   "bazaar": 12919,
+   "elhasel": null,
+   "etcurrency": 12912.5,
+   "official": 4886,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-17T13:14:55.430Z",
+  "fetched_at": "2026-12-17T15:54:01.273Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
