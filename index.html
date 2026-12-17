@@ -102,7 +102,7 @@ function fxSection(){
  const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=d.cross||[];
  let h=`<section data-cat="fx"><h2>العملات</h2><h3>الدولار - السوق الموازي <span class="tag o">غير رسمي</span></h3>`;
  if(!p.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:x.id==='elhasel'?`<span class="tag m">عمر التقرير من المصدر</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}${(x.reports||(x.report?[x.report]:[])).map(r=>`<br>التقرير: ${link(r.url,r.source)} · ${esc(r.when)}${x.sell_hi&&r.sell?` · ${r.buy?`شراء <span class="n">${fmt(r.buy)}</span> · `:''}بيع <span class="n">${fmt(r.sell)}</span>`:''}`).join('')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>${(()=>{const delta=x.sell_hi||x.error||x.id==='elhasel'?'':chg(x.id,x.sell);return delta?`<div class="meta">مقارنة بسجل التطبيق: ${delta}</div>`:''})()}${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span></div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
+ for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:x.id==='elhasel'?`<span class="tag m">عمر التقرير من المصدر</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span> · `:''}${esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}${(x.reports||(x.report?[x.report]:[])).map(r=>`<br>التقرير: ${link(r.url,r.source)} · ${esc(r.when)}${x.sell_hi&&r.sell?` · ${r.buy?`شراء <span class="n">${fmt(r.buy)}</span> · `:''}بيع <span class="n">${fmt(r.sell)}</span>`:''}`).join('')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>${(()=>{const delta=x.sell_hi||x.error||x.id==='elhasel'?'':chg(x.id,x.sell);return delta?`<div class="meta">مقارنة بسجل التطبيق: ${delta}</div>`:''})()}${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span>${x.pub_range?` · ${esc(x.pub_range)}`:''}</div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
  const bd=d.bazaar_daily;
  if(bd&&bd.rows&&bd.rows.length){const r0=bd.rows[0],r7=bd.rows[7]||null;
   h+=`<details><summary>سجل بازار اليومي · ${bd.rows.length} يوماً</summary>`;
@@ -115,8 +115,8 @@ function fxSection(){
  h+=`<h3>الدولار: سعر منسوب للبنك المركزي وبيانات البنوك <span class="tag m">منقول</span></h3>`;
  const reported=o.filter(x=>x.id!=='bankak-transfer'), tr=o.find(x=>x.id==='bankak-transfer');
  if(!reported.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of reported)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b> ${fresh(x.fetched_at)}<div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
- h+=`<div class="note">موقع بنك السودان المركزي نفسه لا ينشر سعراً يومياً مقروءاً. السعر المنسوب للبنك المركزي ووسيط البنوك رقمان مختلفان. الحاصل وسيط النقل وليس تأكيداً من البنك المركزي. الوقت هنا وقت الجلب، لا وقت صدور السعر.</div>`;
+ for(const x of reported)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b><div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
+ h+=`<div class="note">الحاصل ينقل السعر المنسوب للبنك المركزي ووسيط البنوك كرقمين منفصلين. وقت الجلب ليس وقت صدور السعر، ولا يؤكد السعر من البنك المركزي.</div>`;
  if(tr)h+=`<h3>الدولار: تحويل بالسوق الموازي <span class="tag m">بنكك</span></h3>`+row('fx:'+tr.id,'دولار موازي تحويل بنكك',`<b>${esc(tr.name)}</b><div class="meta">المصدر: ${link(tr.url,'الحاصل')} · جُلب: ${when(tr.fetched_at)} · غير داخل في مقارنة النقدي.</div>`,fmt(tr.rate));
  const comparable=p.filter(x=>!x.sell_hi&&recentParallel(x));
  if(comparable.length&&(off||bank)){h+=`<div class="cmp"><b>مقارنة أسعار الموازي المفردة ببيانات البنوك <span class="tag c">محسوب</span></b>`;
@@ -460,7 +460,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.16.5',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.17.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
