@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T19:00:12.037Z",
+ "generated_at": "2026-12-17T21:51:50.218Z",
  "errors": [],
  "parallel": [
   {
@@ -17,10 +17,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12869,
-   "buy": 12795.4,
-   "fetched_at": "2026-12-17T19:00:12.037Z",
-   "note": "رصدهم 2026-12-17 18:56 UTC · يتحدث كل ساعة"
+   "sell": 12918.5,
+   "buy": 12819.6,
+   "fetched_at": "2026-12-17T21:51:50.218Z",
+   "note": "رصدهم 2026-12-17 21:51 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -30,8 +30,8 @@
    "sell_hi": 12900,
    "buy": 12370,
    "buy_hi": 12600,
-   "fetched_at": "2026-12-17T19:00:12.037Z",
-   "note": "آخر سعر عندهم قبل 4 ساعات",
+   "fetched_at": "2026-12-17T21:51:50.218Z",
+   "note": "آخر سعر عندهم قبل ساعتين الدولار",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -67,14 +67,14 @@
    "name": "السعر الرسمي (بنك السودان المركزي، كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 4886,
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   },
   {
    "id": "bankak-transfer",
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   }
  ],
  "cross": [
@@ -85,7 +85,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   },
   {
    "code": "AED",
@@ -94,7 +94,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   },
   {
    "code": "EGP",
@@ -103,7 +103,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   },
   {
    "code": "EUR",
@@ -112,7 +112,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   },
   {
    "code": "QAR",
@@ -121,7 +121,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   },
   {
    "code": "KWD",
@@ -130,7 +130,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   },
   {
    "code": "OMR",
@@ -139,7 +139,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   },
   {
    "code": "LYD",
@@ -148,7 +148,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-17T19:00:12.037Z"
+   "fetched_at": "2026-12-17T21:51:50.218Z"
   }
  ],
  "goods": {
@@ -157,7 +157,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-17T19:00:12.037Z",
+  "fetched_at": "2026-12-17T21:51:50.218Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5743,45 +5743,45 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-17T19:00:12.037Z",
+  "fetched_at": "2026-12-17T21:51:50.218Z",
   "items": [
    {
     "name": "البنزين",
     "category": "وقود وغاز",
     "groups": [
      {
-      "context": "السعر المعلن للتر",
+      "context": "السعر المعلن للجالون",
       "status": "تقرير واحد",
       "reports": [
        {
-        "source": "attaqa.net",
-        "url": "https://attaqa.net/2026/12/17/%D8%AE%D9%81%D8%B6-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D9%83%D9%85-%D9%8A%D8%A8%D9%84%D8%BA-%D9%84%D8%AA/",
-        "price_text": "بيع 10,800",
-        "date_text": "17 ديسمبر في 3:59 ص"
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
+        "price_text": "بيع 59,760",
+        "date_text": "17 ديسمبر في 9:41 م"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن للتر",
+      "status": "مؤكد: مصدران مستقلان",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
+        "price_text": "بيع 13,280",
+        "date_text": "17 ديسمبر في 9:41 م"
        }
       ]
      },
      {
       "context": "السعر المعلن الوحدة غير مذكورة في المصدر",
-      "status": "تقرير واحد",
+      "status": "المصادر مختلفة",
       "reports": [
        {
-        "source": "attaqa.net",
-        "url": "https://attaqa.net/2026/12/17/%D8%AE%D9%81%D8%B6-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D9%83%D9%85-%D9%8A%D8%A8%D9%84%D8%BA-%D9%84%D8%AA/",
-        "price_text": "بيع 10,950",
-        "date_text": "17 ديسمبر في 3:59 ص"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1887839",
-        "price_text": "بيع 75,640",
-        "date_text": "12 ديسمبر في 7:40 ص"
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
+        "price_text": "بيع 12,520",
+        "date_text": "17 ديسمبر في 9:41 م"
        }
       ]
      },
@@ -5818,6 +5818,30 @@
         "url": "https://sudantribune.net/article/322439",
         "price_text": "بيع 10,950",
         "date_text": "16 ديسمبر في 9:35 م"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن الدبة، للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
+        "price_text": "بيع 61,295",
+        "date_text": "17 ديسمبر في 9:41 م"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن الدبة، للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
+        "price_text": "بيع 13,621",
+        "date_text": "17 ديسمبر في 9:41 م"
        }
       ]
      },
@@ -5894,6 +5918,18 @@
       ]
      },
      {
+      "context": "السعر المعلن بربر، الوحدة غير مذكورة في المصدر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
+        "price_text": "بيع 12,532",
+        "date_text": "17 ديسمبر في 9:41 م"
+       }
+      ]
+     },
+     {
       "context": "السعر المعلن ربك، للتر",
       "status": "آخر سعر معروف",
       "reports": [
@@ -5902,6 +5938,30 @@
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
         "price_text": "بيع 16,809",
         "date_text": "11 ديسمبر في 4:48 م"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن كسلا، للتر",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
+        "price_text": "بيع 13,587",
+        "date_text": "17 ديسمبر في 9:41 م"
+       }
+      ]
+     },
+     {
+      "context": "السعر المعلن كسلا، للجالون",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
+        "price_text": "بيع 61,141.5",
+        "date_text": "17 ديسمبر في 9:41 م"
        }
       ]
      },
@@ -6190,19 +6250,6 @@
       "carried": true
      },
      {
-      "context": "السعر المعلن بربر، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1883371",
-        "price_text": "بيع 15,737",
-        "date_text": "2 ديسمبر في 1:05 م"
-       }
-      ],
-      "carried": true
-     },
-     {
       "context": "السعر المعلن بربر، للتر",
       "status": "آخر سعر معروف",
       "reports": [
@@ -6263,19 +6310,6 @@
         "url": "https://www.sudanakhbar.com/1883371",
         "price_text": "بيع 15,725",
         "date_text": "2 ديسمبر في 1:05 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن كسلا، للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181455/",
-        "price_text": "بيع 16,688",
-        "date_text": "2 ديسمبر في 1:03 م"
        }
       ],
       "carried": true
@@ -7357,12 +7391,12 @@
    "date_text": "11 ديسمبر في 9:26 م"
   },
   "page": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-17T19:00:12.037Z"
+  "fetched_at": "2026-12-17T21:51:50.218Z"
  },
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-17T19:00:12.037Z",
+  "fetched_at": "2026-12-17T21:51:50.218Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7383,7 +7417,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-17T19:00:12.037Z",
+  "fetched_at": "2026-12-17T21:51:50.218Z",
   "items": [
    {
     "item": "sorghum",
@@ -7650,7 +7684,7 @@
     "item": "millet",
     "name": "الدخن",
     "markets": 6,
-    "ago": "قبل 11 يوماً",
+    "ago": "قبل 12 يوماً",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7663,7 +7697,7 @@
         "lo": 1700000,
         "hi": 1700000,
         "day": "6 ديسمبر",
-        "ago": "قبل 11 يوماً",
+        "ago": "قبل 12 يوماً",
         "stale": true,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/574470",
@@ -7784,7 +7818,7 @@
         "lo": 600000,
         "hi": 600000,
         "day": "27 نوفمبر",
-        "ago": "قبل 20 يوماً",
+        "ago": "قبل 21 يوماً",
         "stale": true,
         "src": "السودان اليوم",
         "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/571255",
@@ -7849,7 +7883,7 @@
         "lo": 30000,
         "hi": 30000,
         "day": "17 ديسمبر",
-        "ago": "قبل 4 ساعات",
+        "ago": "قبل 7 ساعات",
         "stale": false,
         "src": "راديو دبنقا",
         "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%81%d9%8a-%d9%85%d9%86%d8%b7%d9%82%d8%a9-%d8%b4%d8%b1%d9%85-%d8%a8%d8%af%d8%a7%d8%b1%d9%81%d9%88%d8%b1-%d9%88%d8%a3%d8%b3",
@@ -7863,7 +7897,7 @@
         "lo": 10000,
         "hi": 10000,
         "day": "2 ديسمبر",
-        "ago": "قبل 15 يوماً",
+        "ago": "قبل 16 يوماً",
         "stale": true,
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
@@ -9345,10 +9379,18 @@
    "etcurrency": 12869,
    "official": 4886,
    "banks": null
+  },
+  {
+   "t": "2026-12-17T21:51:50.218Z",
+   "bazaar": 12762,
+   "elhasel": null,
+   "etcurrency": 12918.5,
+   "official": 4886,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-17T19:00:12.037Z",
+  "fetched_at": "2026-12-17T21:51:50.218Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
