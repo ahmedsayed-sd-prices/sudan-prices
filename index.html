@@ -169,17 +169,18 @@ function fxSection(){
    const y=cx.find(z=>z.code===x.code);if(y)h+=row('cur2:'+x.code,x.name+' '+x.code+' قراءة ثانية '+y.src,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span> <span class="tag c">قراءة ثانية</span> ${fresh(y.fetched_at)}<div class="meta">${link(y.url,y.src)} · جُلب: ${when(y.fetched_at)}${y.code==='EGP'&&d.bazaar_egp?.change?' · تغيّر 24 ساعة عند بازار: '+esc(d.bazaar_egp.change):''}. قراءة مستقلة، لا نحسب متوسطاً بينهما.</div>`,fmt(y.rate,2))}}
  return h+`</section>`;
 }
+const usdForCalc=x=>!x.sell_hi&&!x.error&&!x.reports?.some(r=>r.cashThreshold)&&recentParallel(x);
 function convSection(){
  const {par:p,off,bank}=rates(),c=data.cross||[];
  const curs=[{code:'USD',name:'الدولار الأمريكي'},...c.map(x=>({code:x.code,name:x.name}))];
  let h=`<section data-cat="conv"><h2>محوّل العملات <span class="tag c">محسوب</span></h2><div class="f"><input id="cv-a" type="number" inputmode="decimal" value="${esc(conv.amt)}"><select id="cv-c">${curs.map(x=>`<option value="${x.code}" ${conv.cur===x.code?'selected':''}>${esc(x.name)} (${x.code})</option>`).join('')}</select><select id="cv-d"><option value="toSDG" ${conv.dir==='toSDG'?'selected':''}>إلى جنيه سوداني</option><option value="fromSDG" ${conv.dir==='fromSDG'?'selected':''}>من جنيه سوداني</option></select></div><div id="cv-o">`;
- h+=convOut(p,off,bank,c)+`</div><div class="note">حساب مباشر من الأسعار أعلاه، بلا رسوم أو فروق صرف. السعر الفعلي عند الصراف يختلف.</div></section>`;return h;
+ h+=convOut(p,off,bank,c)+`</div><div class="note">نحسب من القراءات المفردة الحديثة للدولار، لا من النطاقات. السعر الفعلي يختلف عند الصراف.</div></section>`;return h;
 }
 function convOut(p,off,bank,c){
  const a=Math.max(0,Number(conv.amt)||0),L=[];
  const add=(name,lo,hi)=>{if(Number.isFinite(lo)&&lo>0)L.push([name,lo,Number.isFinite(hi)&&hi>lo?hi:null])};
  if(conv.cur==='USD'){
-  for(const x of p)if(!x.error)add('موازي - '+x.name,x.sell,x.sell_hi);
+  for(const x of p.filter(usdForCalc))add('موازي - '+x.name,x.sell);
   if(off)add('سعر منسوب للبنك المركزي عبر الحاصل',off.rate);
   if(bank)add(bank.name,bank.rate);
  }else{
@@ -194,7 +195,7 @@ function convOut(p,off,bank,c){
  }).join('');
 }
 function goldSection(){
- const p=data.parallel||[];const gl=data.gold_local;
+ const p=(data.parallel||[]).filter(usdForCalc);const gl=data.gold_local;
  let h=`<section data-cat="gold"><h2>الذهب</h2>`;
  if(gl)h+=row('gold:local','ذهب محلي '+gl.name+' '+gl.unit,`<b>${esc(gl.name)} ${esc(gl.unit||'')}</b> <span class="tag m">سوق محلي</span> ${fresh(gl.fetched_at)}<div class="meta">المصدر: ${link(gl.report.url,gl.report.source)} · ${esc(gl.report.date_text)} · عبر ${link(gl.page,'elhasel.com')} · جُلب: ${when(gl.fetched_at)}</div>`,fmt(gl.sell)+' ج');
  h+=`<h3>الذهب عالمياً ومحسوباً <span class="tag c">محسوب</span></h3>`;
@@ -408,7 +409,7 @@ function bind(){
  if(g('ml-more'))g('ml-more').onclick=()=>{marketExpanded=!marketExpanded;applyFilter()};
  const cv=()=>{conv={amt:g('cv-a').value,cur:g('cv-c').value,dir:g('cv-d').value};store.set('conv',conv);const {par,off,bank}=rates();g('cv-o').innerHTML=convOut(par,off,bank,data.cross||[])};
  ['cv-a','cv-c','cv-d'].forEach(i=>{const e=g(i);if(e){e.oninput=cv;e.onchange=()=>{cv();if(i!=='cv-a')render()}}});
- const gc=()=>{gcalc={k:Number(g('gc-k').value),g:g('gc-g').value};store.set('gcalc',gcalc);g('gc-o').innerHTML=gcOut(gold.usd/31.1035*gcalc.k/24,data.parallel||[])};
+ const gc=()=>{gcalc={k:Number(g('gc-k').value),g:g('gc-g').value};store.set('gcalc',gcalc);g('gc-o').innerHTML=gcOut(gold.usd/31.1035*gcalc.k/24,(data.parallel||[]).filter(usdForCalc))};
  if(g('gc-g')){g('gc-g').oninput=gc;g('gc-k').onchange=gc}
  if(g('al-b')){g('al-b').onclick=()=>{const v=g('al-v').value;if(!v||alerts.length>=5)return;alerts.push({src:g('al-s').value,dir:g('al-d').value,val:v});store.set('alerts',alerts);render()};
   document.querySelectorAll('[data-ald]').forEach(b=>b.onclick=()=>{alerts.splice(Number(b.dataset.ald),1);store.set('alerts',alerts);render()})}
@@ -445,7 +446,7 @@ $('#th').onclick=()=>{const t=document.documentElement.dataset.t==='dark'?'light
 // share as image
 function shareImg(){
  const {par,off,bank}=rates(),c=data.cross||[],W=1080;const L=[];
- for(const x of par)L.push([x.name,fmt(x.sell)]);
+ for(const x of par.filter(usdForCalc))L.push([x.name,fmt(x.sell)]);
  if(off)L.push(['الرسمي (كما نقله الحاصل)',fmt(off.rate)]);if(bank)L.push(['وسيط البنوك',fmt(bank.rate)]);
  for(const k of ['SAR','AED','EGP','EUR']){const x=c.find(z=>z.code===k);if(x)L.push([x.name+' (موازي)',fmt(x.rate,2)])}
  if(gold){const g21=gold.usd/31.1035*.875;L.push(['جرام عيار 21 بالدولار (محسوب)','$'+fmt(g21,2)])}
@@ -463,7 +464,7 @@ setFs(store.get('fs',''));
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(data)render()});
 function shareText(){const {par,off,bank}=rates(),c=data.cross||[];const L=['أسعار اليوم - السودان ('+new Date().toLocaleDateString('ar-EG',{timeZone:tz,dateStyle:'medium'})+')'];
  const range=(lo,hi,d)=>fmt(lo,d)+(hi?' – '+fmt(hi,d):'');
- for(const x of par)L.push(x.name+': '+range(x.sell,x.sell_hi,0));if(off)L.push('سعر منسوب للبنك المركزي عبر الحاصل: '+fmt(off.rate));if(bank)L.push(bank.name+': '+fmt(bank.rate));
+ for(const x of par.filter(usdForCalc))L.push(x.name+': '+range(x.sell,null,0));if(off)L.push('سعر منسوب للبنك المركزي عبر الحاصل: '+fmt(off.rate));if(bank)L.push(bank.name+': '+fmt(bank.rate));
  for(const k of ['SAR','AED','EGP']){const x=c.find(z=>z.code===k);if(x&&!x.unclassified)L.push(x.name+' (موازي - الحاصل): '+range(x.rate,x.rate_hi,2))}
  L.push('المصادر: bazaar.sd و elhasel.com. جنيه سوداني. للاطلاع فقط.','https://ahmedsayed-sd-prices.github.io/sudan-prices/');return L.join('\n')}
 $('#cp').onclick=async()=>{if(!data)return;const b=$('#cp');try{await navigator.clipboard.writeText(shareText());b.textContent='تم النسخ'}catch{b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ نص',2000)};
@@ -472,7 +473,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.18.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.18.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
