@@ -135,12 +135,21 @@ function fxSection(){
   h+=`<div class="note">${esc(bk.note||'')}${(bk.seen&&bk.seen>bk.count)?' نعرض '+bk.count+' من '+bk.seen+' بنكاً نقلهم المصدر.':''}${bk.published_median?' وسيط البنوك كما ينشره الحاصل ('+(bk.published_count||bk.seen)+' بنكاً): <span class="n">'+fmt(bk.published_median)+'</span> ·':''} وسيط البنوك المعروضة أعلاه (${bk.count}): <span class="n">${bk.median?fmt(bk.median):'-'}</span> جنيه.</div>`}
  else if(bank)h+=`<h3>الدولار في البنوك، بنكاً بنكاً</h3><div class="note">لا توجد صفوف حديثة كافية لعرض جدول البنوك وحساب وسيطه الآن. الوسيط المنشور أعلاه من ${link(bank.url,'الحاصل')}، ولا نحسبه من جدول التطبيق.</div>`;
  const ct=data.cities;
- if(ct&&ct.items&&ct.items.length){h+=`<h3>الدولار حسب المدينة <span class="tag m">منقول</span></h3>`;
+ if(ct?.items?.length){h+=`<h3>الدولار حسب المدينة <span class="tag m">منقول</span></h3>`;
+  let dated='', shown=0;
   for(const x of ct.items){
-   const cr=(k,label)=>{if(!x[k])return '';const r=x[k+'_report'],hi=x[k+'_hi'],vals=fmt(x[k],2)+(hi&&hi!==x[k]?' – '+fmt(hi,2):'');return `<div>${label} <span class="n">${vals}</span>${r?.older?' <span class="tag o">آخر سعر معروف</span>':''}${r?` · ${link(r.url,r.source)} · ${esc(r.when)}`:''}</div>`};
-   h+=row('city:'+x.city,'دولار '+x.city+' مدينة نقداً تحويل',`<b>${esc(x.city)}</b><div class="meta">${cr('cash','نقداً أو دون تحديد')}${cr('transfer','بالتحويل (بنكك)')}المصدر: ${link(ct.url,'elhasel.com')} · جُلب: ${when(ct.fetched_at)}</div>`,fmt(x.cash||x.transfer,2));
+   const parts=[['cash','نقداً أو دون تحديد'],['transfer','بالتحويل (بنكك)']].flatMap(([k,label])=>{
+    const r=x[k+'_report'];if(!x[k]||!r?.when||!r?.url)return [];
+    const hi=x[k+'_hi'],val=fmt(x[k],2)+(hi&&hi!==x[k]?' – '+fmt(hi,2):'');
+    return [{old:Boolean(r.older),val,html:`<div>${label} <span class="n">${val}</span> · ${link(r.url,r.source)} · ${esc(r.when)}</div>`}];
+   });
+   const current=parts.filter(q=>!q.old), older=parts.filter(q=>q.old);
+   if(current.length){shown++;h+=row('city:'+x.city,'دولار '+x.city+' مدينة نقداً تحويل',`<b>${esc(x.city)}</b><div class="meta">${current.map(q=>q.html).join('')}</div>`,current[0].val);}
+   if(older.length)dated+=`<div class="rep"><b>${esc(x.city)}</b>${older.map(q=>q.html).join('')}</div>`;
   }
-  h+=`<div class="note">المدن التي ذكرتها المصادر بالاسم فقط. النقد شحيح في بعض المناطق فيرتفع سعر التحويل.</div>`}
+  if(!shown)h+=`<div class="meta">لا توجد قراءة حديثة موثّقة للمدن.</div>`;
+  if(dated)h+=`<details class="note"><summary>آخر الأسعار المعروفة حسب المدينة (مؤرّخة)</summary>${dated}</details>`;
+ }
  const all=(d.history||[]);const lim=hRange==='7d'?Date.now()-7*864e5:0;
  h+=`<h3>تاريخ سعر الدولار الموازي <span class="tag m">من تسجيلنا</span></h3><div class="sel"><select id="hr-s"><option value="7d" ${hRange==='7d'?'selected':''}>آخر 7 أيام</option><option value="all" ${hRange==='all'?'selected':''}>كل المسجل</option></select></div>`;
  let any=false;
@@ -463,7 +472,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.18.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.18.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
