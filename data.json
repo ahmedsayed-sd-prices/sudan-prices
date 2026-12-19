@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "12 ديسمبر"
  },
- "generated_at": "2026-12-19T19:00:31.727Z",
+ "generated_at": "2026-12-19T21:45:28.043Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12887.44,
-   "buy": 12836,
-   "fetched_at": "2026-12-19T19:00:31.727Z",
-   "note": "رصدهم 2026-12-19 18:55 UTC · يتحدث كل ساعة"
+   "sell": 12884.93,
+   "buy": 12833.53,
+   "fetched_at": "2026-12-19T21:45:28.043Z",
+   "note": "رصدهم 2026-12-19 21:41 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": 13000,
    "buy": 12700,
    "buy_hi": null,
-   "fetched_at": "2026-12-19T19:00:31.727Z",
-   "note": "آخر سعر عندهم قبل 18 ساعة",
+   "fetched_at": "2026-12-19T21:45:28.043Z",
+   "note": "آخر سعر عندهم قبل 20 ساعة",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -182,7 +182,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-19T19:00:31.727Z",
+  "fetched_at": "2026-12-19T21:45:28.043Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5780,7 +5780,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T19:00:31.727Z",
+  "fetched_at": "2026-12-19T21:45:28.043Z",
   "items": [
    {
     "name": "البنزين",
@@ -5812,7 +5812,7 @@
      },
      {
       "context": "السعر المعلن للجالون",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "راديو دبنقا",
@@ -5848,7 +5848,7 @@
      },
      {
       "context": "السعر المعلن الدبة، للجالون",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "راديو دبنقا",
@@ -5860,7 +5860,7 @@
      },
      {
       "context": "السعر المعلن الدبة، للتر",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "راديو دبنقا",
@@ -5872,7 +5872,7 @@
      },
      {
       "context": "السعر المعلن بربر، الوحدة غير مذكورة في المصدر",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "راديو دبنقا",
@@ -5884,7 +5884,7 @@
      },
      {
       "context": "السعر المعلن كسلا، للتر",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "راديو دبنقا",
@@ -5896,7 +5896,7 @@
      },
      {
       "context": "السعر المعلن كسلا، للجالون",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "راديو دبنقا",
@@ -7468,13 +7468,13 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T19:00:31.727Z",
+  "fetched_at": "2026-12-19T21:45:28.043Z",
   "items": []
  },
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T19:00:31.727Z",
+  "fetched_at": "2026-12-19T21:45:28.043Z",
   "items": [
    {
     "item": "sorghum",
@@ -7741,7 +7741,7 @@
     "item": "millet",
     "name": "الدخن",
     "markets": 6,
-    "ago": "قبل 13 يوماً",
+    "ago": "قبل 14 يوماً",
     "groups": [
      {
       "unitName": "للجوال",
@@ -9604,10 +9604,19 @@
    "etcurrency": 12887.98,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-19T21:45:28.043Z",
+   "bazaar": 12823,
+   "bazaar_read_at": "2026-12-19T18:58:00.000Z",
+   "elhasel": null,
+   "etcurrency": 12884.93,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-19T19:00:31.727Z",
+  "fetched_at": "2026-12-19T21:45:28.043Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
