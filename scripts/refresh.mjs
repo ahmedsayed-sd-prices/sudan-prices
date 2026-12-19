@@ -19,12 +19,12 @@ const arWhen = (w) => { const m = String(w).match(/(\d{1,2})\s+(\S+)\s+في\s+(\
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12819, buy: null, read_at: '2026-12-18T18:19:00.000Z', page: 'مباشر · السوق الموازي', egp: 228.0, egp_change: '▲ +1.0 (+0.44٪)', chg24: '▲ +54 (+0.42%)', range24: 'من 12,765 إلى 12,819',
+const BAZAAR = { sell: 12838, buy: null, read_at: '2026-12-19T05:18:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: '▲ +1.0 (+0.44٪)', egp_range24: 'من 228.0 إلى 229.0', chg24: '▲ +18 (+0.14%)', range24: 'من 12,820 إلى 12,838',
  daily: [
+  { d: '2026-12-19', v: 12838, c: '+0.1%', o: 1 },
   { d: '2026-12-18', v: 12819, c: '−0.1%', o: 1 },
   { d: '2026-12-17', v: 12762, c: '0.0%', o: 1 },
   { d: '2026-12-16', v: 12800, c: '+1.1%', o: 1 },  { d: '2026-12-15', v: 12666, c: '+2.2%', o: 1 },  { d: '2026-12-14', v: 12470, c: '+1.3%', o: 1 }, { d: '2026-12-13', v: 12350, c: '+0.4%', o: 1 }, { d: '2026-12-12', v: 12281, c: '-0.8%', o: 1 }, { d: '2026-12-11', v: 12371, c: '0.0%', o: 1 }, { d: '2026-12-10', v: 12381, c: '+0.3%', o: 1 }, { d: '2026-12-09', v: 12364, c: '+1.4%', o: 1 }, { d: '2026-12-08', v: 12206, c: '+0.9%', o: 1 }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
-  { d: '2026-12-05', v: 12074, c: '-0.6%' },
  
 ] };
 try {
@@ -32,7 +32,7 @@ try {
   p0.push({ id: 'bazaar', name: 'بازار (السوق الموازي)', url: 'https://bazaar.sd/exchange-rate', sell: BAZAAR.sell, buy: BAZAAR.buy, fetched_at: BAZAAR.read_at, note: 'وقت قراءة المصدر أدناه · الصفحة تقول: ' + BAZAAR.page, pub_chg: BAZAAR.chg24, pub_range: BAZAAR.range24 });
   data.parallel = p0;
   data.bazaar_daily = { source: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate', read_at: BAZAAR.read_at, label: 'آخر 14 يوم', rows: BAZAAR.daily };
-  data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
+  data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, range24: BAZAAR.egp_range24, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
   data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at }];
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
 
@@ -254,14 +254,20 @@ try {
   const cleanG = t => strip(t).replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
   const html = await get('https://elhasel.com/prices');
   const g = html.match(/<section[^>]*id="p-gold"[\s\S]*?<\/section>/)?.[0];
-  if (!g) throw new Error('gold section missing');
-  const nm = g.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1];
-  const unit = g.match(/pcard__code">([^<]+)</)?.[1];
-  const fig = g.match(/pcard__fig">([\d,]+)/)?.[1];
-  const src = g.match(/<li><a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>\s*<span class="preports__nums">([\s\S]*?)<\/span>\s*<span class="preports__when">([\s\S]*?)<\/span>/);
-  if (!fig || !src) throw new Error('gold pattern');
-  data.gold_local = { name: cleanG(nm || 'الذهب'), unit: unit ? cleanG(unit) : '', sell: num(fig), report: { source: cleanG(src[2]), url: src[1].replace(/&amp;/g, '&'), price_text: cleanG(src[3]), date_text: cleanG(src[4]) }, page: 'https://elhasel.com/prices', fetched_at: now };
-} catch (e) { data.gold_local = old.gold_local || null; data.errors.push('gold: ' + e.message); }
+  if (!g) {
+    if (!html.includes('id="p-goods"') || !html.includes('id="p-banks"')) throw new Error('prices page incomplete');
+    data.gold_local = old.gold_local || null;
+    data.gold_local_status = 'not_listed';
+  } else {
+    const nm = g.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1];
+    const unit = g.match(/pcard__code">([^<]+)</)?.[1];
+    const fig = g.match(/pcard__fig">([\d,]+)/)?.[1];
+    const src = g.match(/<li><a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>\s*<span class="preports__nums">([\s\S]*?)<\/span>\s*<span class="preports__when">([\s\S]*?)<\/span>/);
+    if (!fig || !src) throw new Error('gold pattern');
+    data.gold_local = { name: cleanG(nm || 'الذهب'), unit: unit ? cleanG(unit) : '', sell: num(fig), report: { source: cleanG(src[2]), url: src[1].replace(/&amp;/g, '&'), price_text: cleanG(src[3]), date_text: cleanG(src[4]) }, page: 'https://elhasel.com/prices', fetched_at: now };
+    data.gold_local_status = 'listed';
+  }
+} catch (e) { data.gold_local = old.gold_local || null; data.gold_local_status = 'unverified'; data.errors.push('gold: ' + e.message); }
 
 // Per-city dollar: the map has no markers when a city has only an old reading.
 // Use the source's named city records, the separate cash/transfer series and the actual report date.
