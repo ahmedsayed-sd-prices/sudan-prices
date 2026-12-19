@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "12 ديسمبر"
  },
- "generated_at": "2026-12-19T07:06:23.281Z",
+ "generated_at": "2026-12-19T09:50:45.257Z",
  "errors": [],
  "parallel": [
   {
@@ -23,38 +23,30 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12896.9,
-   "buy": 12840.3,
-   "fetched_at": "2026-12-19T07:06:23.281Z",
-   "note": "رصدهم 2026-12-19 07:05 UTC · يتحدث كل ساعة"
+   "sell": 12925,
+   "buy": 12856,
+   "fetched_at": "2026-12-19T09:50:45.257Z",
+   "note": "رصدهم 2026-12-19 09:46 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 12700,
-   "sell_hi": 13000,
+   "sell": 13000,
+   "sell_hi": null,
    "buy": 12700,
    "buy_hi": null,
-   "fetched_at": "2026-12-19T07:06:23.281Z",
-   "note": "آخر سعر عندهم قبل 15 ساعة",
-   "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
+   "fetched_at": "2026-12-19T09:50:45.257Z",
+   "note": "آخر سعر عندهم قبل 10 ساعات",
+   "range_note": "",
    "reports": [
     {
      "source": "almashhad.com",
-     "url": "https://www.almashhad.com/article/174515324408726-economy/113195536780680-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D9%85%D8%AE%D8%A7%D9%88%D9%81-%D9%85%D9%86-%D9%85%D9%88%D8%AC%D8%A9-%D8%BA%D9%84%D8%A7%D8%A1-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/",
-     "when": "18 ديسمبر في 4:11 ص",
+     "url": "https://www.almashhad.com/article/174515324408726-economy/355424116400512-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D8%AA%D8%AA%D8%B1%D9%82%D8%A8-%D8%A3%D8%B3%D8%A8%D9%88%D8%B9%D8%A7-%D8%B5%D8%B9%D8%A8%D8%A7/",
+     "when": "19 ديسمبر في 1:51 ص",
      "buy": 12700,
      "sell": 13000,
      "cashThreshold": false
-    },
-    {
-     "source": "راديو دبنقا",
-     "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d8%b3%d8%aa%d9%85%d8%b1%d8%a7%d8%b1-%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d9%82%d9%8a%d9%85%d8%a9-%d8%a7%d9%84%d8%ac%d9%86%d9%8a%d9%87-%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a-%d9%85",
-     "when": "17 ديسمبر في 10:20 ص",
-     "buy": null,
-     "sell": 12700,
-     "cashThreshold": true
     }
    ]
   }
@@ -76,7 +68,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T07:06:23.281Z"
+   "fetched_at": "2026-12-19T09:50:45.257Z"
   },
   {
    "code": "AED",
@@ -85,7 +77,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T07:06:23.281Z"
+   "fetched_at": "2026-12-19T09:50:45.257Z"
   },
   {
    "code": "EGP",
@@ -94,7 +86,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T07:06:23.281Z"
+   "fetched_at": "2026-12-19T09:50:45.257Z"
   },
   {
    "code": "EUR",
@@ -103,7 +95,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T07:06:23.281Z"
+   "fetched_at": "2026-12-19T09:50:45.257Z"
   },
   {
    "code": "QAR",
@@ -112,7 +104,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T07:06:23.281Z"
+   "fetched_at": "2026-12-19T09:50:45.257Z"
   },
   {
    "code": "KWD",
@@ -121,7 +113,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T07:06:23.281Z"
+   "fetched_at": "2026-12-19T09:50:45.257Z"
   },
   {
    "code": "OMR",
@@ -130,7 +122,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T07:06:23.281Z"
+   "fetched_at": "2026-12-19T09:50:45.257Z"
   }
  ],
  "goods": {
@@ -139,7 +131,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-19T07:06:23.281Z",
+  "fetched_at": "2026-12-19T09:50:45.257Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5706,10 +5698,63 @@
    "fetched_at": "2026-12-19T05:18:00.000Z"
   }
  ],
+ "banks": {
+  "count": 5,
+  "seen": 11,
+  "dropped": 6,
+  "median": 4533.75,
+  "published_median": null,
+  "published_count": null,
+  "items": [
+   {
+    "name": "بنك الخرطوم",
+    "rate": 4886.38,
+    "buy": 4850,
+    "src": "ratesudan.com",
+    "when": "18 ديسمبر",
+    "words": "آخر سعر للدولار سُجّل في بنك الخرطوم هو 4,886.38 جنيه للبيع و4,850 جنيه للشراء نقداً بتاريخ 18 ديسمبر 2026"
+   },
+   {
+    "name": "بنك أم درمان الوطني",
+    "rate": 4533.75,
+    "buy": 4500,
+    "src": "ratesudan.com",
+    "when": "18 ديسمبر",
+    "words": "آخر سعر للدولار سُجّل في بنك أمدرمان الوطني هو 4,533.75 جنيه للبيع و4,500 جنيه للشراء نقداً بتاريخ 18 ديسمبر 2026"
+   },
+   {
+    "name": "بنك العمال الوطني",
+    "rate": 4533.75,
+    "buy": 4500,
+    "src": "ratesudan.com",
+    "when": "18 ديسمبر",
+    "words": "آخر سعر للدولار سُجّل في بنك العمال الوطني هو 4,533.75 جنيه للبيع و4,500 جنيه للشراء نقداً بتاريخ 18 ديسمبر 2026"
+   },
+   {
+    "name": "بنك الجزيرة السوداني الأردني",
+    "rate": 4533.75,
+    "buy": 4500,
+    "src": "ratesudan.com",
+    "when": "18 ديسمبر",
+    "words": "آخر سعر للدولار سُجّل في بنك الجزيرة السوداني الأردني هو 4,533.75 جنيه للبيع و4,500 جنيه للشراء نقداً بتاريخ 18 ديسمبر 2026"
+   },
+   {
+    "name": "بنك البركة",
+    "rate": 4447.1,
+    "buy": 4414,
+    "src": "ratesudan.com",
+    "when": "18 ديسمبر",
+    "words": "آخر سعر للدولار سُجّل في بنك البركة هو 4,447.1 جنيه للبيع و4,414 جنيه للشراء نقداً بتاريخ 18 ديسمبر 2026"
+   }
+  ],
+  "url": "https://elhasel.com/prices",
+  "note": "آخر ما نقلته الصحف عن كل بنك، وكل رقم معه مصدره ويومه. لا نعرض بنكاً نقله أقدم من يوم، ولا رقماً يبعد عن وسيط البنوك بأكثر من 15٪ لأن المصدر لا يفسّره.",
+  "fetched_at": "2026-12-19T09:50:45.257Z"
+ },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T07:06:23.281Z",
+  "fetched_at": "2026-12-19T09:50:45.257Z",
   "items": [
    {
     "name": "البنزين",
@@ -7397,28 +7442,13 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T07:06:23.281Z",
-  "items": [
-   {
-    "city": "الخرطوم",
-    "cash": 12380,
-    "cash_hi": 12380,
-    "cash_report": {
-     "source": "أخبار السودان",
-     "url": "https://www.sudanakhbar.com/1888133",
-     "when": "12 ديسمبر في 11:15 ص",
-     "older": true
-    },
-    "transfer": null,
-    "transfer_hi": null,
-    "transfer_report": null
-   }
-  ]
+  "fetched_at": "2026-12-19T09:50:45.257Z",
+  "items": []
  },
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T07:06:23.281Z",
+  "fetched_at": "2026-12-19T09:50:45.257Z",
   "items": [
    {
     "item": "sorghum",
@@ -9508,10 +9538,18 @@
    "etcurrency": 12896.9,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-19T09:50:45.257Z",
+   "bazaar": 12838,
+   "elhasel": 13000,
+   "etcurrency": 12925,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-19T07:06:23.281Z",
+  "fetched_at": "2026-12-19T09:50:45.257Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
