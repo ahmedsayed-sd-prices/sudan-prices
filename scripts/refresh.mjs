@@ -19,9 +19,9 @@ const arWhen = (w) => { const m = String(w).match(/(\d{1,2})\s+(\S+)\s+في\s+(\
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12838, buy: null, read_at: '2026-12-19T05:18:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: '▲ +1.0 (+0.44٪)', egp_range24: 'من 228.0 إلى 229.0', chg24: '▲ +18 (+0.14%)', range24: 'من 12,820 إلى 12,838',
+const BAZAAR = { sell: 12815, buy: null, read_at: '2026-12-19T11:11:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▼ −34 (−0.26%)', range24: 'من 12,849 إلى 12,815',
  daily: [
-  { d: '2026-12-19', v: 12838, c: '+0.1%', o: 1 },
+  { d: '2026-12-19', v: 12815, c: '−0.1%', o: 1 },
   { d: '2026-12-18', v: 12819, c: '−0.1%', o: 1 },
   { d: '2026-12-17', v: 12762, c: '0.0%', o: 1 },
   { d: '2026-12-16', v: 12800, c: '+1.1%', o: 1 },  { d: '2026-12-15', v: 12666, c: '+2.2%', o: 1 },  { d: '2026-12-14', v: 12470, c: '+1.3%', o: 1 }, { d: '2026-12-13', v: 12350, c: '+0.4%', o: 1 }, { d: '2026-12-12', v: 12281, c: '-0.8%', o: 1 }, { d: '2026-12-11', v: 12371, c: '0.0%', o: 1 }, { d: '2026-12-10', v: 12381, c: '+0.3%', o: 1 }, { d: '2026-12-09', v: 12364, c: '+1.4%', o: 1 }, { d: '2026-12-08', v: 12206, c: '+0.9%', o: 1 }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
@@ -54,6 +54,10 @@ try {
   const sellM = t.match(/السوق الموازي \(الأسود\) · سعر البيع ([\d,]+)(?:[\s,]*–\s*([\d,]+))?/), buyM = t.match(/سعر الشراء ([\d,]+)(?:\s*–\s*([\d,]+))?/);
   const sell = sellM && { lo: sellM[1], hi: sellM[2] }, buy = buyM && { lo: buyM[1], hi: buyM[2] };
   const off = t.match(/السعر الرسمي · البنك المركزي كما نُقل ([\d,]+)/), medM = t.match(/وسيط (\d+) بنكاً? ([\d,]+) فرق/);
+  const modernBanks = raw.includes('bankfx__filters');
+  const sourcePopulation = modernBanks && t.match(/الكل (\d+) نشرات البنوك (\d+) للمقارنة (\d+)/);
+  const noSourceMedian = modernBanks && /لا يتوفر وسيط موثوق|لا تتوفر أسعار كافية لحساب الوسيط/.test(t);
+  if (noSourceMedian && sourcePopulation) data.bank_coverage = { listed: num(sourcePopulation[1]), bulletins: num(sourcePopulation[2]), eligible: num(sourcePopulation[3]), url: 'https://elhasel.com/prices' };
   const smallM = t.match(/في البنوك · وسيط (بنك واحد|بنكين|بنكَين|[12] بنوك?|[12] بنكاً?) ([\d,]+) فرق/);
   if (smallM) data.bank_source_sample={count:/بنك واحد|^1/.test(smallM[1])?1:2,rate:num(smallM[2]),url:'https://elhasel.com/prices',reports:[]};
   const bankak = t.match(/الموازي بالتحويل \(بنكك\) ([\d,]+)/);
@@ -65,9 +69,10 @@ try {
    range_note: sell.hi ? ('النطاق كما نشره الحاصل' + (loIsMedicine ? '، والرقم الأدنى 9,500 يطابق رقماً ورد في تقرير عن سعر دولار الدواء لا في سعر السوق' : '') + '. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.') : '' });
   data.parallel = p;
   const o = [];
-  if (medM && Number(medM[1])>=3 && !smallM) o.push({ id: 'banks-median', name: 'وسيط أسعار ' + medM[1] + ' بنكاً (كما نقله الحاصل)', url: 'https://elhasel.com/prices', rate: num(medM[2]), fetched_at: now });
+  if (medM && Number(medM[1])>=3 && !smallM && !noSourceMedian) o.push({ id: 'banks-median', name: 'وسيط أسعار ' + medM[1] + ' بنكاً (كما نقله الحاصل)', url: 'https://elhasel.com/prices', rate: num(medM[2]), fetched_at: now });
   if (bankak) o.push({ id: 'bankak-transfer', name: 'الموازي بالتحويل عبر بنكك (كما نقله الحاصل)', url: 'https://elhasel.com/prices', rate: num(bankak[1]), fetched_at: now });
-  if (o.length) data.official = o;
+  data.official = o;
+  data.transfer_reference = bankak ? null : (old.official || []).find(x => x.id === 'bankak-transfer') || old.transfer_reference || null;
   const names = { 'الريال السعودي': 'SAR', 'الدرهم الإماراتي': 'AED', 'الجنيه المصري': 'EGP', 'اليورو': 'EUR', 'الريال القطري': 'QAR', 'الدينار الكويتي': 'KWD', 'الريال العماني': 'OMR', 'الدينار الليبي': 'LYD' };
   const head = t.slice(t.indexOf('الدولار'), t.indexOf('سعر الدولار اليوم في السودان السوق'));
   const cross = [];
@@ -114,8 +119,11 @@ try {
       const reps=JSON.parse(usdRaw[1]);
       const sells=[currentUsd.sell,currentUsd.sell_hi].filter(Number.isFinite), buys=[currentUsd.buy,currentUsd.buy_hi].filter(Number.isFinite);
       currentUsd.reports=reps.filter(r=>r.inFigure&&(sells.includes(r.sell)||buys.includes(r.buy))&&r.source&&r.when&&/^https?:\/\//.test(r.url)).map(({source,url,when,buy,sell,words})=>{
-        const threshold=String(words||'').match(/تجاوز حاجز\s*([\d,]+)\s+جنيه سوداني نقد/);
-        return {source,url,when,buy:buys.includes(buy)?buy:null,sell:sells.includes(sell)?sell:null,cashThreshold:!!(threshold&&num(threshold[1])===sell&&sells.includes(sell))};
+        const text=String(words||'');
+        const m=text.match(/تجاوز(?:\s+(?:حاجز|سعر الدولار))*\s+([\d,]+)(\s+ألف)?\s+جنيه/);
+        const threshold=Boolean(m&&num(m[1])*(m[2]?1000:1)===sell&&sells.includes(sell));
+        const cashThreshold=threshold&&/جنيه(?: سوداني)? نقد/.test(text);
+        return {source,url,when,buy:buys.includes(buy)?buy:null,sell:sells.includes(sell)?sell:null,threshold,cashThreshold};
       });
     } catch(e) {}
   }
@@ -141,7 +149,8 @@ try {
     }
   }
   const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-  if (banksRaw) {
+  data.banks = null;
+  if (banksRaw && !modernBanks) {
     let arr = []; try { arr = JSON.parse(banksRaw); } catch (e) { arr = []; }
     if(data.bank_source_sample && arr.length===data.bank_source_sample.count){
       data.bank_source_sample.reports=arr.flatMap(b=>(b.reports||[]).filter(x=>x.inFigure&&x.when).map(x=>({bank:b.bank,when:x.when,source:x.source,url:x.url})));
@@ -323,7 +332,7 @@ try {
   const bz = data.parallel.find((x) => x.id === 'bazaar'), eh = data.parallel.find((x) => x.id === 'elhasel');
   const et = data.parallel.find((x) => x.id === 'etcurrency');
   const bm = data.official.find((x) => x.id === 'banks-median');
-  const pt = { t: now, bazaar: bz ? bz.sell : null, elhasel: eh && !eh.sell_hi && eh.fetched_at === now ? eh.sell : null, etcurrency: et && et.fetched_at === now ? et.sell : null, official: null, banks: bm && bm.fetched_at === now ? bm.rate : null };
+  const pt = { t: now, bazaar: bz ? bz.sell : null, elhasel: eh && !eh.sell_hi && !eh.reports?.some(r=>r.threshold||r.cashThreshold) && eh.fetched_at === now ? eh.sell : null, etcurrency: et && et.fetched_at === now ? et.sell : null, official: null, banks: bm && bm.fetched_at === now ? bm.rate : null };
   const last = h[h.length - 1];
   if (pt.bazaar || pt.elhasel || pt.etcurrency) { if (!last || Date.parse(now) - Date.parse(last.t) > 20 * 60 * 1000) h.push(pt); }
   data.history = h.slice(-700);
