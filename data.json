@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "12 ديسمبر"
  },
- "generated_at": "2026-12-19T05:21:05.591Z",
+ "generated_at": "2026-12-19T07:06:23.281Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12970,
-   "buy": 12842.5,
-   "fetched_at": "2026-12-19T05:21:05.591Z",
-   "note": "رصدهم 2026-12-19 05:16 UTC · يتحدث كل ساعة"
+   "sell": 12896.9,
+   "buy": 12840.3,
+   "fetched_at": "2026-12-19T07:06:23.281Z",
+   "note": "رصدهم 2026-12-19 07:05 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": 13000,
    "buy": 12700,
    "buy_hi": null,
-   "fetched_at": "2026-12-19T05:21:05.591Z",
-   "note": "آخر سعر عندهم قبل 14 ساعة",
+   "fetched_at": "2026-12-19T07:06:23.281Z",
+   "note": "آخر سعر عندهم قبل 15 ساعة",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -65,7 +65,7 @@
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 12800,
-   "fetched_at": "2026-12-19T05:21:05.591Z"
+   "fetched_at": "2026-12-19T07:06:23.281Z"
   }
  ],
  "cross": [
@@ -76,7 +76,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T05:21:05.591Z"
+   "fetched_at": "2026-12-19T07:06:23.281Z"
   },
   {
    "code": "AED",
@@ -85,7 +85,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T05:21:05.591Z"
+   "fetched_at": "2026-12-19T07:06:23.281Z"
   },
   {
    "code": "EGP",
@@ -94,7 +94,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T05:21:05.591Z"
+   "fetched_at": "2026-12-19T07:06:23.281Z"
   },
   {
    "code": "EUR",
@@ -103,7 +103,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T05:21:05.591Z"
+   "fetched_at": "2026-12-19T07:06:23.281Z"
   },
   {
    "code": "QAR",
@@ -112,7 +112,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T05:21:05.591Z"
+   "fetched_at": "2026-12-19T07:06:23.281Z"
   },
   {
    "code": "KWD",
@@ -121,7 +121,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T05:21:05.591Z"
+   "fetched_at": "2026-12-19T07:06:23.281Z"
   },
   {
    "code": "OMR",
@@ -130,16 +130,7 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T05:21:05.591Z"
-  },
-  {
-   "code": "LYD",
-   "name": "الدينار الليبي",
-   "rate": 1094.31,
-   "rate_hi": null,
-   "range_note": "",
-   "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-19T05:21:05.591Z"
+   "fetched_at": "2026-12-19T07:06:23.281Z"
   }
  ],
  "goods": {
@@ -148,7 +139,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-19T05:21:05.591Z",
+  "fetched_at": "2026-12-19T07:06:23.281Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5715,29 +5706,10 @@
    "fetched_at": "2026-12-19T05:18:00.000Z"
   }
  ],
- "bank_source_sample": {
-  "count": 2,
-  "rate": 7405,
-  "url": "https://elhasel.com/prices",
-  "reports": [
-   {
-    "bank": "بنك فيصل الإسلامي",
-    "when": "12 ديسمبر في 8:38 ص",
-    "source": "أخبار السودان",
-    "url": "https://www.sudanakhbar.com/1888126"
-   },
-   {
-    "bank": "بنك النيل",
-    "when": "12 ديسمبر في 12:56 م",
-    "source": "خليجيون",
-    "url": "https://www.khaligyoun.com/738120/"
-   }
-  ]
- },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T05:21:05.591Z",
+  "fetched_at": "2026-12-19T07:06:23.281Z",
   "items": [
    {
     "name": "البنزين",
@@ -5776,18 +5748,6 @@
         "url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a",
         "price_text": "بيع 12,520",
         "date_text": "17 ديسمبر في 9:41 م"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن الجزيرة، للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1887839",
-        "price_text": "بيع 16,530",
-        "date_text": "12 ديسمبر في 7:40 ص"
        }
       ]
      },
@@ -5840,18 +5800,6 @@
       ]
      },
      {
-      "context": "السعر المعلن القضارف، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1887839",
-        "price_text": "بيع 17,143",
-        "date_text": "12 ديسمبر في 7:40 ص"
-       }
-      ]
-     },
-     {
       "context": "السعر المعلن بربر، الوحدة غير مذكورة في المصدر",
       "status": "تقرير واحد",
       "reports": [
@@ -5888,6 +5836,32 @@
       ]
      },
      {
+      "context": "السعر المعلن الجزيرة، للتر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887839",
+        "price_text": "بيع 16,530",
+        "date_text": "12 ديسمبر في 7:40 ص"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن القضارف، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887839",
+        "price_text": "بيع 17,143",
+        "date_text": "12 ديسمبر في 7:40 ص"
+       }
+      ],
+      "carried": true
+     },
+     {
       "context": "السعر المعلن كوستي وربك والقطينة والدويم، للتر",
       "status": "آخر سعر معروف",
       "reports": [
@@ -5897,7 +5871,8 @@
         "price_text": "بيع 16,809",
         "date_text": "12 ديسمبر في 7:40 ص"
        }
-      ]
+      ],
+      "carried": true
      },
      {
       "context": "السعر المعلن القضارف، للتر",
@@ -6487,204 +6462,6 @@
     ]
    },
    {
-    "name": "الجازولين",
-    "category": "وقود وغاز",
-    "groups": [
-     {
-      "context": "السعر المعلن للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1887839",
-        "price_text": "بيع 75,287.5",
-        "date_text": "12 ديسمبر في 7:40 ص"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن الجزيرة، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1887839",
-        "price_text": "بيع 16,490",
-        "date_text": "12 ديسمبر في 7:40 ص"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن كسلا، للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1887839",
-        "price_text": "بيع 16,717",
-        "date_text": "12 ديسمبر في 7:40 ص"
-       }
-      ]
-     },
-     {
-      "context": "السعر المعلن القضارف، للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/182083/",
-        "price_text": "بيع 17,233",
-        "date_text": "11 ديسمبر في 9:37 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن القضارف، للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/182083/",
-        "price_text": "بيع 77,548.5",
-        "date_text": "11 ديسمبر في 9:37 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "راديو دبنقا",
-        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
-        "price_text": "بيع 17,233",
-        "date_text": "11 ديسمبر في 4:48 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "راديو دبنقا",
-        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
-        "price_text": "بيع 16,490",
-        "date_text": "11 ديسمبر في 4:48 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن النيل الأبيض، للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
-        "price_text": "بيع 75,287.5",
-        "date_text": "11 ديسمبر في 5:14 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن كسلا، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
-        "price_text": "بيع 16,717",
-        "date_text": "11 ديسمبر في 5:14 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن كوستي، الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "السودان اليوم",
-        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
-        "price_text": "بيع 16,490",
-        "date_text": "11 ديسمبر في 5:14 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن الجزيرة، للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1887168",
-        "price_text": "بيع 16,490",
-        "date_text": "10 ديسمبر في 2:02 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "السعر المعلن لـ 4.5",
-      "status": "تقرير واحد",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181987/",
-        "price_text": "بيع 74,205",
-        "date_text": "10 ديسمبر في 2:13 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق الخرطوم، للتر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1882061",
-        "price_text": "بيع 14,500",
-        "date_text": "30 نوفمبر في 1:40 ص"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق للجالون",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181167/",
-        "price_text": "بيع 49,000",
-        "date_text": "26 نوفمبر في 6:57 م"
-       }
-      ],
-      "carried": true
-     },
-     {
-      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "المشهد السوداني",
-        "url": "https://almashhadalsudani.com/economic-news/181167/",
-        "price_text": "100,000 – 150,000",
-        "date_text": "26 نوفمبر في 6:57 م"
-       }
-      ],
-      "carried": true
-     }
-    ]
-   },
-   {
     "name": "غاز الطبخ",
     "category": "وقود وغاز",
     "groups": [
@@ -6715,18 +6492,6 @@
       ]
      },
      {
-      "context": "السعر المعلن كسلا، للأسطوانة",
-      "status": "آخر سعر معروف",
-      "reports": [
-       {
-        "source": "أخبار السودان",
-        "url": "https://www.sudanakhbar.com/1887839",
-        "price_text": "بيع 263,500",
-        "date_text": "12 ديسمبر في 7:40 ص"
-       }
-      ]
-     },
-     {
       "context": "سعر السوق للأسطوانة",
       "status": "تقرير واحد",
       "reports": [
@@ -6737,6 +6502,19 @@
         "date_text": "18 ديسمبر في 5:47 م"
        }
       ]
+     },
+     {
+      "context": "السعر المعلن كسلا، للأسطوانة",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887839",
+        "price_text": "بيع 263,500",
+        "date_text": "12 ديسمبر في 7:40 ص"
+       }
+      ],
+      "carried": true
      },
      {
       "context": "السعر المعلن للأسطوانة",
@@ -6934,6 +6712,208 @@
       "carried": true
      }
     ]
+   },
+   {
+    "name": "الجازولين",
+    "category": "وقود وغاز",
+    "groups": [
+     {
+      "context": "السعر المعلن للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887839",
+        "price_text": "بيع 75,287.5",
+        "date_text": "12 ديسمبر في 7:40 ص"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن الجزيرة، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887839",
+        "price_text": "بيع 16,490",
+        "date_text": "12 ديسمبر في 7:40 ص"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن كسلا، للتر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887839",
+        "price_text": "بيع 16,717",
+        "date_text": "12 ديسمبر في 7:40 ص"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن القضارف، للتر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/182083/",
+        "price_text": "بيع 17,233",
+        "date_text": "11 ديسمبر في 9:37 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن القضارف، للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/182083/",
+        "price_text": "بيع 77,548.5",
+        "date_text": "11 ديسمبر في 9:37 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن للتر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
+        "price_text": "بيع 17,233",
+        "date_text": "11 ديسمبر في 4:48 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "راديو دبنقا",
+        "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%88%d8%ac%d8%a9-%d8%b2%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d9%82%d9%88%d8%af-%d9%88%d8%a7%d9%84%d8%ba",
+        "price_text": "بيع 16,490",
+        "date_text": "11 ديسمبر في 4:48 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن النيل الأبيض، للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
+        "price_text": "بيع 75,287.5",
+        "date_text": "11 ديسمبر في 5:14 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن كسلا، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
+        "price_text": "بيع 16,717",
+        "date_text": "11 ديسمبر في 5:14 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن كوستي، الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "السودان اليوم",
+        "url": "https://alsudantoday.com/sudan-news/sudan-now-news/576308",
+        "price_text": "بيع 16,490",
+        "date_text": "11 ديسمبر في 5:14 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن الجزيرة، للتر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1887168",
+        "price_text": "بيع 16,490",
+        "date_text": "10 ديسمبر في 2:02 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "السعر المعلن لـ 4.5",
+      "status": "تقرير واحد",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181987/",
+        "price_text": "بيع 74,205",
+        "date_text": "10 ديسمبر في 2:13 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق الخرطوم، للتر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "أخبار السودان",
+        "url": "https://www.sudanakhbar.com/1882061",
+        "price_text": "بيع 14,500",
+        "date_text": "30 نوفمبر في 1:40 ص"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق للجالون",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181167/",
+        "price_text": "بيع 49,000",
+        "date_text": "26 نوفمبر في 6:57 م"
+       }
+      ],
+      "carried": true
+     },
+     {
+      "context": "سعر السوق الوحدة غير مذكورة في المصدر",
+      "status": "آخر سعر معروف",
+      "reports": [
+       {
+        "source": "المشهد السوداني",
+        "url": "https://almashhadalsudani.com/economic-news/181167/",
+        "price_text": "100,000 – 150,000",
+        "date_text": "26 نوفمبر في 6:57 م"
+       }
+      ],
+      "carried": true
+     }
+    ],
+    "carried": true
    },
    {
     "name": "الخبز",
@@ -7417,7 +7397,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T05:21:05.591Z",
+  "fetched_at": "2026-12-19T07:06:23.281Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7438,7 +7418,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T05:21:05.591Z",
+  "fetched_at": "2026-12-19T07:06:23.281Z",
   "items": [
    {
     "item": "sorghum",
@@ -9520,10 +9500,18 @@
    "etcurrency": 12970,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-19T07:06:23.281Z",
+   "bazaar": 12838,
+   "elhasel": null,
+   "etcurrency": 12896.9,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-19T05:21:05.591Z",
+  "fetched_at": "2026-12-19T07:06:23.281Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
