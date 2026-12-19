@@ -94,7 +94,7 @@ function spark(pts,fmtv){ // pts [{l,v}] ascending
 const rates=()=>{const p=data.parallel||[],o=data.official||[];return {par:p,off:null,bank:o.find(x=>x.id==='banks-median')}};
 const alerts0=()=>{let a=store.get('alerts',null);if(a)return a;const o=store.get('alert',null);return o?[{src:'p:'+o.src,dir:o.dir,val:o.val}]:[]};
 let alerts=alerts0(),mkSel=store.get('mk',''),gSort=store.get('gs','cat'),hRange=store.get('hr','7d'),basket=store.get('basket',{}),deferredInstall=null;
-const valOf=src=>{if(!data)return null;const[t,k]=src.split(':');if(t==='p'){const x=(data.parallel||[]).find(z=>z.id===k);return x&&!x.sell_hi&&!x.error?{v:x.sell,n:'الدولار ('+x.name.split(' ')[0]+')'}:null}const x=(data.cross||[]).find(z=>z.code===k);return x&&!x.rate_hi&&!x.unclassified?{v:x.rate,n:x.name}:null};
+const valOf=src=>{if(!data)return null;const[t,k]=src.split(':');if(t==='p'){const x=(data.parallel||[]).find(z=>z.id===k);return x&&usdForCalc(x)?{v:x.sell,n:'الدولار ('+x.name.split(' ')[0]+')'}:null}const x=(data.cross||[]).find(z=>z.code===k);return x&&!x.rate_hi&&!x.unclassified?{v:x.rate,n:x.name}:null};
 const prevOf=key=>{const h=(data.history||[]).filter(e=>e[key]);if(h.length<2)return null;const last=h[h.length-1],tg=Date.now()-20*36e5;let ref=null;for(let i=h.length-2;i>=0;i--){if(new Date(h[i].t)<=tg){ref=h[i];break}}if(!ref)ref=h[0];if(new Date(last.t)-new Date(ref.t)<36e5)return null;return ref};
 const chg=(key,cur)=>{const r=prevOf(key);if(!r)return '';const d=cur-r[key],p=d/r[key]*100;if(Math.abs(p)<0.05)return `<span class="meta">بلا تغيير ${ago(r.t)}</span>`;return `<span class="${d>0?'up':'down'} n">${d>0?'▲ +':'▼ '}${fmt(d)} (${fmt(p,1)}٪)</span> <span class="meta">${ago(r.t)}</span>`};
 const recentParallel=x=>!x.error&&Date.now()-Date.parse(x.fetched_at)<=864e5&&(x.id!=='elhasel'||!(/قبل يوم|قبل أسبوع/.test(x.note||'')));
@@ -102,7 +102,7 @@ function fxSection(){
  const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=d.cross||[];
  let h=`<section data-cat="fx"><h2>العملات</h2><h3>الدولار - السوق الموازي <span class="tag o">غير رسمي</span></h3>`;
  if(!p.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:x.id==='elhasel'?`<span class="tag m">تقارير مؤرّخة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span>${x.id==='elhasel'?'':' · '}`:''}${x.id==='elhasel'?(x.reports?.length?'':'لم يظهر تاريخ تقرير مطابق من المصدر.'):esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}${(x.reports||(x.report?[x.report]:[])).map(r=>`<br>التقرير: ${link(r.url,r.source)} · ${esc(r.when)}${x.sell_hi&&r.buy?` · شراء <span class="n">${fmt(r.buy)}</span>`:''}${x.sell_hi&&r.sell?` · ${r.cashThreshold?'تجاوز نقداً':'بيع'} <span class="n">${fmt(r.sell)}</span>`:''}`).join('')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>${(()=>{const delta=x.sell_hi||x.error||x.id==='elhasel'?'':chg(x.id,x.sell);return delta?`<div class="meta">مقارنة بسجل التطبيق: ${delta}</div>`:''})()}${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span>${x.pub_range?` · ${esc(x.pub_range)}`:''}</div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
+ for(const x of p)h+=row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:x.id==='elhasel'?`<span class="tag m">تقارير مؤرّخة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span>${x.id==='elhasel'?'':' · '}`:''}${x.id==='elhasel'?(x.reports?.length?'':'لم يظهر تاريخ تقرير مطابق من المصدر.'):esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}${(x.reports||(x.report?[x.report]:[])).map(r=>`<br>التقرير: ${link(r.url,r.source)} · ${esc(r.when)}${x.sell_hi&&r.buy?` · شراء <span class="n">${fmt(r.buy)}</span>`:''}${x.sell_hi&&r.sell?` · ${r.cashThreshold?'تجاوز نقداً':r.threshold?'تجاوز هذا الحدّ (ليس سعر بيع):':'بيع'} <span class="n">${fmt(r.sell)}</span>`:''}`).join('')}<br>المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>${(()=>{const delta=x.sell_hi||x.error||x.id==='elhasel'?'':chg(x.id,x.sell);return delta?`<div class="meta">مقارنة بسجل التطبيق: ${delta}</div>`:''})()}${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span>${x.pub_range?` · ${esc(x.pub_range)}`:''}</div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
  const bd=d.bazaar_daily;
  if(bd&&bd.rows&&bd.rows.length){const r0=bd.rows[0],r7=bd.rows[7]||null;
   h+=`<details><summary>سجل بازار اليومي · ${bd.rows.length} يوماً</summary>`;
@@ -110,18 +110,21 @@ function fxSection(){
   h+=`<div class="meta">جدول "آخر 14 يوم" كما ينشره ${link(bd.url,'bazaar.sd')} · قُرئ: ${when(bd.read_at)}. الصفوف المعلّمة «قراءتنا» قرأناها بأنفسنا من الصفحة بوقتها؛ بازار قد يعدّل رقم اليوم لاحقاً فيختلف عن قراءتنا، والباقي كما نشره الموقع.</div>`;
   if(r7){const l0=new Date(r0.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}),l7=new Date(r7.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'});h+=`<div class="meta">محسوب: من ${esc(l7)} (${fmt(r7.v)}) إلى ${esc(l0)} (${fmt(r0.v)}) = ${r0.v-r7.v>0?'+':''}${fmt(r0.v-r7.v)} جنيه (${fmt((r0.v/r7.v-1)*100,1)}٪).</div>`};
   h+=`</details>`}
- if(p.length>1){const fr=p.filter(recentParallel),single=fr.filter(x=>!x.sell_hi);
-  if(single.length>1){const s=single.map(x=>x.sell);h+=`<div class="note">${fr.length<p.length?'استبعدنا الأسعار القديمة أو المتعذّر تحديثها من المقارنة؛ تظل ظاهرة بتاريخها. ':''}${fr.length>single.length?'التقرير المجمّع ينشر نطاقاً لا رقماً واحداً، فاستثنيناه من هذا الحساب. ':''}لا نحسب متوسطاً. الفرق بين المصادر التي تنشر رقماً واحداً: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}}
+ if(p.length>1){const fr=p.filter(recentParallel),single=fr.filter(usdForCalc);
+  if(single.length>1){const s=single.map(x=>x.sell);h+=`<div class="note">${fr.length<p.length?'استبعدنا الأسعار القديمة أو المتعذّر تحديثها من المقارنة؛ تظل ظاهرة بتاريخها. ':''}${fr.length>single.length?'استبعدنا النطاقات والأرقام التي تصف تجاوز حدّ وليست سعر بيع محدداً. ':''}لا نحسب متوسطاً. الفرق بين المصادر التي تنشر رقماً واحداً: <span class="n">${fmt(Math.max(...s)-Math.min(...s))}</span> جنيه.</div>`}}
  h+=`<h3>الدولار: سعر منسوب للبنك المركزي وبيانات البنوك <span class="tag m">منقول</span></h3>`;
  const reported=o.filter(x=>!['bankak-transfer','cbos-quoted'].includes(x.id)), tr=o.find(x=>x.id==='bankak-transfer');
- if(!reported.length)h+=`<div class="meta">لا توجد قراءة مصرفية حديثة موثّقة.</div>`;
+ const coverage=d.bank_coverage;
+ if(coverage)h+=`<div class="meta">لا وسيط مصرفي موثوق: ${link(coverage.url,'الحاصل')} يسرد ${fmt(coverage.listed)} بنكاً، والمؤهّل للمقارنة ${fmt(coverage.eligible)} فقط. لا نحسب وسيطاً من البقية.</div>`;
+ else if(!reported.length)h+=`<div class="meta">لا توجد قراءة مصرفية حديثة موثّقة.</div>`;
  for(const x of reported)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b><div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
  const crf=d.central_reference;
  if(crf)h+=`<details class="note"><summary>مرجع مؤرّخ منسوب للبنك المركزي</summary><div><span class="n">${fmt(crf.rate)}</span> جنيه للدولار في تقرير ${link(crf.url,crf.source)} بتاريخ ${esc(crf.day)}، كما نقله الحاصل. ليس سعراً حالياً ولا إعلاناً مؤكداً من البنك المركزي.</div></details>`;
  const sample=d.bank_source_sample;
  if(sample){const days=[...new Set((sample.reports||[]).map(r=>String(r.when).split(' في ')[0]).filter(Boolean))];h+=`<div class="note">${link(sample.url,'الحاصل')} ينشر وسيط ${sample.count===2?'بنكين فقط':'بنك واحد فقط'}${days.length?' (تقارير '+esc(days.join('، '))+')':''}؛ لا نعرضه كسعر حالي ولا ندخله في المقارنة.</div>`;}
  if(tr)h+=`<h3>الدولار: تحويل بالسوق الموازي <span class="tag m">بنكك</span></h3>`+row('fx:'+tr.id,'دولار موازي تحويل بنكك',`<b>${esc(tr.name)}</b><div class="meta">المصدر: ${link(tr.url,'الحاصل')} · جُلب: ${when(tr.fetched_at)} · غير داخل في مقارنة النقدي.</div>`,fmt(tr.rate));
- const comparable=p.filter(x=>!x.sell_hi&&recentParallel(x));
+ else if(d.transfer_reference){const t=d.transfer_reference;h+=`<details class="note"><summary>آخر قراءة لبنكك (مرجع مؤرّخ)</summary><div><span class="n">${fmt(t.rate)}</span> جنيه للدولار بالتحويل · ${link(t.url,'الحاصل')} · آخر جلب: ${when(t.fetched_at)}. لا يظهر حالياً في المصدر ولا يدخل في المقارنة.</div></details>`;}
+ const comparable=p.filter(usdForCalc);
  if(comparable.length&&(off||bank)){h+=`<div class="cmp"><b>مقارنة أسعار الموازي المفردة ببيانات البنوك <span class="tag c">محسوب</span></b>`;
   for(const x of comparable){if(off)h+=`<div>${esc(x.name)}: الفرق عن السعر المنسوب للبنك المركزي: <span class="n">${fmt(x.sell-off.rate)}</span> جنيه (<span class="n">${fmt((x.sell/off.rate-1)*100,0)}٪</span>)</div>`;
    if(bank)h+=`<div>${esc(x.name)}: أعلى من وسيط البنوك بـ <span class="n">${fmt(x.sell-bank.rate)}</span> جنيه (<span class="n">${fmt((x.sell/bank.rate-1)*100,0)}٪</span>)${bank.rate*4<x.sell?' <span class="tag s">فجوة كبيرة · ليست دليلاً على تغيّر رسمي</span>':''}</div>`}
@@ -160,7 +163,7 @@ function fxSection(){
  if(all.some(e=>e.elhasel))h+=`<div class="meta">سلسلة الحاصل لا تُرسم: أرقامه نطاق لا سعر واحد، فتُعرض في بطاقته بتاريخها بدل رسمها كسعر.</div>`;
  if(!any)h+=`<div class="meta">التسجيل بدأ من تحديثاتنا فقط (كل 3 ساعات تقريباً وقد تتأخر). لا نخترع أرقاماً قديمة. يظهر الرسم بعد قراءتين على الأقل في المدة المختارة.</div>`;
  // alerts
- const opts=[...p.filter(x=>!x.sell_hi&&!x.error).map(x=>`<option value="p:${esc(x.id)}">الدولار (${esc(x.name.split(' ')[0])})</option>`),...c.filter(x=>!x.rate_hi&&!x.unclassified).map(x=>`<option value="c:${esc(x.code)}">${esc(x.name)}</option>`)].join('');
+ const opts=[...p.filter(usdForCalc).map(x=>`<option value="p:${esc(x.id)}">الدولار (${esc(x.name.split(' ')[0])})</option>`),...c.filter(x=>!x.rate_hi&&!x.unclassified).map(x=>`<option value="c:${esc(x.code)}">${esc(x.name)}</option>`)].join('');
  h+=`<h3>تنبيهات الأسعار (${alerts.length}/5)</h3>`;
  alerts.forEach((a,i)=>{const v=valOf(a.src);h+=`<div class="row"><div class="rb">${esc(v?v.n:a.src)} ${a.dir==='above'?'أعلى من':'أقل من'} <span class="n">${fmt(a.val)}</span><div class="meta">${v?'الآن: '+fmt(v.v,2):'غير متوفر الآن'}</div></div><button class="ghost" data-ald="${i}">حذف</button></div>`});
  h+=`<div class="f"><select id="al-s">${opts}</select><select id="al-d"><option value="above">أعلى من</option><option value="below">أقل من</option></select><input id="al-v" type="number" inputmode="decimal" placeholder="الرقم"><button id="al-b">إضافة</button></div><div class="note">التنبيه يظهر عند فتح التطبيق فقط، ويعمل على الأسعار المفردة لا النطاقات. إذا تحوّل سعر إلى نطاق يتوقف تنبيهه حتى يعود سعراً مفرداً.</div>`;
@@ -169,7 +172,7 @@ function fxSection(){
    const y=cx.find(z=>z.code===x.code);if(y)h+=row('cur2:'+x.code,x.name+' '+x.code+' قراءة ثانية '+y.src,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span> <span class="tag c">قراءة ثانية</span> ${fresh(y.fetched_at)}<div class="meta">${link(y.url,y.src)} · جُلب: ${when(y.fetched_at)}${y.code==='EGP'&&d.bazaar_egp?.change?' · تغيّر 24 ساعة عند بازار: '+esc(d.bazaar_egp.change)+(d.bazaar_egp.range24?' · '+esc(d.bazaar_egp.range24):''):''}. قراءة مستقلة، لا نحسب متوسطاً بينهما.</div>`,fmt(y.rate,2))}}
  return h+`</section>`;
 }
-const usdForCalc=x=>!x.sell_hi&&!x.error&&!x.reports?.some(r=>r.cashThreshold)&&recentParallel(x);
+const usdForCalc=x=>!x.sell_hi&&!x.error&&!x.reports?.some(r=>r.threshold||r.cashThreshold)&&recentParallel(x);
 function convSection(){
  const {par:p,off,bank}=rates(),c=data.cross||[];
  const curs=[{code:'USD',name:'الدولار الأمريكي'},...c.map(x=>({code:x.code,name:x.name}))];
@@ -477,7 +480,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.19.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.19.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
