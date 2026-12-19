@@ -83,7 +83,15 @@ const CATORD=['حبوب ودقيق','بقوليات','لحوم','ألبان','ز
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let data=null,gold=null,favs=new Set(store.get('favs',[])),conv=store.get('conv',{amt:100,cur:'USD',dir:'toSDG'}),gcalc=store.get('gcalc',{k:21,g:1}),alertCfg=store.get('alert',null);
 async function loadData(){try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();localStorage.setItem('data',JSON.stringify(data));data._stale=false}catch{const s=localStorage.getItem('data');if(s){data=JSON.parse(s);data._stale=true}else{const r=await fetch('data.json');data=await r.json();data._stale=true}}}
-async function loadGold(){try{const r=await fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();gold={usd:j.price,at:j.updatedAt,fetched:new Date().toISOString(),live:true};localStorage.setItem('gold',JSON.stringify(gold))}catch{const s=localStorage.getItem('gold');gold=s?{...JSON.parse(s),live:false}:null}}
+async function loadGold(){
+ let saved=null;const valid=j=>Number.isFinite(j?.usd)&&j.usd>0&&Number.isFinite(Date.parse(j.at))&&Date.parse(j.at)<=Date.now()+300000;
+ try{const j=JSON.parse(localStorage.getItem('gold'));if(valid(j))saved=j}catch{}
+ gold=saved?{...saved,live:false}:null;
+ try{const r=await fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),n={usd:j.price,at:j.updatedAt,fetched:new Date().toISOString(),live:true};
+ if(!valid(n)||Date.parse(n.at)<Date.parse(saved?.at)||Date.parse(n.at)===Date.parse(saved?.at)&&n.usd!==saved?.usd)return;
+ gold=n;try{localStorage.setItem('gold',JSON.stringify(n))}catch{}
+ }catch{}
+}
 const row=(k,s,left,big)=>`<div class="row" data-k="${esc(k)}" data-s="${esc(s)}"><button class="star" data-k="${esc(k)}" aria-label="مفضلة">${favs.has(k)?'★':'☆'}</button><div class="rb">${left}</div><div class="big n">${big}</div></div>`;
 const fresh=iso=>{const h=(Date.now()-new Date(iso))/36e5;return `<span class="tag ${h>9?'s':'m'}">${ago(iso)}${h>9?' - متأخر':''}</span>`};
 function spark(pts,fmtv){ // pts [{l,v}] ascending
@@ -124,6 +132,9 @@ function fxSection(){
  for(const x of reported)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b><div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
  const crf=d.central_reference;
  if(crf)h+=`<details class="note"><summary>مرجع مؤرّخ منسوب للبنك المركزي</summary><div><span class="n">${fmt(crf.rate)}</span> جنيه للدولار في تقرير ${link(crf.url,crf.source)} بتاريخ ${esc(crf.day)}، كما نقله الحاصل. ليس سعراً حالياً ولا إعلاناً مؤكداً من البنك المركزي.</div></details>`;
+ const one=d.single_bank, bRef=d.single_bank_reference;
+ if(one){const bDate=new Date(one.date+'T12:00:00Z').toLocaleDateString('ar-SD',{timeZone:tz,dateStyle:'long'});h+=row('bank:faisal-bulletin','دولار بنك فيصل الإسلامي',`<b>${esc(one.bank)}</b> <span class="tag m">نشرة بنك واحد</span><div class="meta">شراء <span class="n">${fmt(one.buy,2)}</span> · بيع · ${link(one.url,'نشرة البنك')} · ${esc(bDate)}. ليس وسيطاً ولا يدخل في مقارنة السوق.</div>`,fmt(one.sell,2));}
+ else if(bRef)h+=`<details class="note"><summary>آخر نشرة متحقَّق منها لبنك فيصل (مرجع)</summary><div>${link(bRef.url,bRef.bank)} · ${esc(bRef.date)} · بيع ${fmt(bRef.sell,2)} / شراء ${fmt(bRef.buy,2)}. لا نعاملها كسعر مصرفي حالي.</div></details>`;
  const sample=d.bank_source_sample;
  if(sample){const days=[...new Set((sample.reports||[]).map(r=>String(r.when).split(' في ')[0]).filter(Boolean))];h+=`<div class="note">${link(sample.url,'الحاصل')} ينشر وسيط ${sample.count===2?'بنكين فقط':'بنك واحد فقط'}${days.length?' (تقارير '+esc(days.join('، '))+')':''}؛ لا نعرضه كسعر حالي ولا ندخله في المقارنة.</div>`;}
  if(tr)h+=`<h3>الدولار: تحويل بالسوق الموازي <span class="tag m">بنكك</span></h3>`+row('fx:'+tr.id,'دولار موازي تحويل بنكك',`<b>${esc(tr.name)}</b><div class="meta">المصدر: ${link(tr.url,'الحاصل')} · جُلب: ${when(tr.fetched_at)} · غير داخل في مقارنة النقدي.</div>`,fmt(tr.rate));
@@ -173,7 +184,7 @@ function fxSection(){
  h+=`<div class="f"><select id="al-s">${opts}</select><select id="al-d"><option value="above">أعلى من</option><option value="below">أقل من</option></select><input id="al-v" type="number" inputmode="decimal" placeholder="الرقم"><button id="al-b">إضافة</button></div><div class="note">التنبيه يظهر عند فتح التطبيق فقط، ويعمل على الأسعار المفردة لا النطاقات. إذا تحوّل سعر إلى نطاق يتوقف تنبيهه حتى يعود سعراً مفرداً.</div>`;
  if(c.length){h+=`<h3>العملات الأخرى (سوق موازي)</h3>`;
   for(const x of c){const egp=x.src==='bazaar.sd',r=x.report;
-   h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span>${x.rate_hi?' <span class="tag o">نطاق</span>':''} ${fresh(x.priced_at)}<div class="meta">${egp?link(x.url,x.src)+' · قراءة: '+when(x.priced_at):link(r.url,r.source)+' · '+esc(r.when)+' · عبر '+link(x.url,'الحاصل')}${egp&&d.bazaar_egp?.change?' · تغيّر 24 ساعة عند بازار: '+esc(d.bazaar_egp.change)+(d.bazaar_egp.range24?' · '+esc(d.bazaar_egp.range24):''):''}${x.range_note?'<br>'+esc(x.range_note):''}</div>`,fmt(x.rate,2)+(x.rate_hi?' – '+fmt(x.rate_hi,2):''));
+   h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span>${x.rate_hi?' <span class="tag o">نطاق</span>':''} ${fresh(x.priced_at)}<div class="meta">${egp?link(x.url,x.src)+' · قراءة: '+when(x.priced_at):link(r.url,r.source)+' · '+esc(r.when)+' · عبر '+link(x.url,'الحاصل')}${egp&&d.bazaar_egp?.change?' · تغيّر 24 ساعة عند بازار: '+esc(d.bazaar_egp.change)+(d.bazaar_egp.range24&&!d.bazaar_egp.change.includes('بدون تغيير')?' · '+esc(d.bazaar_egp.range24):''):''}${x.range_note?'<br>'+esc(x.range_note):''}</div>`,fmt(x.rate,2)+(x.rate_hi?' – '+fmt(x.rate_hi,2):''));
   }
  }
  return h+`</section>`;
@@ -488,7 +499,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.19.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.19.4',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
