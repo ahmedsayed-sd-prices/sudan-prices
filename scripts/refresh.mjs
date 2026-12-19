@@ -43,9 +43,9 @@ function latestReports(next=[],prior=[]){
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12806, buy: null, read_at: '2026-12-19T15:44:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▼ −27 (−0.21%)', range24: 'من 12,833 إلى 12,806',
+const BAZAAR = { sell: 12823, buy: null, read_at: '2026-12-19T18:58:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▼ −19 (−0.15%)', range24: 'من 12,842 إلى 12,823',
  daily: [
-  { d: '2026-12-19', v: 12806, c: '−0.2%', o: 1 },
+  { d: '2026-12-19', v: 12823, c: '0.0%', o: 1 },
   { d: '2026-12-18', v: 12819, c: '−0.1%', o: 1 },
   { d: '2026-12-17', v: 12762, c: '0.0%', o: 1 },
   { d: '2026-12-16', v: 12800, c: '+1.1%', o: 1 },  { d: '2026-12-15', v: 12666, c: '+2.2%', o: 1 },  { d: '2026-12-14', v: 12470, c: '+1.3%', o: 1 }, { d: '2026-12-13', v: 12350, c: '+0.4%', o: 1 }, { d: '2026-12-12', v: 12281, c: '-0.8%', o: 1 }, { d: '2026-12-11', v: 12371, c: '0.0%', o: 1 }, { d: '2026-12-10', v: 12381, c: '+0.3%', o: 1 }, { d: '2026-12-09', v: 12364, c: '+1.4%', o: 1 }, { d: '2026-12-08', v: 12206, c: '+0.9%', o: 1 }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
@@ -78,6 +78,7 @@ try {
   data.parallel = p;
 } catch (e) { data.errors.push('etcurrency: ' + e.message); data.parallel = (data.parallel || []).map((x) => x.id === 'etcurrency' ? { ...x, error: 'تعذرت القراءة الآلية الآن، والسعر المعروض آخر قراءة ناجحة' } : x); }
 
+let faisalEligible=false;
 // 2) elhasel parallel + official + other currencies
 try {
   const raw = await get('https://elhasel.com/prices');
@@ -135,6 +136,7 @@ try {
   const chunks = raw.match(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g) || [];
   let buf = '';
   for (const c of chunks) { const cm = c.match(/\[1,("(?:[^"\\]|\\.)*")\]/); if (cm) { try { buf += JSON.parse(cm[1]); } catch (e) {} } }
+  faisalEligible=/"key":"usd\|bank\|faisal-islamic-bank\|\|\|unit\|"[^]{0,180}"bankEvidence":\{"kind":"official","eligible":true/.test(buf);
   const cc=new Map((old.cross||[]).map(x=>[x.code,x]));
   for(const x of cross){
     const key=x.code.toLowerCase()+'|parallel||||unit|';
@@ -260,6 +262,25 @@ try {
   }
   data.goods = { source: 'برنامج الأغذية العالمي (WFP) عبر HDX', url: 'https://data.humdata.org/dataset/wfp-food-prices-for-sudan', month: lastAll, dataset_modified: pkg.last_modified, license: 'CC BY-IGO', fetched_at: now, items };
 } catch (e) { data.errors.push('wfp: ' + e.message); }
+
+// A dated rate from one bank is a bank quote, never a median.
+const bankUrl='https://fib-sd.com/en/';
+data.single_bank_reference=old.single_bank_reference||null;
+try {
+  if(data.bank_coverage?.eligible===1&&faisalEligible){
+    const raw=await get(bankUrl), tbl=raw.match(/<table\b[^>]*\bid="currencies"[^>]*>([\s\S]*?)<\/table>/);
+    const row=tbl&&strip(tbl[1]).match(/\bUS Dollar\s+([\d,.]+)\s+([\d,.]+)\s+([\d,.]+)\b/);
+    const d=strip(raw).match(/Exchange rates updated date:\s*(\d{4}-\d{2}-\d{2})/i)?.[1];
+    const today=new Date(Date.parse(now)+7200000).toISOString().slice(0,10),yesterday=new Date(Date.parse(now)-79200000).toISOString().slice(0,10);
+    const buy=row&&num(row[1]),sell=row&&num(row[2]);
+    if(Number.isFinite(buy)&&Number.isFinite(sell)&&buy>0&&sell>=buy&&(d===today||d===yesterday)){
+      const prev=data.single_bank_reference;
+      if(!prev||d>prev.date)data.single_bank_reference={bank:'بنك فيصل الإسلامي',buy,sell,date:d,url:bankUrl};
+      const saved=data.single_bank_reference;
+      if(saved.date===d&&saved.buy===buy&&saved.sell===sell)data.single_bank=saved;
+    }
+  }
+} catch(e) {data.errors.push('faisal bank bulletin: '+e.message);}
 
 // Recent commodity reports. Preserve each report, its unit/context and original date.
 try {
@@ -400,7 +421,9 @@ try {
   const bz = data.parallel.find((x) => x.id === 'bazaar'), eh = data.parallel.find((x) => x.id === 'elhasel');
   const et = data.parallel.find((x) => x.id === 'etcurrency');
   const bm = data.official.find((x) => x.id === 'banks-median');
-  const pt = { t: now, bazaar: bz ? bz.sell : null, elhasel: eh && !eh.sell_hi && !eh.reports?.some(r=>r.threshold||r.cashThreshold) && eh.fetched_at === now ? eh.sell : null, etcurrency: et && et.fetched_at === now ? et.sell : null, official: null, banks: bm && bm.fetched_at === now ? bm.rate : null };
+  const lastBazaar=h.findLast(x=>x.bazaar);
+  const bazaarRead=bz&&Date.parse(bz.fetched_at)>(Date.parse(lastBazaar?.bazaar_read_at||lastBazaar?.t)||0);
+  const pt = { t: now, bazaar: bazaarRead?bz.sell:null, ...(bazaarRead?{bazaar_read_at:bz.fetched_at}:{}), elhasel: eh && !eh.sell_hi && !eh.reports?.some(r=>r.threshold||r.cashThreshold) && eh.fetched_at === now ? eh.sell : null, etcurrency: et && et.fetched_at === now ? et.sell : null, official: null, banks: bm && bm.fetched_at === now ? bm.rate : null };
   const last = h[h.length - 1];
   if (pt.bazaar || pt.elhasel || pt.etcurrency) { if (!last || Date.parse(now) - Date.parse(last.t) > 20 * 60 * 1000) h.push(pt); }
   data.history = h.slice(-700);
