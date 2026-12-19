@@ -5,28 +5,28 @@
   "source": "vetogate.com",
   "day": "12 ديسمبر"
  },
- "generated_at": "2026-12-19T18:55:12.579Z",
+ "generated_at": "2026-12-19T19:00:31.727Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12806,
+   "sell": 12823,
    "buy": null,
-   "fetched_at": "2026-12-19T15:44:00.000Z",
+   "fetched_at": "2026-12-19T18:58:00.000Z",
    "note": "وقت قراءة المصدر أدناه · الصفحة تقول: مباشر · السوق الموازي",
-   "pub_chg": "▼ −27 (−0.21%)",
-   "pub_range": "من 12,833 إلى 12,806"
+   "pub_chg": "▼ −19 (−0.15%)",
+   "pub_range": "من 12,842 إلى 12,823"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12887.98,
-   "buy": 12823.15,
-   "fetched_at": "2026-12-19T18:55:12.579Z",
-   "note": "رصدهم 2026-12-19 18:51 UTC · يتحدث كل ساعة"
+   "sell": 12887.44,
+   "buy": 12836,
+   "fetched_at": "2026-12-19T19:00:31.727Z",
+   "note": "رصدهم 2026-12-19 18:55 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,7 +36,7 @@
    "sell_hi": 13000,
    "buy": 12700,
    "buy_hi": null,
-   "fetched_at": "2026-12-19T18:55:12.579Z",
+   "fetched_at": "2026-12-19T19:00:31.727Z",
    "note": "آخر سعر عندهم قبل 18 ساعة",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
@@ -182,7 +182,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-19T18:55:12.579Z",
+  "fetched_at": "2026-12-19T19:00:31.727Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5645,13 +5645,13 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2026-12-19T15:44:00.000Z",
+  "read_at": "2026-12-19T18:58:00.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
     "d": "2026-12-19",
-    "v": 12806,
-    "c": "−0.2%",
+    "v": 12823,
+    "c": "0.0%",
     "o": 1
    },
    {
@@ -5736,7 +5736,7 @@
   "rate": 229,
   "change": "بدون تغيير يُذكر (0.00٪)",
   "range24": "من 229.0 إلى 229.0",
-  "read_at": "2026-12-19T15:44:00.000Z",
+  "read_at": "2026-12-19T18:58:00.000Z",
   "url": "https://bazaar.sd/exchange-rate/sdg-to-egp"
  },
  "cross_extra": [
@@ -5746,7 +5746,7 @@
    "rate": 229,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2026-12-19T15:44:00.000Z"
+   "fetched_at": "2026-12-19T18:58:00.000Z"
   }
  ],
  "bank_coverage": {
@@ -5763,10 +5763,24 @@
   "fetched_at": "2026-12-19T07:06:23.281Z"
  },
  "banks": null,
+ "single_bank_reference": {
+  "bank": "بنك فيصل الإسلامي",
+  "buy": 8300,
+  "sell": 8362.25,
+  "date": "2026-12-19",
+  "url": "https://fib-sd.com/en/"
+ },
+ "single_bank": {
+  "bank": "بنك فيصل الإسلامي",
+  "buy": 8300,
+  "sell": 8362.25,
+  "date": "2026-12-19",
+  "url": "https://fib-sd.com/en/"
+ },
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T18:55:12.579Z",
+  "fetched_at": "2026-12-19T19:00:31.727Z",
   "items": [
    {
     "name": "البنزين",
@@ -7454,13 +7468,13 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T18:55:12.579Z",
+  "fetched_at": "2026-12-19T19:00:31.727Z",
   "items": []
  },
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T18:55:12.579Z",
+  "fetched_at": "2026-12-19T19:00:31.727Z",
   "items": [
    {
     "item": "sorghum",
@@ -9593,7 +9607,7 @@
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-19T18:55:12.579Z",
+  "fetched_at": "2026-12-19T19:00:31.727Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
