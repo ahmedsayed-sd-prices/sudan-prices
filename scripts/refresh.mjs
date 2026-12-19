@@ -17,23 +17,54 @@ const num = (s) => Number(String(s).replace(/,/g, ''));
 const AR_MONTHS = { 'يناير': 0, 'فبراير': 1, 'مارس': 2, 'أبريل': 3, 'مايو': 4, 'يونيو': 5, 'يوليو': 6, 'أغسطس': 7, 'سبتمبر': 8, 'أكتوبر': 9, 'نوفمبر': 10, 'ديسمبر': 11 };
 const arWhen = (w) => { const m = String(w).match(/(\d{1,2})\s+(\S+)\s+في\s+(\d{1,2}):(\d{2})\s*([صم])/); if (!m) return null; const mo = AR_MONTHS[m[2]]; if (mo === undefined) return null; let h = Number(m[3]) % 12; if (m[5] === 'م') h += 12; const y = new Date(Date.now() + 2 * 3600e3).getUTCFullYear(); return new Date(Date.UTC(y, mo, Number(m[1]), h - 2, Number(m[4]))).toISOString(); };
 
+// Dates are publication dates, not the time the download ran. When a source
+// omits the year, take the most recent matching Sudan calendar date.
+function publishedAt(text){
+  const m=String(text||'').match(/^(\d{1,2})\s+(\S+)(?:\s+(\d{4}))?(?:\s+(?:في\s+)?(\d{1,2}):(\d{2})\s*([صم]))?/);
+  if(!m||AR_MONTHS[m[2]]===undefined)return 0;
+  const day=Number(m[1]),month=AR_MONTHS[m[2]],cat=Date.parse(now)+7200000;
+  const hour=m[4]?Number(m[4])%12+(m[6]==='م'?12:0):0, minute=Number(m[5]||0);
+  if(day<1||day>31||minute>59||(m[4]&&(Number(m[4])<1||Number(m[4])>12)))return 0;
+  let year=Number(m[3]||new Date(cat).getUTCFullYear());
+  if(!m[3]&&Date.UTC(year,month,day)>cat)year--;
+  const wall=Date.UTC(year,month,day,hour,minute);
+  return new Date(wall).getUTCDate()===day&&wall<=cat+300000?wall-7200000:0;
+}
+const datedPrice=r=>Boolean(publishedAt(r?.date_text)&&r?.source&&/^https:\/\//.test(r.url)&&/\d/.test(r.price_text));
+function latestReports(next=[],prior=[]){
+  const pool=[...prior,...next].filter(datedPrice), dates=[...new Set(pool.map(r=>publishedAt(r.date_text)))].sort((a,b)=>b-a);
+  for(const date of dates){
+    const rows=pool.filter(r=>publishedAt(r.date_text)===date), prices=new Set(rows.map(r=>r.price_text.replace(/^بيع\s+/,'').trim()));
+    if(prices.size>1){const known=prior.find(r=>datedPrice(r)&&publishedAt(r.date_text)===date);if(known)return [known];continue;}
+    return [...new Map(rows.map(r=>[r.url,r])).values()];
+  }
+  return [];
+}
+
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12815, buy: null, read_at: '2026-12-19T11:11:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▼ −34 (−0.26%)', range24: 'من 12,849 إلى 12,815',
+const BAZAAR = { sell: 12806, buy: null, read_at: '2026-12-19T15:44:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▼ −27 (−0.21%)', range24: 'من 12,833 إلى 12,806',
  daily: [
-  { d: '2026-12-19', v: 12815, c: '−0.1%', o: 1 },
+  { d: '2026-12-19', v: 12806, c: '−0.2%', o: 1 },
   { d: '2026-12-18', v: 12819, c: '−0.1%', o: 1 },
   { d: '2026-12-17', v: 12762, c: '0.0%', o: 1 },
   { d: '2026-12-16', v: 12800, c: '+1.1%', o: 1 },  { d: '2026-12-15', v: 12666, c: '+2.2%', o: 1 },  { d: '2026-12-14', v: 12470, c: '+1.3%', o: 1 }, { d: '2026-12-13', v: 12350, c: '+0.4%', o: 1 }, { d: '2026-12-12', v: 12281, c: '-0.8%', o: 1 }, { d: '2026-12-11', v: 12371, c: '0.0%', o: 1 }, { d: '2026-12-10', v: 12381, c: '+0.3%', o: 1 }, { d: '2026-12-09', v: 12364, c: '+1.4%', o: 1 }, { d: '2026-12-08', v: 12206, c: '+0.9%', o: 1 }, { d: '2026-12-07', v: 12100, c: '+0.5%' }, { d: '2026-12-06', v: 12034, c: '-0.3%' },
  
 ] };
+data.bazaar_daily=old.bazaar_daily||null;
+data.bazaar_egp=old.bazaar_egp||null;
+data.cross_extra=old.cross_extra||[];
 try {
+  const ts=Date.parse(BAZAAR.read_at),prev=old.parallel?.find(x=>x.id==='bazaar');
+  if(!Number.isFinite(ts)||ts>Date.parse(now)+300000||!Number.isFinite(BAZAAR.sell)||BAZAAR.sell<=0||!Number.isFinite(BAZAAR.egp)||BAZAAR.egp<=0||BAZAAR.daily[0]?.v!==BAZAAR.sell)throw new Error('invalid manual reading; kept previous quote');
+  if(ts>Math.max(0,Date.parse(prev?.fetched_at)||0,Date.parse(old.bazaar_egp?.read_at)||0)){
   const p0 = data.parallel.filter((x) => x.id !== 'bazaar');
   p0.push({ id: 'bazaar', name: 'بازار (السوق الموازي)', url: 'https://bazaar.sd/exchange-rate', sell: BAZAAR.sell, buy: BAZAAR.buy, fetched_at: BAZAAR.read_at, note: 'وقت قراءة المصدر أدناه · الصفحة تقول: ' + BAZAAR.page, pub_chg: BAZAAR.chg24, pub_range: BAZAAR.range24 });
   data.parallel = p0;
   data.bazaar_daily = { source: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate', read_at: BAZAAR.read_at, label: 'آخر 14 يوم', rows: BAZAAR.daily };
   data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, range24: BAZAAR.egp_range24, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
   data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at }];
+  }
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
 
 // 1b) etcurrency.com parallel USD (P2P indicative, hourly)
@@ -55,9 +86,9 @@ try {
   const sell = sellM && { lo: sellM[1], hi: sellM[2] }, buy = buyM && { lo: buyM[1], hi: buyM[2] };
   const off = t.match(/السعر الرسمي · البنك المركزي كما نُقل ([\d,]+)/), medM = t.match(/وسيط (\d+) بنكاً? ([\d,]+) فرق/);
   const modernBanks = raw.includes('bankfx__filters');
-  const sourcePopulation = modernBanks && t.match(/الكل (\d+) نشرات البنوك (\d+) للمقارنة (\d+)/);
+  const sourcePopulation = modernBanks && t.match(/الكل (\d+) (?:نشرات البنوك|من البنوك مباشرة) (\d+) للمقارنة (\d+)/);
   const noSourceMedian = modernBanks && /لا يتوفر وسيط موثوق|لا تتوفر أسعار كافية لحساب الوسيط/.test(t);
-  if (noSourceMedian && sourcePopulation) data.bank_coverage = { listed: num(sourcePopulation[1]), bulletins: num(sourcePopulation[2]), eligible: num(sourcePopulation[3]), url: 'https://elhasel.com/prices' };
+  if (sourcePopulation && (noSourceMedian || Number(sourcePopulation[3])<3)) data.bank_coverage = { listed: num(sourcePopulation[1]), bulletins: num(sourcePopulation[2]), eligible: num(sourcePopulation[3]), url: 'https://elhasel.com/prices' };
   const smallM = t.match(/في البنوك · وسيط (بنك واحد|بنكين|بنكَين|[12] بنوك?|[12] بنكاً?) ([\d,]+) فرق/);
   if (smallM) data.bank_source_sample={count:/بنك واحد|^1/.test(smallM[1])?1:2,rate:num(smallM[2]),url:'https://elhasel.com/prices',reports:[]};
   const bankak = t.match(/الموازي بالتحويل \(بنكك\) ([\d,]+)/);
@@ -101,10 +132,23 @@ try {
       x.range_note = 'لم نتحقق بعد من نوع طرفي هذا النطاق (نقدي أم تحويل)، فلا نعامله كسعر نقدي ولا ندخله في أي مقارنة حتى نتحقق من مصدريه.';
     }
   }
-  if (cross.length) data.cross = cross;
   const chunks = raw.match(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g) || [];
   let buf = '';
   for (const c of chunks) { const cm = c.match(/\[1,("(?:[^"\\]|\\.)*")\]/); if (cm) { try { buf += JSON.parse(cm[1]); } catch (e) {} } }
+  const cc=new Map((old.cross||[]).map(x=>[x.code,x]));
+  for(const x of cross){
+    const key=x.code.toLowerCase()+'|parallel||||unit|';
+    const at=buf.indexOf('"key":"'+key+'"');
+    const found=at<0?null:buf.slice(at,at+16000).match(/^"key":"[^"]+"[^]*?"reports":(\[.*?\])\}/);
+    if(!found||x.unclassified)continue;
+    let reports=[];try{reports=JSON.parse(found[1]);}catch{}
+    const match=v=>reports.filter(r=>r.inFigure&&r.sell===v&&publishedAt(r.when)&&r.source&&/^https:\/\//.test(r.url)).sort((a,b)=>publishedAt(b.when)-publishedAt(a.when))[0];
+    const lo=match(x.rate),hi=x.rate_hi?match(x.rate_hi):lo;
+    if(!lo||!hi)continue;
+    const p=Math.max(publishedAt(lo.when),publishedAt(hi.when)),prev=cc.get(x.code);
+    if(p>(Date.parse(prev?.priced_at)||0))cc.set(x.code,{...x,priced_at:new Date(p).toISOString(),report:{source:lo.source,url:lo.url,when:lo.when},high_report:x.rate_hi?{source:hi.source,url:hi.url,when:hi.when}:null});
+  }
+  data.cross=[...cc.values()];
   const centralRaw=buf.match(/"central":\{"key":"usd\|central_bank[^"]*"[^]*?"reports":(\[.*?\])\},"customs"/);
   if(off){
     let report=null;
@@ -245,17 +289,23 @@ try {
     if (!cur) items.push({ ...m, groups: [...m.groups] });
     else for (const g of m.groups) if (!cur.groups.some(x => x.context === g.context)) cur.groups.unshift(g);
   }
-  // Standing rule: never hide a published price. Items/groups that vanished from the source stay, flagged carried, with their original date.
+  // Preserve the last verified quote for an unchanged context, even if the latest download omits it or only offers an older report.
   const prior = [...(old.reports?.items || []), ...SEED_REPORTS];
   const byName = new Map(items.map(i => [i.name, i]));
   for (const p of prior) {
     const cur = byName.get(p.name);
     if (!cur) { const c = { ...p, groups: p.groups.map(g => ({ ...g, carried: true })), carried: true }; items.push(c); byName.set(p.name, c); }
-    else for (const g of p.groups) if (!cur.groups.some(x => x.context === g.context)) cur.groups.push({ ...g, carried: true });
+    else for (const g of p.groups) {
+      const match=cur.groups.find(x=>x.context===g.context);
+      if(!match)cur.groups.push({...g,carried:true});
+      else {const incoming=match.reports; match.reports=latestReports(incoming,g.reports); if(match.reports.length&&!match.reports.some(r=>incoming.includes(r)))match.carried=true;}
+    }
   }
   if (!items.length) throw new Error('no commodity reports');
-  for (const it of items) for (const g of it.groups) { g.reports = g.reports.filter((x, i) => i === 0 || x.date_text === g.reports[0].date_text); for (const x of g.reports) delete x.quote; } // newest announced report per item only, no long quotes
-  data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items };
+  for(const it of items){for(const g of it.groups){g.reports=latestReports(g.reports);for(const x of g.reports)delete x.quote;}it.groups=it.groups.filter(g=>g.reports.length);}
+  const verified=items.filter(i=>i.groups.length);
+  if(!verified.length)throw new Error('no dated commodity reports');
+  data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items: verified };
 } catch(e) { data.reports = old.reports || null; data.errors.push('reports: ' + e.message); }
 
 // Local gold price (elhasel p-gold section, with its named report)
@@ -323,6 +373,24 @@ try {
     if (item.groups.length) crops.push(item);
   }
   if (!crops.length) throw new Error('crops lines missing');
+  const priorCrops=old.crops?.items||[];
+  const stamp=l=>l.src&&/^https:\/\//.test(l.src_url)&&l.lo>0&&l.hi>=l.lo?publishedAt(l.src_when||l.day):0;
+  for(const prev of priorCrops)if(!crops.some(i=>i.item===prev.item))crops.push({...prev,groups:[]});
+  for(const item of crops){
+    const prev=priorCrops.find(i=>i.item===item.item);
+    for(const pg of prev?.groups||[])if(!item.groups.some(g=>g.unitName===pg.unitName))item.groups.push({...pg,lines:[]});
+    for(const g of item.groups){
+      const oldLines=prev?.groups.find(pg=>pg.unitName===g.unitName)?.lines||[], selected=new Map();
+      for(const l of [...oldLines,...g.lines]){
+        const key=[l.town,l.state,l.variety,l.transfer,l.town?'':l.src].join('|'), date=stamp(l);
+        if(date&&date>stamp(selected.get(key)||{}))selected.set(key,l);
+      }
+      g.lines=[...selected.values()];
+    }
+    item.groups=item.groups.filter(g=>g.lines.length);
+  }
+  for(let i=crops.length-1;i>=0;i--)if(!crops[i].groups.length)crops.splice(i,1);
+  if(!crops.length)throw new Error('no dated crop prices');
   data.crops = { source: 'الحاصل، نقلاً عن الصحف الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items: crops };
 } catch (e) { data.crops = old.crops || null; data.errors.push('crops: ' + e.message); }
 
