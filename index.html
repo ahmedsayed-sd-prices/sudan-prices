@@ -141,6 +141,8 @@ function fxSection(){
  }
  if(refs.length)h+=`<details class="note"><summary>نشرات بنوك سابقة (مراجع مؤرّخة)</summary>${refs.map(b=>`<div class="rep">${link(b.url,b.bank)} · ${esc(b.date)} · بيع ${fmt(b.sell,2)} / شراء ${fmt(b.buy,2)}</div>`).join('')}</details>`;
  const sample=d.bank_source_sample;
+ const sr=d.bank_source_sample_reference;
+ if(!sample&&sr?.reports?.length)h+=`<details class="note"><summary>وسيط قديم نشره الحاصل (مرجع مؤرّخ)</summary><div>${fmt(sr.rate,2)} جنيه · وسيط عيّنة من ${fmt(sr.count)} فقط، لا يدخل في أي مقارنة.${sr.reports.map(r=>`<div>${esc(r.bank)} · ${esc(r.when)} · ${link(r.url,r.source)}</div>`).join('')}</div></details>`;
  if(sample){const days=[...new Set((sample.reports||[]).map(r=>String(r.when).split(' في ')[0]).filter(Boolean))];h+=`<div class="note">${link(sample.url,'الحاصل')} ينشر وسيط ${sample.count===2?'بنكين فقط':'بنك واحد فقط'}${days.length?' (تقارير '+esc(days.join('، '))+')':''}؛ لا نعرضه كسعر حالي ولا ندخله في المقارنة.</div>`;}
  if(tr)h+=`<h3>الدولار: تحويل بالسوق الموازي <span class="tag m">بنكك</span></h3>`+row('fx:'+tr.id,'دولار موازي تحويل بنكك',`<b>${esc(tr.name)}</b><div class="meta">المصدر: ${link(tr.url,'الحاصل')} · جُلب: ${when(tr.fetched_at)} · غير داخل في مقارنة النقدي.</div>`,fmt(tr.rate));
  else if(d.transfer_reference){const t=d.transfer_reference;h+=`<details class="note"><summary>آخر قراءة لبنكك (مرجع مؤرّخ)</summary><div><span class="n">${fmt(t.rate)}</span> جنيه للدولار بالتحويل · ${link(t.url,'الحاصل')} · آخر جلب: ${when(t.fetched_at)}. لا يظهر حالياً في المصدر ولا يدخل في المقارنة.</div></details>`;}
@@ -192,6 +194,11 @@ function fxSection(){
    h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span>${x.rate_hi?' <span class="tag o">نطاق</span>':''} ${fresh(x.priced_at)}<div class="meta">${egp?link(x.url,x.src)+' · قراءة: '+when(x.priced_at):link(r.url,r.source)+' · '+esc(r.when)+' · عبر '+link(x.url,'الحاصل')}${egp&&d.bazaar_egp?.change?' · تغيّر 24 ساعة عند بازار: '+esc(d.bazaar_egp.change)+(d.bazaar_egp.range24&&!d.bazaar_egp.change.includes('بدون تغيير')?' · '+esc(d.bazaar_egp.range24):''):''}${x.range_note?'<br>'+esc(x.range_note):''}</div>`,fmt(x.rate,2)+(x.rate_hi?' – '+fmt(x.rate_hi,2):''));
   }
  }
+ const xr=[...(d.cross_references||[])];
+ if(c.some(x=>x.code==='EGP'&&x.src==='bazaar.sd')){const ref=(d.cross||[]).find(x=>x.code==='EGP'&&x.report);if(ref)xr.push(ref);}
+ if(xr.length){h+=`<details class="note"><summary>قراءات عملات محفوظة (مراجع مؤرّخة)</summary>`;
+  for(const x of xr){const r=x.report;h+=`<div class="rep"><b>${esc(x.name)}</b> · <span class="n">${fmt(x.rate,2)}${x.rate_hi?' – '+fmt(x.rate_hi,2):''}</span> · ${r?esc(r.when)+' · '+link(r.url,r.source):'آخر قراءة: '+when(x.fetched_at)+' · '+link(x.url,'الحاصل')}. لا يدخل هذا الرقم في محوّل السوق.</div>`;}
+  h+=`</details>`;}
  return h+`</section>`;
 }
 const usdForCalc=x=>!x.sell_hi&&!x.error&&!x.reports?.some(r=>r.threshold||r.cashThreshold)&&recentParallel(x);
@@ -331,31 +338,39 @@ function marketSplit(lists){
   const key=marketIdentity(l,i),v={l,i,date,day,minute,sequence,key,old:marketOldKey(l,i)};
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(v);
  }
- const current=[],past=[];
+ const current=[],past=[],held=[];
  const sameDayOrder=(a,b)=>a.minute>=0&&b.minute>=0?a.minute-b.minute:a.sequence>=0&&b.sequence>=0?a.sequence-b.sequence:0;
  const sort=(a,b)=>b.day-a.day||sameDayOrder(b,a);
  for(const rows of groups.values()){
   rows.sort(sort);
+  const sourced=rows.filter(v=>v.i.url||v.l.url), dated=sourced.filter(v=>v.day);
+  if(!dated.length){
+   const values=new Set(sourced.map(v=>String(v.i.price)));
+   if(values.size===1){const v=sourced[0];v.carried=true;v.fav='ml-now:'+v.key;v.aliases=rows.map(x=>x.old);current.push(v);}
+   else held.push(...sourced);
+   continue;
+  }
   const keep=[];
   for(const v of rows){
    const last=rows[0],older=v.day&&last.day&&(v.day<last.day||(v.day===last.day&&sameDayOrder(v,last)<0));
    const dup=keep.some(x=>x.day&&x.day===v.day&&String(x.i.price)===String(v.i.price));
    if(older||dup||!v.day||!(v.i.url||v.l.url))past.push(v);else keep.push(v);
   }
-  if(new Set(keep.map(v=>String(v.i.price))).size>1){past.push(...keep);continue;}
+  if(new Set(keep.map(v=>String(v.i.price))).size>1){held.push(...keep);continue;}
   for(const v of keep.slice(0,1)){
    v.fav=keep.length===1?'ml-now:'+v.key:v.old;
    v.aliases=keep.length===1?rows.map(x=>x.old):[v.old];
    current.push(v);
   }
  }
- return {current:current.sort(sort),past:past.sort(sort)};
+ return {current:current.sort(sort),past:past.sort(sort),held:held.sort(sort)};
 }
 let marketExpanded=false, marketCat='';
 function marketSection(){
  const m=data.market_lists;if(!m||!m.lists||!m.lists.length)return '';
- const {current:allCurrent}=marketSplit(m.lists);
- const current=allCurrent.filter(v=>!/^عملات \(موازي\)|^عملات \(بنوك\)|^تحويل عملات$/.test(v.i.cat));
+ const {current:allCurrent,held}=marketSplit(m.lists);
+ const isFx=v=>/^عملات \(موازي\)|^عملات \(بنوك\)|^تحويل عملات$/.test(v.i.cat);
+ const current=allCurrent.filter(v=>!isFx(v)), fxRefs=[...allCurrent.filter(isFx),...held.filter(isFx)];
  // Preserve existing favorites when a published price is superseded.
  let migrated=false;
  for(const v of current)if(v.aliases.some(k=>k!==v.fav&&favs.has(k))){v.aliases.filter(k=>k!==v.fav).forEach(k=>favs.delete(k));favs.add(v.fav);migrated=true}
@@ -370,9 +385,12 @@ function marketSection(){
  h+='<div id="ml-current">';
  for(const v of current){
   const {i,fav}=v, market=label(v);
-  h+=`<div data-market-group="${esc(i.cat)}">`+row(fav,[i.name,i.cat,market,i.unit].join(' '),`<b>${esc(i.name)}</b> <span class="meta">/ ${esc(i.unit)}</span>${i.upto?' <span class="tag o">حتى (سقف)</span>':''}${i.range?' <span class="tag o">نطاق</span>':''}<div class="meta">${esc(market)} · ${esc(reported(v))} · ${source(v)}</div>`,price(i))+'</div>';
+  h+=`<div data-market-group="${esc(i.cat)}">`+row(fav,[i.name,i.cat,market,i.unit].join(' '),`<b>${esc(i.name)}</b> <span class="meta">/ ${esc(i.unit)}</span>${i.upto?' <span class="tag o">حتى (سقف)</span>':''}${i.range?' <span class="tag o">نطاق</span>':''}${v.carried?' <span class="tag m">آخر سعر محفوظ</span>':''}<div class="meta">${esc(market)} · ${esc(reported(v))} · ${source(v)}</div>`,price(i))+'</div>';
  }
  h+=`</div><button type="button" id="ml-more" class="ghost" hidden></button>`;
+ const showRefs=(id,title,rows)=>rows.length?`<details id="${id}" class="note market-ref"><summary>${title} (${rows.length})</summary><div class="meta">أسعار محفوظة بتواريخها ومصادرها، لا تحل محل سعر أحدث ولا تدخل في حسابات التطبيق.</div>${rows.map(v=>`<div class="rep" data-s="${esc([v.i.name,v.i.cat,label(v),v.i.unit].join(' '))}"><b>${esc(v.i.name)}</b> · ${price(v.i)} · ${esc(v.i.unit)} · ${esc(label(v))} · ${esc(reported(v))} · ${source(v)}</div>`).join('')}</details>`:'';
+ h+=showRefs('ml-fx-ref','أسعار العملات والبنوك والتحويل (مراجع مؤرّخة)',fxRefs);
+ h+=showRefs('ml-held-ref','أسعار محفوظة لم نتأكد من ترتيبها',held.filter(v=>!isFx(v)));
 h+=`<details class="market-extra"><summary>أصناف بلا سعر منشور والوحدات</summary><div class="meta">لم نجد لهذه الأصناف سعراً منشوراً بمصدر موثوق. لن نضع رقماً قبل توفر مصدر.</div>`;
  for(const u of (m.unpriced||[]))h+=`<div class="rep"><b>${esc(u.cat)}</b><div class="meta">${u.names.map(esc).join(' · ')}</div></div>`;
  h+=`<div class="note">${(m.units||[]).map(u=>'<b>'+esc(u[0])+'</b>: '+esc(u[1])).join('<br>')}</div></details></section>`;return h;
@@ -389,7 +407,9 @@ function filterMarket(toks){
  more.textContent=marketExpanded?'عرض أول 12 سعراً':'عرض بقية الأسعار ('+Math.max(0,n-12)+')';
  more.setAttribute('aria-expanded',String(marketExpanded));
  $('#ml-count').textContent=n?n+' سعراً متاحاً':'لا توجد أسعار مطابقة';
- return n>0;
+ let refMatch=false;
+ for(const d of document.querySelectorAll('.market-ref')){let hits=0;for(const r of d.querySelectorAll('[data-s]')){const shown=toks.every(k=>norm(r.dataset.s).includes(k));r.hidden=!shown;if(shown)hits++;}d.hidden=toks.length>0&&!hits;if(toks.length&&hits){d.open=true;refMatch=true;}}
+ return n>0||refMatch;
 }
 function srcSection(){
  const d=data,g=d.goods||{},r=d.reports||{};const e=(d.errors||[]);
@@ -504,7 +524,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.20.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.20.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
