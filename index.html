@@ -133,9 +133,13 @@ function fxSection(){
  for(const x of reported)h+=row('fx:'+x.id,x.name+' دولار رسمي بنك',`<b>${esc(x.name)}</b><div class="meta">المصدر: ${link(x.url,x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>`,fmt(x.rate));
  const crf=d.central_reference;
  if(crf)h+=`<details class="note"><summary>مرجع مؤرّخ منسوب للبنك المركزي</summary><div><span class="n">${fmt(crf.rate)}</span> جنيه للدولار في تقرير ${link(crf.url,crf.source)} بتاريخ ${esc(crf.day)}، كما نقله الحاصل. ليس سعراً حالياً ولا إعلاناً مؤكداً من البنك المركزي.</div></details>`;
- const one=d.single_bank, bRef=d.single_bank_reference;
- if(one){const bDate=new Date(one.date+'T12:00:00Z').toLocaleDateString('ar-SD',{timeZone:tz,dateStyle:'long'});h+=row('bank:faisal-bulletin','دولار بنك فيصل الإسلامي',`<b>${esc(one.bank)}</b> <span class="tag m">نشرة بنك واحد</span><div class="meta">شراء <span class="n">${fmt(one.buy,2)}</span> · بيع · ${link(one.url,'نشرة البنك')} · ${esc(bDate)}. ليس وسيطاً ولا يدخل في مقارنة السوق.</div>`,fmt(one.sell,2));}
- else if(bRef)h+=`<details class="note"><summary>آخر نشرة متحقَّق منها لبنك فيصل (مرجع)</summary><div>${link(bRef.url,bRef.bank)} · ${esc(bRef.date)} · بيع ${fmt(bRef.sell,2)} / شراء ${fmt(bRef.buy,2)}. لا نعاملها كسعر مصرفي حالي.</div></details>`;
+ const bulletins=d.bank_bulletins||[], refs=(d.bank_bulletin_references||[]).filter(r=>!bulletins.some(x=>x.key===r.key));
+ if(bulletins.length){h+=`<h3>نشرات البنوك التي تحقّقنا منها <span class="tag m">بنكاً بنكاً</span></h3>`;
+  for(const b of bulletins){const day=new Date(b.date+'T12:00:00Z').toLocaleDateString('ar-SD',{timeZone:tz,dateStyle:'long'});const time=b.time?' · '+esc(b.time)+' بتوقيت السودان':'';
+   h+=row('bank:'+b.key,'دولار '+b.bank,`<b>${esc(b.bank)}</b><div class="meta">شراء <span class="n">${fmt(b.buy,2)}</span> · بيع · ${link(b.url,'نشرة البنك')} · ${esc(day)}${time}</div>`,fmt(b.sell,2));}
+  h+=`<div class="meta">سعر كل بنك من نشرته. ليست وسيطاً ولا تدخل في مقارنة السوق أو المحوّل.</div>`;
+ }
+ if(refs.length)h+=`<details class="note"><summary>نشرات بنوك سابقة (مراجع مؤرّخة)</summary>${refs.map(b=>`<div class="rep">${link(b.url,b.bank)} · ${esc(b.date)} · بيع ${fmt(b.sell,2)} / شراء ${fmt(b.buy,2)}</div>`).join('')}</details>`;
  const sample=d.bank_source_sample;
  if(sample){const days=[...new Set((sample.reports||[]).map(r=>String(r.when).split(' في ')[0]).filter(Boolean))];h+=`<div class="note">${link(sample.url,'الحاصل')} ينشر وسيط ${sample.count===2?'بنكين فقط':'بنك واحد فقط'}${days.length?' (تقارير '+esc(days.join('، '))+')':''}؛ لا نعرضه كسعر حالي ولا ندخله في المقارنة.</div>`;}
  if(tr)h+=`<h3>الدولار: تحويل بالسوق الموازي <span class="tag m">بنكك</span></h3>`+row('fx:'+tr.id,'دولار موازي تحويل بنكك',`<b>${esc(tr.name)}</b><div class="meta">المصدر: ${link(tr.url,'الحاصل')} · جُلب: ${when(tr.fetched_at)} · غير داخل في مقارنة النقدي.</div>`,fmt(tr.rate));
@@ -500,7 +504,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.20.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.20.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
