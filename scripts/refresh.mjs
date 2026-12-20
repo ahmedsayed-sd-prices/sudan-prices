@@ -41,6 +41,61 @@ function latestReports(next=[],prior=[]){
   return [];
 }
 
+const reportNorm=s=>String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064b-\u0652\u0640]/g,'').replace(/[،,]/g,' ').trim().replace(/\s+/g,' ');
+const reportMonths='يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split(' ').map(reportNorm);
+const reportCities=['كوستي','ربك','القطينة','الدويم','شندي','المتمة','أبو حمد','عطبرة','الدامر','الخرطوم','أم درمان','بورتسودان','ود مدني','كسلا','القضارف','بربر','الجزيرة','البحيرة','الدبة','النيل الأبيض'];
+function reportStamp(text){
+ const m=String(text||'').match(/^(\d{1,2})\s+(\S+)(?:\s+(\d{4}))?(?:\s+(?:في\s+)?(\d{1,2}):(\d{2})\s*([صم]))?$/);
+ if(!m)return 0;const mo=reportMonths.indexOf(reportNorm(m[2])), localNow=Date.now()+7200000;
+ let y=Number(m[3]||new Date(localNow).getUTCFullYear());if(!m[3]&&Date.UTC(y,mo,Number(m[1]))>localNow)y--;
+ const h=m[4]?Number(m[4])%12+(m[6]==='م'?12:0):0, mi=Number(m[5]||0), n=Date.UTC(y,mo,Number(m[1]),h,mi);
+ return mo>=0&&new Date(n).getUTCDate()===Number(m[1])&&n<=localNow+300000&&mi<60&&(!m[4]||Number(m[4])<=12&&Number(m[4])>0)?n-7200000:0;
+}
+function commodityParts(topic,context,source){
+ const c=String(context||'');let rest=c.trim();
+ const prefix=/^(?:الأسعار المعلنة|السعر المعلن|سعر السوق)\b|^(?:الأسعار المعلنة|السعر المعلن|سعر السوق)(?=\s|$)/.exec(rest);
+ if(!prefix)return [{key:[reportNorm(topic),reportNorm(c)].join('|'),context:c}];
+ const basis=/المعلن/.test(prefix[0])?'السعر المعلن':'سعر السوق';rest=rest.slice(prefix[0].length).trim();
+ const um=/(?:^|[،,\s])((?:ال)?وحدة غير مذكورة في المصدر|للتر|اللتر|للجالون|الغالون|الجالون|للأسطوانة|للجوال|للقطعة|للكيلو|لـ?\s*\d+(?:\.\d+)?)(?:\s*)$/.exec(rest);
+ const unit=(um?.[1]||'').trim(), place=rest.slice(0,um?um.index:rest.length).replace(/[،,]/g,'').trim();
+ const un=reportNorm(unit).replace(/^اللتر$/,'للتر').replace(/^(?:الجالون|الغالون)$/,'للجالون');
+ const locations=new Map(reportCities.map(x=>[reportNorm(x).replace(/\s+/g,''),x]));
+ const pieces=place.split(/\s+و(?=\S)/).map(x=>x.trim());
+ let places=[locations.get(reportNorm(place).replace(/\s+/g,''))||place];
+ if(pieces.length>1&&pieces.every(x=>locations.has(reportNorm(x).replace(/\s+/g,''))))places=pieces.map(x=>locations.get(reportNorm(x).replace(/\s+/g,'')));
+ const unknown=!unit||/غير مذكور/.test(unit);
+ return places.map(p=>({key:[reportNorm(topic),reportNorm(basis),reportNorm(p),un,unknown?reportNorm(source):''].join('|'),context:places.length>1?`${basis} ${p}${unit?'، '+unit:''}`:c}));
+}
+function visibleCommodityReports(items){
+ return (items||[]).map(it=>{
+  const top=new Map();for(const g of it.groups||[])for(const r of g.reports||[]){
+   const at=reportStamp(r.date_text);if(!at||!r.source||!/^https?:\/\//.test(r.url)||!/\d/.test(r.price_text))continue;
+   for(const part of commodityParts(it.name,g.context,r.source)){
+    const prev=top.get(part.key);if(!prev||prev.at<at)top.set(part.key,{...g,...part,at,reports:[r]});
+   }
+  }
+  const distinct=new Map();
+  for(const g of [...top.values()].sort((a,b)=>b.at-a.at)){
+   const r=g.reports[0],k=g.key.split('|').slice(0,4).join('|')+'|'+reportNorm(r.price_text.replace(/^بيع\s+/,''));
+   if(!distinct.has(k))distinct.set(k,g);
+  }
+  return {...it,groups:[...distinct.values()]};
+ }).filter(i=>i.groups.length);
+}
+function latestPublished(entries,dateField){
+ const eligible=(entries||[]).filter(x=>x.source&&/^https?:\/\//.test(x.url)&&reportStamp(x[dateField]));
+ return eligible.sort((a,b)=>reportStamp(b[dateField])-reportStamp(a[dateField]))[0]||null;
+}
+const cropKey=(l,unit)=>{
+ const v=reportNorm(l.variety).replace(/\s+/g,'').replace(/^(?:ال)?ف[ي]?تريت[هه]$/,'فتريته').replace(/^feterita$/,'فتريته');
+ const town=reportNorm(l.town), scoped=!town||town==='دون ذكر بلده'||/غير مذكور/.test(unit);
+ return [town,reportNorm(l.state),v,Boolean(l.transfer),scoped?reportNorm(l.src):''].join('|');
+};
+function latestCropLines(lines,unit){
+ const current=new Map();for(const l of lines||[]){const key=cropKey(l,unit),n=reportStamp(l.src_when||l.day),o=current.get(key);if(n&&l.src&&/^https?:\/\//.test(l.src_url)&&(!o||n>reportStamp(o.src_when||o.day)))current.set(key,l);}
+ return [...current.values()];
+}
+
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
 const BAZAAR = { sell: 12830, buy: null, read_at: '2026-12-20T11:56:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▲ +27 (+0.21%)', range24: 'من 12,803 إلى 12,830',
@@ -264,6 +319,10 @@ try {
   data.goods = { source: 'برنامج الأغذية العالمي (WFP) عبر HDX', url: 'https://data.humdata.org/dataset/wfp-food-prices-for-sudan', month: lastAll, dataset_modified: pkg.last_modified, license: 'CC BY-IGO', fetched_at: now, items };
 } catch (e) { data.errors.push('wfp: ' + e.message); }
 
+const parallelReports=(data.parallel||[]).find(x=>x.id==='elhasel')?.reports||[];
+const candidates=[...(old.elhasel_named_report?[old.elhasel_named_report]:[]),...parallelReports].filter(r=>!r.threshold&&!r.cashThreshold&&(r.buy||r.sell));
+data.elhasel_named_report=latestPublished(candidates,'when');
+
 // Direct dated bulletins go in their own rows, never in a market comparison or median.
 const BANK_BULLETINS=[
   {id:'faisal-islamic-bank',key:'faisal-bulletin',bank:'بنك فيصل الإسلامي',url:'https://fib-sd.com/en/',table:/<table\b[^>]*\bid="currencies"[^>]*>([\s\S]*?)<\/table>/,row:/\bUS Dollar\s+([\d,.]+)\s+([\d,.]+)/},
@@ -332,7 +391,7 @@ try {
   }
   if (!items.length) throw new Error('no commodity reports');
   for(const it of items){for(const g of it.groups){g.reports=latestReports(g.reports);for(const x of g.reports)delete x.quote;}it.groups=it.groups.filter(g=>g.reports.length);}
-  const verified=items.filter(i=>i.groups.length);
+  const verified=visibleCommodityReports(items);
   if(!verified.length)throw new Error('no dated commodity reports');
   data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items: verified };
 } catch(e) { data.reports = old.reports || null; data.errors.push('reports: ' + e.message); }
@@ -434,12 +493,8 @@ try {
     const prev=priorCrops.find(i=>i.item===item.item);
     for(const pg of prev?.groups||[])if(!item.groups.some(g=>g.unitName===pg.unitName))item.groups.push({...pg,lines:[]});
     for(const g of item.groups){
-      const oldLines=prev?.groups.find(pg=>pg.unitName===g.unitName)?.lines||[], selected=new Map();
-      for(const l of [...oldLines,...g.lines]){
-        const key=[l.town,l.state,l.variety,l.transfer,l.town?'':l.src].join('|'), date=stamp(l);
-        if(date&&date>stamp(selected.get(key)||{}))selected.set(key,l);
-      }
-      g.lines=[...selected.values()];
+      const oldLines=prev?.groups.find(pg=>pg.unitName===g.unitName)?.lines||[];
+      g.lines=latestCropLines([...oldLines,...g.lines].filter(stamp),g.unitName);
     }
     item.groups=item.groups.filter(g=>g.lines.length);
   }
