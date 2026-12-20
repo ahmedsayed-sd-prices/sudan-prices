@@ -357,6 +357,30 @@ try {
   }
 } catch (e) { data.gold_local = old.gold_local || null; data.gold_local_status = 'unverified'; data.errors.push('gold: ' + e.message); }
 
+// Restore last published records from the existing archive when a feed stops listing them.
+const CITY_REFERENCES = [{"city":"الخرطوم","cash":12380,"cash_hi":12380,"cash_report":{"source":"أخبار السودان","url":"https://www.sudanakhbar.com/1888133","when":"12 ديسمبر في 11:15 ص","older":true},"transfer":null,"transfer_hi":null,"transfer_report":null}];
+const CROSS_REFERENCES = [{"code":"LYD","name":"الدينار الليبي","rate":1094.31,"rate_hi":null,"range_note":"","url":"https://elhasel.com/prices","fetched_at":"2026-12-19T01:16:18.549Z","report":{"source":"أخبار السودان","url":"https://elhasel.com/prices","when":"12 ديسمبر 2026"}}];
+const HISTORIC_BANK_SAMPLE = {"count":2,"rate":7405,"url":"https://elhasel.com/prices","reports":[{"bank":"بنك فيصل الإسلامي","when":"12 ديسمبر في 8:38 ص","source":"أخبار السودان","url":"https://www.sudanakhbar.com/1888126"},{"bank":"بنك النيل","when":"12 ديسمبر في 12:56 م","source":"خليجيون","url":"https://www.khaligyoun.com/738120/"}]};
+data.cross_references=(old.cross_references||CROSS_REFERENCES).filter(x=>!(data.cross||[]).some(y=>y.code===x.code&&y.priced_at&&y.report));
+data.bank_source_sample_reference=data.bank_source_sample||old.bank_source_sample_reference||HISTORIC_BANK_SAMPLE;
+function reconcileCities(next,prior){
+ const found=new Map(next.map(x=>[x.city,x]));
+ for(const p of prior){
+  const x=found.get(p.city)||{city:p.city};
+  for(const key of ['cash','transfer']){
+   const r=p[key+'_report'],n=x[key+'_report'];
+   if(!p[key]||!r?.url||!r?.when)continue;
+   const pAt=publishedAt(r.when),nAt=n&&publishedAt(n.when);
+   if(!x[key]||!n?.url||!nAt||nAt<=pAt){
+    const carried=!x[key]||!nAt||nAt<pAt||x[key]!==p[key]||x[key+'_hi']!==p[key+'_hi'];
+    x[key]=p[key];x[key+'_hi']=p[key+'_hi'];x[key+'_report']={...r,older:Boolean(r.older||n?.older||carried)};
+   }
+  }
+  if(x.cash||x.transfer)found.set(p.city,x);
+ }
+ return [...found.values()];
+}
+
 // Per-city dollar: the map has no markers when a city has only an old reading.
 // Use the source's named city records, the separate cash/transfer series and the actual report date.
 try {
@@ -369,8 +393,9 @@ try {
   const cite=(q)=>{const r=q?.reports?.find(r=>r.inFigure&&r.when&&r.source&&r.url);return r?{source:r.source,url:r.url,when:r.when,older:Boolean(q.stale)}:null};
   const items=names.map(o=>({city:o.name,cash:o.cash?.sell?.lo||null,cash_hi:o.cash?.sell?.hi||null,cash_report:cite(o.cash),transfer:o.transfer?.sell?.lo||null,transfer_hi:o.transfer?.sell?.hi||null,transfer_report:cite(o.transfer)})).filter(o=>o.city&&((o.cash&&o.cash_report)||(o.transfer&&o.transfer_report))).map(o=>({...o,cash:o.cash_report?o.cash:null,transfer:o.transfer_report?o.transfer:null}));
   if(names.length&&!items.length)throw new Error('cities reports missing');
-  data.cities = { source: 'الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم', url: 'https://elhasel.com/prices', fetched_at: now, items };
-} catch (e) { data.cities = old.cities || null; data.errors.push('cities: ' + e.message); }
+  const remembered=reconcileCities(old.cities?.items||[],CITY_REFERENCES);
+  data.cities = { source: 'الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم', url: 'https://elhasel.com/prices', fetched_at: now, items:reconcileCities(items,remembered) };
+} catch (e) { data.cities = {...old.cities,items:reconcileCities([],reconcileCities(old.cities?.items||[],CITY_REFERENCES))}; data.errors.push('cities: ' + e.message); }
 try {
   const html = await get('https://elhasel.com/prices');
   const u = html.replace(/\\"/g, '"');
