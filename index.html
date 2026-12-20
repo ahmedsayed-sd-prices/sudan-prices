@@ -32,6 +32,7 @@ button{font:inherit;background:var(--ac);color:var(--bg);border:0;border-radius:
 details{margin:2px 0}summary{cursor:pointer;font-size:13px;color:var(--ac)}
 .mk{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-top:1px dashed var(--bd)}
 .rep{font-size:12px;color:var(--mut);padding:4px 0;border-top:1px dashed var(--bd)}.rep q{display:block;font-size:12px}
+.price-report{display:block;padding:11px 0}.price-report .rb{width:100%}.price-report .star{float:left;margin-inline-start:10px}.price-report h3{margin:0 0 3px}.price-report .rp-line{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:5px 0;border-top:1px solid var(--bd)}.price-report .rp-line strong{white-space:nowrap;font-size:1.07em}.price-report .rp-prices{margin-top:6px;clear:both}
 .empty{color:var(--mut);font-size:14px;padding:8px}
 .f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.f input{width:120px}
 svg.ch{width:100%;height:110px;display:block;margin-top:4px}
@@ -55,7 +56,7 @@ textarea{width:100%;font:inherit;font-size:12px;color:var(--tx);background:var(-
 <button data-cat="goods">السلع الغذائية</button>
 <button data-cat="crops">المحاصيل</button><button data-cat="market">السوق الشامل</button>
 <button data-cat="basket">السلة</button>
-<button data-cat="reports">الوقود والخبز</button>
+<button data-cat="reports">التقارير</button>
 <button data-cat="src">المصادر</button>
 <button data-cat="set">⚙ إعدادات</button>
 </nav>
@@ -549,17 +550,23 @@ function latestArticleByItem(items){
 }
 function reportsSection(){
  const r=data.reports,items=latestArticleByItem(r?.items);if(!items.length)return '';
- let h=`<section data-cat="reports"><h2>تقارير الوقود والخبز والدقيق والسكر <span class="tag m">تقرير واحد لكل صنف</span></h2><div class="meta">لكل اسم هنا أحدث تقرير موثّق واحد. إن لم نجد أحدث منه، يبقى آخر تقرير معروف. الأسعار المحلية الأخرى التي لا بديل لها محفوظة في السوق الشامل.</div>`;
+ let h=`<section data-cat="reports"><h2>أحدث التقارير الموثّقة</h2><div class="meta">تقرير واحد لكل صنف، والسعر تحته من نفس التقرير. عند عدم توفر تقرير أحدث برقم موثّق يبقى آخر تقرير بسعره وتاريخه. الأسعار المحلية الأخرى في السوق الشامل.</div>`;
  for(const {name,pick,groups} of items){
+  const key='report-latest:'+reportNorm(name), f=favs.has(key)?'★':'☆';
   const quotes=[...new Map(groups.map(g=>[g.key,g])).values()];
-  h+=row('report-latest:'+reportNorm(name),[name,pick.source,...quotes.map(g=>g.context)].join(' '),`<b>${esc(name)}</b><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div>${quotes.length>1?quotes.map(g=>`<div class="meta">${esc(g.context)} · <span class="n">${esc(g.reports[0].price_text)}</span></div>`).join(''):`<div class="meta">${esc(quotes[0].context)}</div>`}`,quotes.length===1?esc(pick.price_text.replace(/^بيع /,'')):'');
+  const lines=quotes.map(g=>{const p=g.reports[0];let scope=p.scope||g.context;
+   if(p.source==='aboutmsr.com'&&name==='البنزين')scope=/10,800/.test(p.price_text)?'لتر البنزين للشركات (سعر معلن)':'لتر البنزين للوكلاء (سعر معلن)';
+   if(p.source==='راديو دبنقا'&&name==='غاز الطبخ')scope='أسطوانة غاز في ولاية الجزيرة، كما نقل التقرير';
+   return `<div class="rp-line"><span>${esc(scope)}</span><strong class="n">${esc(p.price_text.replace(/^بيع /,''))} جنيه</strong></div>`;
+  }).join('');
+  h+=`<article class="row price-report" data-k="${esc(key)}" data-s="${esc([name,pick.source,...quotes.map(g=>g.context)].join(' '))}"><button class="star" data-k="${esc(key)}" aria-label="مفضلة">${f}</button><div class="rb"><h3>${esc(name)}</h3><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div><div class="rp-prices">${lines}</div></div></article>`;
  }
  h+=`</section>`;return h;
 }
 function render(){
  if(!data)return;
  if(favs.has('cur2:EGP')){favs.delete('cur2:EGP');favs.add('cur:EGP');store.set('favs',[...favs]);}
- const main=fxSection()+convSection()+goldSection()+goodsSection()+cropsSection()+marketSection()+basketSection()+reportsSection()+srcSection()+setSection();
+ const main=fxSection()+reportsSection()+convSection()+goldSection()+goodsSection()+cropsSection()+marketSection()+basketSection()+srcSection()+setSection();
  const t=document.createElement('div');t.innerHTML=main;
  const fr=[...t.querySelectorAll('.row[data-k]')].filter(r=>favs.has(r.dataset.k)&&!r.closest('details')).map(r=>r.outerHTML).join('');
  const fav=`<section data-cat="fav"><h2>★ المفضلة</h2>${fr||'<div class="empty">اضغط ☆ بجانب أي سعر ليظهر هنا.</div>'}</section>`;
@@ -642,7 +649,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.20.6',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.20.7',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
