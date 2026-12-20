@@ -43,9 +43,9 @@ function latestReports(next=[],prior=[]){
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12834, buy: null, read_at: '2026-12-20T05:30:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▲ +8 (+0.06%)', range24: 'من 12,826 إلى 12,834',
+const BAZAAR = { sell: 12830, buy: null, read_at: '2026-12-20T11:56:00.000Z', page: 'مباشر · السوق الموازي', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▲ +27 (+0.21%)', range24: 'من 12,803 إلى 12,830',
  daily: [
-  { d: '2026-12-20', v: 12834, c: '+0.1%', o: 1 },
+  { d: '2026-12-20', v: 12830, c: '0.0%', o: 1 },
   { d: '2026-12-19', v: 12823, c: '0.0%', o: 1 },
   { d: '2026-12-18', v: 12819, c: '−0.1%', o: 1 },
   { d: '2026-12-17', v: 12762, c: '0.0%', o: 1 },
@@ -79,7 +79,7 @@ try {
   data.parallel = p;
 } catch (e) { data.errors.push('etcurrency: ' + e.message); data.parallel = (data.parallel || []).map((x) => x.id === 'etcurrency' ? { ...x, error: 'تعذرت القراءة الآلية الآن، والسعر المعروض آخر قراءة ناجحة' } : x); }
 
-let faisalEligible=false;
+const eligibleBanks=new Set();
 // 2) elhasel parallel + official + other currencies
 try {
   const raw = await get('https://elhasel.com/prices');
@@ -137,7 +137,7 @@ try {
   const chunks = raw.match(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g) || [];
   let buf = '';
   for (const c of chunks) { const cm = c.match(/\[1,("(?:[^"\\]|\\.)*")\]/); if (cm) { try { buf += JSON.parse(cm[1]); } catch (e) {} } }
-  faisalEligible=/"key":"usd\|bank\|faisal-islamic-bank\|\|\|unit\|"[^]{0,180}"bankEvidence":\{"kind":"official","eligible":true/.test(buf);
+  for(const m of buf.matchAll(/"key":"usd\|bank\|([a-z-]+)\|\|\|unit\|"[^]{0,180}"bankEvidence":\{"kind":"official","eligible":true/g))eligibleBanks.add(m[1]);
   const cc=new Map((old.cross||[]).map(x=>[x.code,x]));
   for(const x of cross){
     const key=x.code.toLowerCase()+'|parallel||||unit|';
@@ -264,24 +264,31 @@ try {
   data.goods = { source: 'برنامج الأغذية العالمي (WFP) عبر HDX', url: 'https://data.humdata.org/dataset/wfp-food-prices-for-sudan', month: lastAll, dataset_modified: pkg.last_modified, license: 'CC BY-IGO', fetched_at: now, items };
 } catch (e) { data.errors.push('wfp: ' + e.message); }
 
-// A dated rate from one bank is a bank quote, never a median.
-const bankUrl='https://fib-sd.com/en/';
-data.single_bank_reference=old.single_bank_reference||null;
-try {
-  if(data.bank_coverage?.eligible===1&&faisalEligible){
-    const raw=await get(bankUrl), tbl=raw.match(/<table\b[^>]*\bid="currencies"[^>]*>([\s\S]*?)<\/table>/);
-    const row=tbl&&strip(tbl[1]).match(/\bUS Dollar\s+([\d,.]+)\s+([\d,.]+)\s+([\d,.]+)\b/);
-    const d=strip(raw).match(/Exchange rates updated date:\s*(\d{4}-\d{2}-\d{2})/i)?.[1];
-    const today=new Date(Date.parse(now)+7200000).toISOString().slice(0,10),yesterday=new Date(Date.parse(now)-79200000).toISOString().slice(0,10);
-    const buy=row&&num(row[1]),sell=row&&num(row[2]);
-    if(Number.isFinite(buy)&&Number.isFinite(sell)&&buy>0&&sell>=buy&&(d===today||d===yesterday)){
-      const prev=data.single_bank_reference;
-      if(!prev||d>prev.date)data.single_bank_reference={bank:'بنك فيصل الإسلامي',buy,sell,date:d,url:bankUrl};
-      const saved=data.single_bank_reference;
-      if(saved.date===d&&saved.buy===buy&&saved.sell===sell)data.single_bank=saved;
-    }
-  }
-} catch(e) {data.errors.push('faisal bank bulletin: '+e.message);}
+// Direct dated bulletins go in their own rows, never in a market comparison or median.
+const BANK_BULLETINS=[
+  {id:'faisal-islamic-bank',key:'faisal-bulletin',bank:'بنك فيصل الإسلامي',url:'https://fib-sd.com/en/',table:/<table\b[^>]*\bid="currencies"[^>]*>([\s\S]*?)<\/table>/,row:/\bUS Dollar\s+([\d,.]+)\s+([\d,.]+)/},
+  {id:'united-capital-bank',key:'ucb-bulletin',bank:'بنك المال المتحد',url:'https://ucb-sd.com/',table:/<table\b[^>]*\bclass="ucb-fx-table"[^>]*>([\s\S]*?)<\/table>/,row:/\bUSD\s+([\d,.]+)\s+([\d,.]+)/}
+];
+const remembered=new Map((old.bank_bulletin_references||[]).map(x=>[x.key,x]));
+if(old.single_bank_reference&&!remembered.has('faisal-bulletin'))remembered.set('faisal-bulletin',{...old.single_bank_reference,key:'faisal-bulletin'});
+data.bank_bulletins=[];
+for(const bank of BANK_BULLETINS){
+ if(!eligibleBanks.has(bank.id))continue;
+ try{
+  const raw=await get(bank.url), tbl=raw.match(bank.table), row=tbl&&strip(tbl[1]).match(bank.row), text=strip(raw);
+  const d=text.match(/Exchange rates updated date:\s*(\d{4}-\d{2}-\d{2})/i)?.[1];
+  const u=text.match(/Last updated:\s*(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}:\d{2})\s*\(Sudan time\)/i);
+  const date=bank.key==='ucb-bulletin'?(u&&`${u[3]}-${u[2]}-${u[1]}`):d, time=bank.key==='ucb-bulletin'&&u?u[4]:null;
+  const today=new Date(Date.parse(now)+7200000).toISOString().slice(0,10), yesterday=new Date(Date.parse(now)-79200000).toISOString().slice(0,10);
+  const buy=row&&num(row[1]),sell=row&&num(row[2]), priced_at=date&&new Date(`${date}T${time||'00:00'}:00+02:00`).getTime();
+  if(!Number.isFinite(buy)||!Number.isFinite(sell)||buy<=0||sell<buy||!Number.isFinite(priced_at)||priced_at>Date.parse(now)+300000||(date!==today&&date!==yesterday))continue;
+  const prev=remembered.get(bank.key), prevAt=prev?.priced_at||`${prev?.date}T00:00:00+02:00`;
+  if(!prev||priced_at>Date.parse(prevAt))remembered.set(bank.key,{key:bank.key,bank:bank.bank,url:bank.url,buy,sell,date,time,priced_at:new Date(priced_at).toISOString()});
+  const saved=remembered.get(bank.key);
+  if(saved.date===date&&saved.buy===buy&&saved.sell===sell&&priced_at===Date.parse(saved.priced_at||prevAt))data.bank_bulletins.push(saved);
+ }catch(e){data.errors.push(bank.key+': '+e.message);}
+}
+data.bank_bulletin_references=[...remembered.values()];
 
 // Recent commodity reports. Preserve each report, its unit/context and original date.
 try {
