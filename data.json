@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "12 ديسمبر"
  },
- "generated_at": "2026-12-19T21:45:28.043Z",
+ "generated_at": "2026-12-20T01:14:37.786Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12884.93,
-   "buy": 12833.53,
-   "fetched_at": "2026-12-19T21:45:28.043Z",
-   "note": "رصدهم 2026-12-19 21:41 UTC · يتحدث كل ساعة"
+   "sell": 12954.99,
+   "buy": 12836.53,
+   "fetched_at": "2026-12-20T01:14:37.786Z",
+   "note": "رصدهم 2026-12-20 01:11 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": 13000,
    "buy": 12700,
    "buy_hi": null,
-   "fetched_at": "2026-12-19T21:45:28.043Z",
-   "note": "آخر سعر عندهم قبل 20 ساعة",
+   "fetched_at": "2026-12-20T01:14:37.786Z",
+   "note": "آخر سعر عندهم قبل يوم الدولار",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -182,7 +182,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-19T21:45:28.043Z",
+  "fetched_at": "2026-12-20T01:14:37.786Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5780,7 +5780,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T21:45:28.043Z",
+  "fetched_at": "2026-12-20T01:14:37.786Z",
   "items": [
    {
     "name": "البنزين",
@@ -7468,19 +7468,19 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T21:45:28.043Z",
+  "fetched_at": "2026-12-20T01:14:37.786Z",
   "items": []
  },
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-19T21:45:28.043Z",
+  "fetched_at": "2026-12-20T01:14:37.786Z",
   "items": [
    {
     "item": "sorghum",
     "name": "الذرة",
     "markets": 8,
-    "ago": "قبل 11 يوماً",
+    "ago": "قبل 12 يوماً",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7862,7 +7862,7 @@
     "item": "wheat",
     "name": "القمح",
     "markets": 2,
-    "ago": "قبل 21 يوماً",
+    "ago": "قبل 22 يوماً",
     "groups": [
      {
       "unitName": "للجوال",
@@ -7908,7 +7908,7 @@
     "item": "sesame",
     "name": "السمسم",
     "markets": 1,
-    "ago": "قبل 26 يوماً",
+    "ago": "قبل 27 يوماً",
     "groups": [
      {
       "unitName": "للقنطار",
@@ -9613,10 +9613,18 @@
    "etcurrency": 12884.93,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-20T01:14:37.786Z",
+   "bazaar": null,
+   "elhasel": null,
+   "etcurrency": 12954.99,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-19T21:45:28.043Z",
+  "fetched_at": "2026-12-20T01:14:37.786Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
