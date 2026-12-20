@@ -352,10 +352,12 @@ function basketSection(){
 function cropsSection(){
  const c=data.crops;if(!c||!c.items||!c.items.length)return '';
  let h=`<section data-cat="crops"><h2>بورصة المحاصيل <span class="tag m">تقارير صحف</span></h2><div class="meta">أسعار المحاصيل في أسواق الولايات كما نشرتها الصحف، جمعها ${link(c.url,c.source)} · جُلب: ${when(c.fetched_at)}. كل سعر بسوقه وتاريخه ومصدره، لآخر 30 يوماً تقريباً.</div>`;
- for(const it of c.items){h+=`<h3>${esc(it.name)} <span class="meta">${it.markets} ${it.markets===1?'سوق':'أسواق'} · ${esc(it.ago)}</span></h3>`;
+ for(const it of c.items){
+  const head=it.groups.flatMap(g=>latestCropLines(g.lines,g.unitName)).sort((a,b)=>reportStamp(b.src_when||b.day)-reportStamp(a.src_when||a.day))[0];
+  h+=`<h3>${esc(it.name)} <span class="meta">${it.markets} ${it.markets===1?'سوق':'أسواق'}</span></h3>${head?`<div class="meta">أحدث تقرير: ${link(head.src_url,head.src)} · ${esc(head.src_when||head.day)}</div>`:''}`;
   for(const g of it.groups){if(g.unitName!=='الوحدة غير مذكورة في المصدر')h+=`<div class="meta">${esc(g.unitName)}:</div>`;
    for(const l of latestCropLines(g.lines,g.unitName)){const price=l.lo===l.hi?fmt(l.lo):fmt(l.lo)+' – '+fmt(l.hi);
-    h+=row('crop:'+it.item+'|'+(l.town||'')+'|'+(l.variety||'')+'|'+l.lo,it.name+' '+(l.town||'')+' '+(l.variety||''),`<b>${esc(l.town||'دون ذكر بلدة')}</b> <span class="meta">${esc([l.state,l.variety].filter(Boolean).join(' · '))}</span>${l.transfer?' <span class="tag c">تحويل</span>':''}${l.stale?' <span class="tag m">أقدم من أسبوع</span>':''}<div class="meta">${esc(l.day)} (${esc(l.ago)})${l.src?' · '+link(l.src_url,l.src)+' · '+esc(l.src_when):''}</div>`,price)}}}
+    h+=row('crop:'+it.item+'|'+(l.town||'')+'|'+(l.variety||'')+'|'+l.lo,it.name+' '+(l.town||'')+' '+(l.variety||''),`<b>${esc(l.town||'دون ذكر بلدة')}</b> <span class="meta">${esc([l.state,l.variety].filter(Boolean).join(' · '))}</span>${l.transfer?' <span class="tag c">تحويل</span>':''}${l.stale?' <span class="tag m">أقدم من أسبوع</span>':''}<div class="meta">${esc(l.day)} (${esc(l.ago)})${l.src?' · '+esc(l.src)+' · '+esc(l.src_when):''}</div>`,price)}}}
  h+=`<div class="note">الوحدات تختلف بين الأسواق (جوال، أردب، قنطار، طن) وأحجامها غير موحدة، فلا تُحوَّل الأسعار بين وحدة وأخرى ولا تُقارن إلا بالوحدة نفسها. تقارير منشورة وليست أسعاراً رسمية.</div></section>`;return h;
 }
 // Use report dates, not the time the data file was fetched. An item date takes
@@ -471,7 +473,8 @@ function marketSection(){
  const context={banks:[...(data.bank_bulletins||[]),...(data.bank_bulletin_references||[])],cross:allCross(),usd:rates().par[0],usdBuy:(data.parallel||[]).some(x=>x.id==='elhasel'&&x.buy&&x.reports?.some(r=>r.buy===x.buy&&r.url))};
  const current=allCurrent.flatMap(v=>{const replacing=isFx(v)&&canReplaceMarketRow(v,context);return replacing===true||replacing==='both'?[]:[replacing?{...v,i:{...v.i,...replacing},carried:true}:v];});
  const seenQuote=(v,x)=>x.code==='LYD'&&MARKET_FX_CODES.get(marketNorm(v.i.name))==='LYD'&&Number(String(v.i.price).replace(/,/g,''))===x.rate;
- const reports=visibleCommodityReports(data.reports?.items).flatMap(i=>i.groups);
+ const commodity=visibleCommodityReports(data.reports?.items), reports=commodity.flatMap(i=>i.groups);
+ const headlineSources=new Map(latestArticleByItem(data.reports?.items).map(i=>[reportNorm(i.name),i.pick.url]));
  const display=current.filter(v=>!(data.cross_references||[]).some(x=>seenQuote(v,x))&&!replacedByCommodityReport(v,reports));
  // Preserve existing favorites when a published price is superseded.
  let migrated=false;
@@ -481,13 +484,17 @@ function marketSection(){
  const reported=v=>[v.date||'التاريخ غير مذكور',v.minute>=0?new Intl.DateTimeFormat('ar-SD',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(new Date(Date.UTC(2026,0,1,0,v.minute-120))):''].filter(Boolean).join('، ');
  const price=i=>typeof i.price==='number'?fmt(i.price,4):esc(i.price);
  const source=({l,i})=>{const url=i.url||l.url, name=i.src||l.source;return url?link(url,name):esc(name)};
- const cats=[...new Set(display.map(v=>v.i.cat))].sort((a,b)=>a.localeCompare(b,'ar'));
+ const savedLocal=commodity.flatMap(it=>it.groups.filter(g=>g.reports[0].url!==headlineSources.get(reportNorm(it.name))).map(g=>({name:it.name,g,r:g.reports[0]})));
+ const cats=[...new Set([...display.map(v=>v.i.cat),...(savedLocal.length?['أسعار محلية محفوظة']:[])])].sort((a,b)=>a.localeCompare(b,'ar'));
  let h=`<section data-cat="market"><h2>السوق الشامل</h2><h3>آخر الأسعار المنشورة</h3><div class="meta">آخر سعر متاح لكل صنف في نفس السوق والوحدة ونوع التسعير. يبقى بتاريخ نشره حتى يأتي سعر أحدث. الأسعار بالجنيه السوداني.</div>`;
  h+=`<div class="sel" id="ml-filter"><label for="ml-cat">القسم</label><select id="ml-cat"><option value="">كل الأقسام</option>${cats.map(c=>`<option value="${esc(c)}"${c===marketCat?' selected':''}>${esc(c)}</option>`).join('')}</select><span id="ml-count" class="meta" aria-live="polite"></span></div>`;
  h+='<div id="ml-current">';
  for(const v of display){
   const {i,fav}=v, market=label(v);
   h+=`<div data-market-group="${esc(i.cat)}">`+row(fav,[i.name,i.cat,market,i.unit].join(' '),`<b>${esc(i.name)}</b> <span class="meta">/ ${esc(i.unit)}</span>${i.upto?' <span class="tag o">حتى (سقف)</span>':''}${i.range?' <span class="tag o">نطاق</span>':''}${v.carried||isFx(v)?' <span class="tag m">آخر سعر محفوظ</span>':''}<div class="meta">${esc(market)} · ${esc(reported(v))} · ${source(v)}</div>`,price(i))+'</div>';
+ }
+ for(const {name,g,r} of savedLocal){const key='rep:'+name+'|'+g.context;
+  h+=`<div data-market-group="أسعار محلية محفوظة">`+row(key,[name,g.context,r.source].join(' '),`<b>${esc(name)}</b> · ${esc(g.context)} <span class="tag m">آخر سعر محفوظ</span><div class="meta">${esc(r.source)} · ${esc(r.date_text)}</div>`,esc(r.price_text.replace(/^بيع /,'')))+'</div>';
  }
  h+=`</div><button type="button" id="ml-more" class="ghost" hidden></button>`;
  const showRefs=(id,title,rows)=>rows.length?`<details id="${id}" class="note market-ref"><summary>${title} (${rows.length})</summary><div class="meta">أسعار محفوظة بتواريخها ومصادرها، لا تحل محل سعر أحدث ولا تدخل في حسابات التطبيق.</div>${rows.map(v=>`<div class="rep" data-s="${esc([v.i.name,v.i.cat,label(v),v.i.unit].join(' '))}"><b>${esc(v.i.name)}</b> · ${price(v.i)} · ${esc(v.i.unit)} · ${esc(label(v))} · ${esc(reported(v))} · ${source(v)}</div>`).join('')}</details>`:'';
@@ -528,15 +535,26 @@ function setSection(){
  const inst=deferredInstall?`<button id="ins">ثبّت التطبيق على الشاشة الرئيسية</button>`:`<div class="meta">اندرويد (كروم): القائمة ⋮ ثم "إضافة إلى الشاشة الرئيسية". آيفون (سفاري): مشاركة ثم "إضافة إلى الشاشة الرئيسية". إن كان مثبتاً فلا حاجة.</div>`;
  return `<section data-cat="set"><h2>⚙ إعدادات</h2><h3>حجم الخط</h3><div class="sel"><select id="fs-s"><option value="" ${fs===''?'selected':''}>عادي</option><option value="lg" ${fs==='lg'?'selected':''}>كبير</option><option value="xl" ${fs==='xl'?'selected':''}>كبير جداً</option></select></div><h3>التثبيت</h3>${inst}<h3>نسخة احتياطية للإعدادات</h3><div class="meta">المفضلة والتنبيهات والسوق والسلة محفوظة على جهازك فقط. انسخ النص للاحتفاظ به أو للنقل لجهاز آخر.</div><textarea id="bk-t" placeholder="الصق هنا للاسترجاع"></textarea><div class="f"><button id="bk-c">عرض ونسخ النسخة</button><button id="bk-r" class="ghost">استرجاع من النص</button></div><div id="bk-m" class="meta"></div></section>`;
 }
-function reportsSection(){
- const r=data.reports, items=visibleCommodityReports(r?.items);if(!items.length)return '';
- let h=`<section data-cat="reports"><h2>الوقود والخبز والدقيق والسكر <span class="tag m">آخر التقارير المنشورة</span></h2><div class="meta">أحدث تقرير موثّق لكل صنف ومدينة ووحدة ونوع سعر، عبر ${link(r.url,r.source)}. إذا لم نجد بديلاً أحدث، يبقى آخر تقرير بسعره وتاريخه ومصدره.</div>`;
- for(const it of items){h+=`<h3>${esc(it.name)}</h3>`;
-  for(const g of it.groups){const x=g.reports[0], id='rep:'+it.name+'|'+g.context;
-   h+=row(id,[it.name,g.context,x.source].join(' '),`<b>${esc(it.name)}</b> <span class="meta">${esc(g.context)}</span>${g.carried||it.carried?' <span class="tag m">آخر سعر محفوظ</span>':''}<div class="meta">${link(x.url,x.source)} · ${esc(x.date_text)}</div>`,esc(x.price_text.replace(/^بيع /,'')));
-  }
+function latestArticleByItem(items){
+ const topics=new Map();
+ for(const it of visibleCommodityReports(items)){
+  const key=reportNorm(it.name).replace(/^ال/,'');
+  if(!topics.has(key))topics.set(key,{name:it.name,groups:[]});
+  topics.get(key).groups.push(...it.groups);
  }
- h+=`<div class="note">هذه تقارير منشورة وليست أسعاراً رسمية. لا نخلط بين السعر المعلن وسعر السوق أو بين مدن ووحدات مختلفة.</div></section>`;return h;
+ return [...topics.values()].map(it=>{
+  const rows=it.groups.slice().sort((a,b)=>b.at-a.at), pick=rows[0]?.reports[0];
+  return {name:it.name,pick,groups:rows.filter(g=>g.reports[0].url===pick?.url&&g.at===rows[0]?.at)};
+ }).filter(i=>i.pick);
+}
+function reportsSection(){
+ const r=data.reports,items=latestArticleByItem(r?.items);if(!items.length)return '';
+ let h=`<section data-cat="reports"><h2>تقارير الوقود والخبز والدقيق والسكر <span class="tag m">تقرير واحد لكل صنف</span></h2><div class="meta">لكل اسم هنا أحدث تقرير موثّق واحد. إن لم نجد أحدث منه، يبقى آخر تقرير معروف. الأسعار المحلية الأخرى التي لا بديل لها محفوظة في السوق الشامل.</div>`;
+ for(const {name,pick,groups} of items){
+  const quotes=[...new Map(groups.map(g=>[g.key,g])).values()];
+  h+=row('report-latest:'+reportNorm(name),[name,pick.source,...quotes.map(g=>g.context)].join(' '),`<b>${esc(name)}</b><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div>${quotes.length>1?quotes.map(g=>`<div class="meta">${esc(g.context)} · <span class="n">${esc(g.reports[0].price_text)}</span></div>`).join(''):`<div class="meta">${esc(quotes[0].context)}</div>`}`,quotes.length===1?esc(pick.price_text.replace(/^بيع /,'')):'');
+ }
+ h+=`</section>`;return h;
 }
 function render(){
  if(!data)return;
@@ -624,7 +642,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.20.5',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.20.6',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
