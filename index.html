@@ -549,6 +549,11 @@ function spotReport(i,g){
  let scope=r.scope||g.context, full=g.context+' '+scope;
  let basis=r.basis||spotBasis(full);
  let unit=spotUnit(t[0],scope)||spotUnit(t[0],g.context);
+ if(t[0]==='غاز الطبخ'){
+  // Original articles name the package and quote basis even when the feed doesn't.
+  if(/181987|575745|1887839/.test(r.url))unit='cyl:12.5';
+  if(r.url.endsWith('/1887839')&&g.context.includes('كسلا'))basis='distribution';
+ }
  if(t[0]==='بنزين'&&r.url.endsWith('/1883371')){
   if(/15,755/.test(r.price_text))unit='l';
   if(/70,897|75,640/.test(r.price_text))unit='gal';
@@ -572,7 +577,9 @@ function spotReport(i,g){
 function newerSpot(old,next){
  if(!old||!next||old.topic!==next.topic||old.id===next.id||old.basis!==next.basis)return false;
  if(old.brand!==next.brand)return false;
- if((!old.places.length&&!['dealer','wholesale'].includes(old.basis))||old.places.length!==next.places.length||!old.places.every(p=>next.places.includes(p)))return false;
+ if(old.places.length||next.places.length){
+  if(!old.places.some(p=>next.places.includes(p)))return false;
+ }else if(!['dealer','wholesale'].includes(old.basis))return false;
  if(old.unit!==next.unit){
   // Without independent size evidence only the same named large sugar quote
   // is superseded by the newer explicitly scoped 50 kg market observation.
@@ -584,12 +591,39 @@ function newerSpot(old,next){
  if(next.day<old.day||next.day===old.day&&!(old.at&&next.at>old.at))return false;
  return true;
 }
-function hasNewerSpot(old,pool){return Boolean(old&&pool.some(x=>newerSpot(old,x)));}
+// A combined tariff loses only the named localities covered by newer quotes.
+// A state-wide baseline is a different location key from any district in it.
+function remainingSpotPlaces(old,pool){
+ if(!old||!old.places.length)return null;
+ return old.places.filter(place=>!pool.some(next=>next.places.includes(place)&&newerSpot(old,next)));
+}
+function hasNewerSpot(old,pool){
+ if(!old)return false;
+ const left=remainingSpotPlaces(old,pool);
+ return left?left.length===0:pool.some(next=>newerSpot(old,next));
+}
+function spotNames(places){return places.map(p=>localeByKey.get(p)||p).join('، ');}
+function spotLabel(old,left){
+ const unit=old.unit==='l'?'للتر':old.unit==='gal'?'للجالون':old.unit==='cyl:12.5'?'لأسطوانة 12.5 كغم':old.unit==='cyl'?'للأسطوانة':old.unit.startsWith('kg:')?'لـ '+old.unit.slice(3)+' كغم':'';
+ return (old.basis==='announced'?'السعر المعلن':old.basis==='distribution'?'سعر مراكز التوزيع':'سعر السوق')+' في '+spotNames(left)+(unit?'، '+unit:'');
+}
+function limitMarketPlace(v,pool){
+ const old=spotMarket(v),left=remainingSpotPlaces(old,pool);
+ if(!left||left.length===old.places.length)return [v];
+ if(!left.length)return [];
+ const name=old.topic+' · '+spotLabel(old,left);
+ return [{...v,locality:spotNames(left),i:{...v.i,name}}];
+}
 
 // These original publications supply local quote tiers missing from the crawl.
 // Their URLs, values and publication dates remain paired on the displayed row.
 const fuelStatesSource="https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a";
 const checkedLocalQuotes=[
+ ['غاز الطبخ','السعر المعلن الدامر، للأسطوانة','التسعيرة الرسمية للمستهلك في الدامر، أسطوانة 12.5 كغم (سارية من 9 ديسمبر)','18 ديسمبر 2026 في 5:14 م','276,000','الحاصل، نقلاً عن تاق برس','https://elhasel.com/news/story/407','announced'],
+ ['غاز الطبخ','السعر المعلن مروي، للأسطوانة','التسعيرة الرسمية للمستهلك في مروي، أسطوانة 12.5 كغم','18 ديسمبر 2026 في 5:14 م','295,000','الحاصل، نقلاً عن تاق برس','https://elhasel.com/news/story/407','announced'],
+ ['غاز الطبخ','سعر مراكز التوزيع في كسلا، أسطوانة 12.5 كغم','سعر أسطوانة 12.5 كغم في مراكز توزيع محلية كسلا','18 ديسمبر 2026 في 5:14 م','263,500','الحاصل، نقلاً عن تاق برس','https://elhasel.com/news/story/407','distribution'],
+ ['غاز الطبخ','سعر مستودع الدبة، أسطوانة 12.5 كغم','سعر أسطوانة 12.5 كغم داخل المستودع في الدبة، وليس سعر التوزيع','10 ديسمبر 2026 في 2:13 م','276,675','المشهد السوداني','https://almashhadalsudani.com/economic-news/181987/','depot'],
+
  ...[
   ['الجزيرة','للتر','13,280','تسعيرة المحطات في الجزيرة للتر، سارية من 18 ديسمبر'],
   ['الجزيرة','للجالون','59,760','تسعيرة المحطات في الجزيرة للجالون، سارية من 18 ديسمبر'],
@@ -611,6 +645,11 @@ const checkedLocalQuotes=[
 ];
 function localQuoteLabel(g,r){
  if(r.scope)return r.scope;
+ if(g.key.startsWith('غاز الطبخ|')){
+  if(r.url.endsWith('/1887839'))return 'سعر أسطوانة 12.5 كغم في مراكز التوزيع بكسلا';
+  if(/181987|575745/.test(r.url)){const places=spotPlaces(g.context);if(places.length)return 'التسعيرة الرسمية للمستهلك في '+spotNames(places)+'، أسطوانة 12.5 كغم';}
+ }
+ if(g.key.startsWith('البنزين|')&&r.url.endsWith('/572809'))return g.context.replace('سعر السوق','السوق غير الرسمي خارج المحطات');
  if(r.url.endsWith('/1885665')){
   if(g.key.startsWith('السكر|'))return 'سكر أم درمان، جوال 50 كغم';
   if(g.key.startsWith('الدقيق|'))return 'دقيق أم درمان، جوال 25 كغم';
@@ -627,6 +666,7 @@ function mergeLocalQuotes(items){
 const localityLabels=['أم درمان','وادي حلفا','ود مدني','الخرطوم','بورتسودان','كوستي','القضارف','كسلا','الجزيرة','بربر','الدامر','عطبرة','القطينة','ربك','الدويم','أبو حمد','شندي','المتمة','مروي','البحيرة','الأبيض','نيالا','زالنجي','الدبة','الشمالية','النيل الأبيض','نهر النيل','الزيداب','العبيدية','التضامن','النية','الغابة'];
 const localeByKey=new Map(localityLabels.map(x=>[reportNorm(x).replace(/^ابو حمد$/,'ابوحمد'),x]));
 function marketPlaceLabel(v){
+ if(v.locality)return v.locality;
  if(v.l.market==='البنوك')return marketBank[v.l.id]||v.l.title;
  if(!['fuel-states','gas-states','bread-cities','halfa-veg'].includes(v.l.id))return v.l.market;
  const places=spotPlaces(v.i.name);
@@ -644,7 +684,7 @@ function marketSection(){
  const commodity=visibleCommodityReports(mergeLocalQuotes(data.reports?.items)), reports=commodity.flatMap(i=>i.groups);
  const spots=[...commodity.flatMap(i=>i.groups.map(g=>spotReport(i,g))),...current.map(spotMarket)].filter(Boolean);
  const headlineSources=new Map(latestArticleByItem(data.reports?.items).map(i=>[reportNorm(i.name),i.pick.url]));
- const display=current.filter(v=>!(data.cross_references||[]).some(x=>seenQuote(v,x))&&!replacedByCommodityReport(v,reports)&&!hasNewerSpot(spotMarket(v),spots));
+ const display=current.filter(v=>!(data.cross_references||[]).some(x=>seenQuote(v,x))&&!replacedByCommodityReport(v,reports)&&!hasNewerSpot(spotMarket(v),spots)).flatMap(v=>limitMarketPlace(v,spots));
  // Preserve existing favorites when a published price is superseded.
  let migrated=false;
  for(const v of display)if(v.aliases.some(k=>k!==v.fav&&favs.has(k))){v.aliases.filter(k=>k!==v.fav).forEach(k=>favs.delete(k));favs.add(v.fav);migrated=true}
@@ -653,7 +693,14 @@ function marketSection(){
  const reported=v=>[v.date||'التاريخ غير مذكور',v.minute>=0?new Intl.DateTimeFormat('ar-SD',{timeZone:tz,hour:'numeric',minute:'2-digit'}).format(new Date(Date.UTC(2026,0,1,0,v.minute-120))):''].filter(Boolean).join('، ');
  const price=i=>typeof i.price==='number'?fmt(i.price,4):esc(i.price);
  const source=({l,i})=>{const url=i.url||l.url, name=i.src||l.source;return url?link(url,name):esc(name)};
- const savedLocal=commodity.flatMap(it=>it.groups.filter(g=>g.reports[0].url!==headlineSources.get(reportNorm(it.name))&&!hasNewerSpot(spotReport(it,g),spots)).map(g=>({name:it.name,g,r:g.reports[0]})));
+ const savedLocal=commodity.flatMap(it=>it.groups.flatMap(g=>{
+  const r=g.reports[0],old=spotReport(it,g);
+  if(r.url===headlineSources.get(reportNorm(it.name))||hasNewerSpot(old,spots))return [];
+  // This bulletin's range summarizes the same municipal rows. It is not an extra local quote.
+  if(it.name==='غاز الطبخ'&&r.url.endsWith('/181987/')&&g.context==='السعر المعلن للأسطوانة')return [];
+  const left=remainingSpotPlaces(old,spots), partial=left&&left.length<old.places.length;
+  return [{name:it.name,g,r,displayLabel:partial?spotLabel(old,left):localQuoteLabel(g,r),searchLabel:partial?spotNames(left):g.context}];
+ }));
  const cats=[...new Set([...display.map(v=>v.i.cat),...(savedLocal.length?['أسعار محلية محفوظة']:[])])].sort((a,b)=>a.localeCompare(b,'ar'));
  let h=`<section data-cat="market"><h2>السوق الشامل</h2><h3>آخر الأسعار المنشورة</h3><div class="meta">آخر سعر متاح لكل صنف في نفس السوق والوحدة ونوع التسعير. يبقى بتاريخ نشره حتى يأتي سعر أحدث. الأسعار بالجنيه السوداني.</div>`;
  h+=`<div class="sel" id="ml-filter"><label for="ml-cat">القسم</label><select id="ml-cat"><option value="">كل الأقسام</option>${cats.map(c=>`<option value="${esc(c)}"${c===marketCat?' selected':''}>${esc(c)}</option>`).join('')}</select><span id="ml-count" class="meta" aria-live="polite"></span></div>`;
@@ -662,12 +709,12 @@ function marketSection(){
   const {i,fav}=v, market=label(v);
   h+=`<div data-market-group="${esc(i.cat)}">`+row(fav,[i.name,i.cat,market,i.unit].join(' '),`<b>${esc(i.name)}</b> <span class="meta">/ ${esc(i.unit)}</span>${i.upto?' <span class="tag o">حتى (سقف)</span>':''}${i.range?' <span class="tag o">نطاق</span>':''}${v.l.id==='gas-states'?' <span class="tag c">تسعيرة معلنة</span>':''}${v.carried||isFx(v)?' <span class="tag m">آخر سعر محفوظ</span>':''}<div class="meta">${esc(market)} · ${esc(reported(v))} · ${source(v)}</div>`,price(i))+'</div>';
  }
- for(const {name,g,r} of savedLocal){const key='rep:'+name+'|'+g.context;
-  h+=`<div class="local-quote" data-market-group="أسعار محلية محفوظة">`+row(key,[name,g.context,localQuoteLabel(g,r),r.source].join(' '),`<b>${esc(name)} · ${esc(localQuoteLabel(g,r))}</b> <span class="tag m">آخر سعر لهذا السياق</span><div class="meta">${link(r.url,r.source)} · ${esc(r.date_text)}</div>`,esc(r.price_text.replace(/^بيع /,'')))+'</div>';
+ for(const {name,g,r,displayLabel,searchLabel} of savedLocal){const key='rep:'+name+'|'+g.context;
+  h+=`<div class="local-quote" data-market-group="أسعار محلية محفوظة">`+row(key,[name,searchLabel,displayLabel,r.source].join(' '),`<b>${esc(name)} · ${esc(displayLabel)}</b> <span class="tag m">آخر سعر لهذا السياق</span><div class="meta">${link(r.url,r.source)} · ${esc(r.date_text)}</div>`,esc(r.price_text.replace(/^بيع /,'')))+'</div>';
  }
  h+=`</div><button type="button" id="ml-more" class="ghost" hidden></button>`;
  const showRefs=(id,title,rows)=>rows.length?`<details id="${id}" class="note market-ref"><summary>${title} (${rows.length})</summary><div class="meta">أسعار محفوظة بتواريخها ومصادرها، لا تحل محل سعر أحدث ولا تدخل في حسابات التطبيق.</div>${rows.map(v=>`<div class="rep" data-s="${esc([v.i.name,v.i.cat,label(v),v.i.unit].join(' '))}"><b>${esc(v.i.name)}</b> · ${price(v.i)} · ${esc(v.i.unit)} · ${esc(label(v))} · ${esc(reported(v))} · ${source(v)}</div>`).join('')}</details>`:'';
- h+=showRefs('ml-held-ref','أسعار محفوظة لم نتأكد من ترتيبها',held.filter(v=>(!isFx(v)||!canReplaceMarketRow(v,context))&&!hasNewerSpot(spotMarket(v),spots)));
+ h+=showRefs('ml-held-ref','أسعار محفوظة لم نتأكد من ترتيبها',held.filter(v=>(!isFx(v)||!canReplaceMarketRow(v,context))&&!hasNewerSpot(spotMarket(v),spots)).flatMap(v=>limitMarketPlace(v,spots)));
 h+=`<details class="market-extra"><summary>أصناف بلا سعر منشور والوحدات</summary><div class="meta">لم نجد لهذه الأصناف سعراً منشوراً بمصدر موثوق. لن نضع رقماً قبل توفر مصدر.</div>`;
  for(const u of (m.unpriced||[]))h+=`<div class="rep"><b>${esc(u.cat)}</b><div class="meta">${u.names.map(esc).join(' · ')}</div></div>`;
  h+=`<div class="note">${(m.units||[]).map(u=>'<b>'+esc(u[0])+'</b>: '+esc(u[1])).join('<br>')}</div></details></section>`;return h;
@@ -821,7 +868,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.20.8',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.20.9',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
