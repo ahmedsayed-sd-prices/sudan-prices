@@ -104,8 +104,9 @@ const allCross=()=>{const rows=(data.cross||[]).filter(x=>x.priced_at&&x.report&
 const alerts0=()=>{let a=store.get('alerts',null);if(a)return a;const o=store.get('alert',null);return o?[{src:'p:'+o.src,dir:o.dir,val:o.val}]:[]};
 let alerts=alerts0(),mkSel=store.get('mk',''),gSort=store.get('gs','cat'),hRange=store.get('hr','7d'),basket=store.get('basket',{}),deferredInstall=null;
 const valOf=src=>{if(!data)return null;const[t,k]=src.split(':');if(t==='p'){const x=rates().par.find(z=>z.id===k);return x&&usdForCalc(x)?{v:x.sell,n:'الدولار ('+x.name.split(' ')[0]+')'}:null}const x=allCross().find(z=>z.code===k);return x&&!x.rate_hi&&!x.unclassified?{v:x.rate,n:x.name}:null};
-const prevOf=key=>{const h=(data.history||[]).filter(e=>e[key]);if(h.length<2)return null;const last=h[h.length-1],tg=Date.now()-20*36e5;let ref=null;for(let i=h.length-2;i>=0;i--){if(new Date(h[i].t)<=tg){ref=h[i];break}}if(!ref)ref=h[0];if(new Date(last.t)-new Date(ref.t)<36e5)return null;return ref};
-const chg=(key,cur)=>{const r=prevOf(key);if(!r)return '';const d=cur-r[key],p=d/r[key]*100;if(Math.abs(p)<0.05)return `<span class="meta">بلا تغيير ${ago(r.t)}</span>`;return `<span class="${d>0?'up':'down'} n">${d>0?'▲ +':'▼ '}${fmt(d)} (${fmt(p,1)}٪)</span> <span class="meta">${ago(r.t)}</span>`};
+const quoteTime=(point,key)=>key==='bazaar'&&point.bazaar_read_at?point.bazaar_read_at:point.t;
+const prevOf=key=>{const h=(data.history||[]).filter(e=>e[key]);if(h.length<2)return null;const last=h[h.length-1],tg=Date.now()-20*36e5;let ref=null;for(let i=h.length-2;i>=0;i--){if(new Date(quoteTime(h[i],key))<=tg){ref=h[i];break}}if(!ref)ref=h[0];if(new Date(quoteTime(last,key))-new Date(quoteTime(ref,key))<36e5)return null;return ref};
+const chg=(key,cur)=>{const r=prevOf(key);if(!r)return '';const d=cur-r[key],p=d/r[key]*100;if(Math.abs(p)<0.05)return `<span class="meta">بلا تغيير ${ago(quoteTime(r,key))}</span>`;return `<span class="${d>0?'up':'down'} n">${d>0?'▲ +':'▼ '}${fmt(d)} (${fmt(p,1)}٪)</span> <span class="meta">${ago(quoteTime(r,key))}</span>`};
 const recentParallel=x=>!x.error&&Date.now()-Date.parse(x.fetched_at)<=864e5&&(x.id!=='elhasel'||!(/قبل يوم|قبل أسبوع/.test(x.note||'')));
 function fxSection(){
  const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=allCross();
@@ -171,7 +172,7 @@ function fxSection(){
  const all=(d.history||[]);const lim=hRange==='7d'?Date.now()-7*864e5:0;
  h+=`<h3>تاريخ سعر الدولار الموازي <span class="tag m">من تسجيلنا</span></h3><div class="sel"><select id="hr-s"><option value="7d" ${hRange==='7d'?'selected':''}>آخر 7 أيام</option><option value="all" ${hRange==='all'?'selected':''}>كل المسجل</option></select></div>`;
  let any=false;
- for(const k of ['bazaar','etcurrency']){const pts=all.filter(e=>e[k]&&new Date(e.t)>=lim).map(e=>({l:new Date(e.t).toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'short'})+' '+new Date(e.t).toLocaleTimeString('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit'}),v:e[k]}));
+ for(const k of ['bazaar','etcurrency']){const pts=all.filter(e=>e[k]).map(e=>({at:new Date(quoteTime(e,k)),v:e[k]})).filter(e=>e.at>=lim).sort((a,b)=>a.at-b.at).map(e=>({l:e.at.toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'short'})+' '+e.at.toLocaleTimeString('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit'}),v:e.v}));
   if(pts.length>1){any=true;const vs=pts.map(z=>z.v);h+=`<div class="meta">${({bazaar:'بازار',elhasel:'الحاصل',etcurrency:'إي تي كارنسي'})[k]||k} · ${pts.length} قراءة · أدنى <span class="n">${fmt(Math.min(...vs))}</span> · أعلى <span class="n">${fmt(Math.max(...vs))}</span></div>${spark(pts,v=>fmt(v))}`}}
  const bd0=d.bazaar_daily;
  if(bd0&&bd0.rows&&bd0.rows.length>1){const rv=bd0.rows.slice().reverse().map(r=>({l:new Date(r.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}),v:r.v}));h+=`<div class="meta">بازار · ${bd0.rows.length} يوماً كما ينشرها الموقع نفسه · أدنى <span class="n">${fmt(Math.min(...rv.map(z=>z.v)))}</span> · أعلى <span class="n">${fmt(Math.max(...rv.map(z=>z.v)))}</span> · ${link(bd0.url,'bazaar.sd')}</div>${spark(rv,v=>fmt(v))}`}
@@ -499,7 +500,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.19.4',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.20.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
