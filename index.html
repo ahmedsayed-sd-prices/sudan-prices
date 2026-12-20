@@ -104,6 +104,8 @@ const rates=()=>{const p=(data.parallel||[]).filter(x=>x.id==='bazaar'),o=data.o
 const allCross=()=>{
  const rows=(data.cross||[]).filter(x=>x.priced_at&&x.report&&!x.unclassified).map(x=>{
   const latest=(data.cross||[]).find(y=>y.code==='EUR'&&y.report?.url?.includes('606190069892894'));
+  const checked={SAR:[3305,3210],AED:[3500,3420]}[x.code], at='2026-12-20T10:58:00.000Z',url='https://www.khaligyoun.com/740776/';
+  if(checked&&Date.parse(x.priced_at)<Date.parse(at))return {...x,rate:checked[0],buy:checked[1],rate_hi:null,range_note:'',url,source_side:'sell',priced_at:at,report:{source:'خليجيون',url,when:'20 ديسمبر في 12:58 م'}};
   const verified={SAR:[3470,3384.68],AED:[3553.44,null]}[x.code];
   if(!verified||!latest||Date.parse(x.priced_at)>=Date.parse(latest.priced_at))return x;
   return {...x,rate:verified[0],buy:verified[1],rate_hi:null,range_note:'',url:latest.report.url,source_side:verified[1]?'sell':'unspecified',priced_at:latest.priced_at,report:latest.report};
@@ -461,7 +463,7 @@ function canReplaceMarketRow(v,context){
   const name=marketBank[l.id], b=context.banks.find(x=>name&&marketNorm(x.bank)===marketNorm(name));
   return Boolean(b&&isoDay(b.date)>day);
  }
- if(i.cat==='عملات (موازي)'&&code==='SAR'){
+ if(i.cat==='عملات (موازي)'&&['SAR','AED'].includes(code)){
   const q=context.cross.find(x=>x.code===code&&x.buy&&x.source_side==='sell');
   if(q&&marketDayOf(q.priced_at)>day&&/^(?:متوسط )?الشراء(?:\s*[–/-]\s*(?:متوسط )?البيع)?$/.test(i.unit))return 'both';
  }
@@ -620,6 +622,8 @@ function limitMarketPlace(v,pool){
 const fuelStatesSource="https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a";
 const geziraTariffSource='https://aagilenews.net/171241';
 const checkedLocalQuotes=[
+ ['السكر','سعر السوق أم درمان، لـ 50','سكر أم درمان، جوال 50 كغم','17 ديسمبر 2026','520,000','السودان بلس','https://plus.sudanalaan.net/28779','market'],
+ ['الدقيق','سعر السوق أم درمان، لـ 25','دقيق أم درمان، جوال 25 كغم','17 ديسمبر 2026','203,000','السودان بلس','https://plus.sudanalaan.net/28779','market'],
  ['غاز الطبخ','السعر المعلن الجزيرة، للأسطوانة','تسعيرة الجزيرة للمستهلك في مركز التوزيع، أسطوانة 12.5 كغم؛ تسري من 10 ديسمبر على الشحنات بالسعر الجديد','11 ديسمبر 2026','265,000','عاجل نيوز، نقلاً عن تعميم الولاية',geziraTariffSource,'announced'],
  ['غاز الطبخ','السعر المعلن الدامر، للأسطوانة','التسعيرة الرسمية للمستهلك في الدامر، أسطوانة 12.5 كغم (سارية من 9 ديسمبر)','18 ديسمبر 2026 في 5:14 م','276,000','الحاصل، نقلاً عن تاق برس','https://elhasel.com/news/story/407','announced'],
  ['غاز الطبخ','السعر المعلن مروي، للأسطوانة','التسعيرة الرسمية للمستهلك في مروي، أسطوانة 12.5 كغم','18 ديسمبر 2026 في 5:14 م','295,000','الحاصل، نقلاً عن تاق برس','https://elhasel.com/news/story/407','announced'],
@@ -873,7 +877,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.20.10',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.20.11',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
