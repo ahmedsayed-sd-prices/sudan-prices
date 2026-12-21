@@ -89,7 +89,8 @@ function latestPublished(entries,dateField){
 const cropKey=(l,unit)=>{
  const v=reportNorm(l.variety).replace(/\s+/g,'').replace(/^(?:ال)?ف[ي]?تريت[هه]$/,'فتريته').replace(/^feterita$/,'فتريته');
  const town=reportNorm(l.town), scoped=!town||town==='دون ذكر بلده'||/غير مذكور/.test(unit);
- return [town,reportNorm(l.state),v,Boolean(l.transfer),scoped?reportNorm(l.src):''].join('|');
+ const variety=town==='القضارف'&&unit==='للأردب'?v.replace(/^العكر$/,'عكر'):v;
+ return [town,reportNorm(l.state),variety,Boolean(l.transfer),scoped?reportNorm(l.src):''].join('|');
 };
 function latestCropLines(lines,unit){
  const current=new Map();for(const l of lines||[]){const key=cropKey(l,unit),n=reportStamp(l.src_when||l.day),o=current.get(key);if(n&&l.src&&/^https?:\/\//.test(l.src_url)&&(!o||n>reportStamp(o.src_when||o.day)))current.set(key,l);}
@@ -98,14 +99,22 @@ function latestCropLines(lines,unit){
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12840, buy: null, read_at: '2026-12-20T18:05:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 5 دقائق', egp: 229.0, egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▲ +14 (+0.11%)', range24: 'من 12,826 إلى 12,840',
+const BAZAAR = { sell: 12856, buy: null, read_at: '2026-12-21T05:22:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 9 دقائق', egp: 229.0, egp_page: 'آخر تحديث منذ 4 دقائق', egp_change: 'بدون تغيير يُذكر (0.00٪)', egp_range24: 'من 229.0 إلى 229.0', chg24: '▲ +22 (+0.17%)', range24: 'من 12,834 إلى 12,856',
  daily: [
-  { d: '2026-12-20', v: 12840, c: '+0.1%' },
+  { d: '2026-12-21', v: 12856, c: '+0.2%' },
+  { d: '2026-12-20', v: 12836, c: '+0.1%' },
   { d: '2026-12-19', v: 12824, c: '0.0%' },
   { d: '2026-12-18', v: 12826, c: '0.0%' },
   { d: '2026-12-17', v: 12830, c: '+0.6%' },
-  { d: '2026-12-16', v: 12759, c: '+0.8%' },  { d: '2026-12-15', v: 12666, c: '+2.2%', o: 1 },  { d: '2026-12-14', v: 12470, c: '+1.3%', o: 1 }, { d: '2026-12-13', v: 12350, c: '+0.4%', o: 1 }, { d: '2026-12-12', v: 12281, c: '-0.8%', o: 1 }, { d: '2026-12-11', v: 12371, c: '0.0%', o: 1 }, { d: '2026-12-10', v: 12381, c: '+0.3%', o: 1 }, { d: '2026-12-09', v: 12364, c: '+1.4%', o: 1 }, { d: '2026-12-08', v: 12206, c: '+0.9%', o: 1 }, { d: '2026-12-07', v: 12100, c: '+0.5%' },
- 
+  { d: '2026-12-16', v: 12759, c: '+0.8%' },
+  { d: '2026-12-15', v: 12655, c: '+2.1%' },
+  { d: '2026-12-14', v: 12396, c: '+0.7%' },
+  { d: '2026-12-13', v: 12304, c: '0.0%' },
+  { d: '2026-12-12', v: 12305, c: '−0.6%' },
+  { d: '2026-12-11', v: 12380, c: '+0.1%' },
+  { d: '2026-12-10', v: 12372, c: '+0.2%' },
+  { d: '2026-12-09', v: 12350, c: '+1.2%' },
+  { d: '2026-12-08', v: 12198, c: '+0.8%' },
 ] };
 data.bazaar_daily=old.bazaar_daily||null;
 data.bazaar_egp=old.bazaar_egp||null;
@@ -118,7 +127,7 @@ try {
   p0.push({ id: 'bazaar', name: 'بازار (السوق الموازي)', url: 'https://bazaar.sd/exchange-rate', sell: BAZAAR.sell, buy: BAZAAR.buy, fetched_at: BAZAAR.read_at, note: 'وقت قراءة المصدر أدناه · الصفحة تقول: ' + BAZAAR.page, pub_chg: BAZAAR.chg24, pub_range: BAZAAR.range24 });
   data.parallel = p0;
   data.bazaar_daily = { source: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate', read_at: BAZAAR.read_at, label: 'آخر 14 يوم', rows: BAZAAR.daily };
-  data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, range24: BAZAAR.egp_range24, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
+  data.bazaar_egp = { rate: BAZAAR.egp, change: BAZAAR.egp_change, range24: BAZAAR.egp_range24, page: BAZAAR.egp_page, read_at: BAZAAR.read_at, url: 'https://bazaar.sd/exchange-rate/sdg-to-egp' };
   data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at }];
   }
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
@@ -373,7 +382,7 @@ try {
     if (groups.length) items.push({name, category: /البنزين|الجازولين|غاز/.test(name) ? 'وقود وغاز' : 'خبز وسلع', groups});
   }
   // Recent dated price articles verified directly when the syndicated price panel omits the item.
-  const VERIFIED_REPORTS = [{"name":"السكر","category":"خبز وسلع","groups":[{"context":"سعر السوق الخرطوم، لـ 50","status":"تقرير موثّق","reports":[{"scope":"جوال 50 كغم في أسواق الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"550,000"}]},{"context":"سعر السوق الخرطوم، لـ 10","status":"تقرير موثّق","reports":[{"scope":"عبوة 10 كغم في أسواق الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"110,000"}]},{"context":"سعر السوق الخرطوم، لـ 5","status":"تقرير موثّق","reports":[{"scope":"عبوة 5 كغم في أسواق الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"56,000"}]}]},{"name":"الدقيق","category":"خبز وسلع","groups":[{"context":"دقيق الأول في الخرطوم لكل كيلو","status":"تقرير موثّق","reports":[{"scope":"دقيق الأول، 1 كغم في الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"10,500"}]},{"context":"دقيق الأول في الخرطوم لكل 10 كغم","status":"تقرير موثّق","reports":[{"scope":"دقيق الأول، 10 كغم في الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"102,000"}]},{"context":"دقيق زادنا في الخرطوم لكل كيلو","status":"تقرير موثّق","reports":[{"scope":"دقيق زادنا، 1 كغم في الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"16,500"}]},{"context":"دقيق زادنا في الخرطوم لكل 10 كغم","status":"تقرير موثّق","reports":[{"scope":"دقيق زادنا، 10 كغم في الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"165,000"}]}]},{"name":"الخبز","category":"خبز وسلع","groups":[{"context":"سعر السوق للقطعة","status":"تقرير موثّق","reports":[{"scope":"قطعة خبز، نقلاً عن مواطنين، لا يمثل سعراً موحّداً","source":"بلو نيوز","url":"https://bluefornews.net/?p=36719","date_text":"16 ديسمبر 2026","price_text":"نحو 750"}]}]},{"name":"الجازولين","category":"وقود وغاز","groups":[{"context":"سعر الجازولين المعلن للمستهلك للتر وفق المنشور الذي نقلته مداميك","status":"تقرير موثّق","reports":[{"scope":"لتر للمستهلك في المنشور الذي نقله التقرير، وليس تسعيرة لكل السودان","source":"صحيفة مداميك","url":"https://www.medameek.com/?p=212065","date_text":"17 ديسمبر 2026","price_text":"15,200"}]}]}];
+  const VERIFIED_REPORTS = [{"name":"السكر","category":"خبز وسلع","groups":[{"context":"سعر السوق في بعض الأسواق، لـ 50","status":"تقرير موثّق","reports":[{"scope":"جوال سكر 50 كغم في بعض الأسواق؛ لم يحدد التقرير المدن لهذا السعر","source":"الغد السوداني","url":"https://alghadalsudani.com/36867/","date_text":"20 ديسمبر 2026","price_text":"نحو 550,000"}]}]},{"name":"السكر","category":"خبز وسلع","groups":[{"context":"سعر السوق الخرطوم، لـ 50","status":"تقرير موثّق","reports":[{"scope":"جوال 50 كغم في أسواق الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"550,000"}]},{"context":"سعر السوق الخرطوم، لـ 10","status":"تقرير موثّق","reports":[{"scope":"عبوة 10 كغم في أسواق الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"110,000"}]},{"context":"سعر السوق الخرطوم، لـ 5","status":"تقرير موثّق","reports":[{"scope":"عبوة 5 كغم في أسواق الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"56,000"}]}]},{"name":"الدقيق","category":"خبز وسلع","groups":[{"context":"دقيق الأول في الخرطوم لكل كيلو","status":"تقرير موثّق","reports":[{"scope":"دقيق الأول، 1 كغم في الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"10,500"}]},{"context":"دقيق الأول في الخرطوم لكل 10 كغم","status":"تقرير موثّق","reports":[{"scope":"دقيق الأول، 10 كغم في الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"102,000"}]},{"context":"دقيق زادنا في الخرطوم لكل كيلو","status":"تقرير موثّق","reports":[{"scope":"دقيق زادنا، 1 كغم في الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"16,500"}]},{"context":"دقيق زادنا في الخرطوم لكل 10 كغم","status":"تقرير موثّق","reports":[{"scope":"دقيق زادنا، 10 كغم في الخرطوم","source":"صحيفة الزول، نقلاً عن مرصد السودان الاقتصادي","url":"https://alzool.news/22964","date_text":"18 ديسمبر 2026 في 12:53 م","price_text":"165,000"}]}]},{"name":"الخبز","category":"خبز وسلع","groups":[{"context":"سعر السوق للقطعة","status":"تقرير موثّق","reports":[{"scope":"قطعة خبز، نقلاً عن مواطنين، لا يمثل سعراً موحّداً","source":"بلو نيوز","url":"https://bluefornews.net/?p=36719","date_text":"16 ديسمبر 2026","price_text":"نحو 750"}]}]},{"name":"الجازولين","category":"وقود وغاز","groups":[{"context":"سعر الجازولين المعلن للمستهلك للتر وفق المنشور الذي نقلته مداميك","status":"تقرير موثّق","reports":[{"scope":"لتر للمستهلك في المنشور الذي نقله التقرير، وليس تسعيرة لكل السودان","source":"صحيفة مداميك","url":"https://www.medameek.com/?p=212065","date_text":"17 ديسمبر 2026","price_text":"15,200"}]}]}];
   for (const m of [...MANUAL_REPORTS,...VERIFIED_REPORTS]) {
     const cur = items.find(i => i.name === m.name);
     if (!cur) items.push({ ...m, groups: [...m.groups] });
@@ -488,6 +497,26 @@ try {
     if (item.groups.length) crops.push(item);
   }
   if (!crops.length) throw new Error('crops lines missing');
+  // Dated Gedaref market bulletin as published by MIB's market monitor.
+  // Use published low/high, never a midpoint or a transaction when arrivals are zero.
+  const gedaref={day:'20 ديسمبر 2026',url:'https://souq.mib-sd.com/bulletin/2026-12-20',source:'نشرة أسواق القضارف (MIB)'};
+  for(const [id,name,unitName,variety,lo,hi,arrivals] of [
+    ['sorghum','الذرة','للأردب','دبر',2300000,2400000,133],
+    ['sorghum','الذرة','للأردب','فتريتة',1950000,1970000,2590],
+    ['sorghum','الذرة','للأردب','عكر',1930000,1950000,2395],
+    ['sorghum','الذرة','للأردب','المقد',1950000,2000000,0],
+    ['sorghum','الذرة','للأردب','ود باكو',1900000,2000000,115],
+    ['sorghum','الذرة','للأردب','حريراي',2000000,2100000,0],
+    ['millet','الدخن','للأردب',null,2450000,2750000,1810],
+    ['sesame','السمسم','للقنطار',null,830000,855000,3810],
+    ['watermelon-seeds','التسالي','للطن',null,8500000,9000000,100],
+  ]){
+    let item=crops.find(x=>x.item===id);
+    if(!item){item={item:id,name,groups:[]};crops.push(item);}
+    let g=item.groups.find(x=>x.unitName===unitName);
+    if(!g){g={unitName,lines:[]};item.groups.push(g);}
+    g.lines.push({town:'القضارف',state:'القضارف',variety,lo,hi,arrivals,day:gedaref.day,src_when:gedaref.day,src_url:gedaref.url,src:gedaref.source,basis:'market-bulletin',transfer:false,stale:Date.parse(now)-publishedAt(gedaref.day)>604800000});
+  }
   const priorCrops=old.crops?.items||[];
   const stamp=l=>l.src&&/^https:\/\//.test(l.src_url)&&l.lo>0&&l.hi>=l.lo?publishedAt(l.src_when||l.day):0;
   for(const prev of priorCrops)if(!crops.some(i=>i.item===prev.item))crops.push({...prev,groups:[]});
