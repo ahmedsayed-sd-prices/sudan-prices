@@ -1,11 +1,11 @@
 {
  "central_reference": {
   "rate": 4886,
-  "url": "https://www.vetogate.com/5790059",
+  "url": "https://www.vetogate.com/5795317",
   "source": "vetogate.com",
-  "day": "12 ديسمبر"
+  "day": "20 ديسمبر"
  },
- "generated_at": "2026-12-20T21:58:02.805Z",
+ "generated_at": "2026-12-21T01:44:43.468Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 12990,
-   "buy": 12865.94,
-   "fetched_at": "2026-12-20T21:58:02.805Z",
-   "note": "رصدهم 2026-12-20 21:56 UTC · يتحدث كل ساعة"
+   "sell": 13087.5,
+   "buy": 12905,
+   "fetched_at": "2026-12-21T01:44:43.468Z",
+   "note": "رصدهم 2026-12-21 01:41 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": 13050,
    "buy": 12460,
    "buy_hi": 12700,
-   "fetched_at": "2026-12-20T21:58:02.805Z",
-   "note": "آخر سعر عندهم قبل 3 ساعات",
+   "fetched_at": "2026-12-21T01:44:43.468Z",
+   "note": "آخر سعر عندهم قبل 7 ساعات",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -182,7 +182,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-20T21:58:02.805Z",
+  "fetched_at": "2026-12-21T01:44:43.468Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5747,8 +5747,8 @@
  ],
  "bank_coverage": {
   "listed": 11,
-  "bulletins": 6,
-  "eligible": 2,
+  "bulletins": 5,
+  "eligible": 1,
   "url": "https://elhasel.com/prices"
  },
  "transfer_reference": {
@@ -5769,14 +5769,6 @@
   "cashThreshold": false
  },
  "bank_bulletins": [
-  {
-   "bank": "بنك فيصل الإسلامي",
-   "buy": 8300,
-   "sell": 8362.25,
-   "date": "2026-12-19",
-   "url": "https://fib-sd.com/en/",
-   "key": "faisal-bulletin"
-  },
   {
    "key": "ucb-bulletin",
    "bank": "بنك المال المتحد",
@@ -5811,7 +5803,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-20T21:58:02.805Z",
+  "fetched_at": "2026-12-21T01:44:43.468Z",
   "items": [
    {
     "name": "البنزين",
@@ -5819,7 +5811,7 @@
     "groups": [
      {
       "context": "السعر المعلن للتر",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "aboutmsr.com",
@@ -5833,7 +5825,7 @@
      },
      {
       "context": "السعر المعلن الوحدة غير مذكورة في المصدر",
-      "status": "تقرير واحد",
+      "status": "آخر سعر معروف",
       "reports": [
        {
         "source": "aboutmsr.com",
@@ -7842,7 +7834,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-20T21:58:02.805Z",
+  "fetched_at": "2026-12-21T01:44:43.468Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7860,13 +7852,13 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-20T21:58:02.805Z",
+  "fetched_at": "2026-12-21T01:44:43.468Z",
   "items": [
    {
     "item": "sorghum",
     "name": "الذرة",
     "markets": 8,
-    "ago": "قبل 12 يوماً",
+    "ago": "قبل 13 يوماً",
     "groups": [
      {
       "unitName": "للجوال",
@@ -8234,7 +8226,7 @@
     "item": "wheat",
     "name": "القمح",
     "markets": 2,
-    "ago": "قبل 22 يوماً",
+    "ago": "قبل 23 يوماً",
     "groups": [
      {
       "unitName": "للجوال",
@@ -8280,7 +8272,7 @@
     "item": "sesame",
     "name": "السمسم",
     "markets": 1,
-    "ago": "قبل 27 يوماً",
+    "ago": "قبل 28 يوماً",
     "groups": [
      {
       "unitName": "للقنطار",
@@ -10084,10 +10076,18 @@
    "etcurrency": 12990,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-21T01:44:43.468Z",
+   "bazaar": null,
+   "elhasel": null,
+   "etcurrency": 13087.5,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-20T21:58:02.805Z",
+  "fetched_at": "2026-12-21T01:44:43.468Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
