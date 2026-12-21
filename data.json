@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "20 ديسمبر"
  },
- "generated_at": "2026-12-21T18:51:29.000Z",
+ "generated_at": "2026-12-21T19:04:43.280Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13095,
-   "buy": 13007.7,
-   "fetched_at": "2026-12-21T18:51:29.000Z",
-   "note": "رصدهم 2026-12-21 18:51 UTC · يتحدث كل ساعة"
+   "sell": 13091.79,
+   "buy": 13011.5,
+   "fetched_at": "2026-12-21T19:04:43.280Z",
+   "note": "رصدهم 2026-12-21 19:01 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,7 +36,7 @@
    "sell_hi": 13058,
    "buy": 12462,
    "buy_hi": null,
-   "fetched_at": "2026-12-21T18:51:29.000Z",
+   "fetched_at": "2026-12-21T19:04:43.280Z",
    "note": "آخر سعر عندهم قبل 9 ساعات",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
@@ -183,7 +183,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-21T18:51:29.000Z",
+  "fetched_at": "2026-12-21T19:04:43.280Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5821,7 +5821,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-21T18:51:29.000Z",
+  "fetched_at": "2026-12-21T19:04:43.280Z",
   "items": [
    {
     "name": "البنزين",
@@ -7929,7 +7929,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-21T18:51:29.000Z",
+  "fetched_at": "2026-12-21T19:04:43.280Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -7947,7 +7947,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-21T18:51:29.000Z",
+  "fetched_at": "2026-12-21T19:04:43.280Z",
   "items": [
    {
     "item": "sorghum",
@@ -10283,7 +10283,7 @@
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-21T18:51:29.000Z",
+  "fetched_at": "2026-12-21T19:04:43.280Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
