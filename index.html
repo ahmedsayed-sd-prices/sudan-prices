@@ -200,8 +200,8 @@ function fxSection(){
  for(const x of p)h+=fxRow(x);
  const aux=(d.parallel||[]).filter(x=>x.id!=='bazaar').flatMap(x=>{
   if(x.id!=='elhasel')return [x];
-  const r=latestPublished([...(d.elhasel_named_report?[d.elhasel_named_report]:[]),...(x.reports||[])].filter(r=>!r.threshold&&!r.cashThreshold&&(r.sell||r.buy)),'when');
-  return r?[{...x,name:'الحاصل (آخر تقرير موثّق)',sell:r.sell||r.buy,buy:r.sell?r.buy:null,sell_hi:null,buy_hi:null,range_note:r.sell?'هذا سعر نقلته الصحف، ونوع الدفع غير مؤكد.':'هذه قراءة شراء فقط؛ لا تُعامل كسعر بيع.',reports:[r]}]:[];
+  const r=latestPublished([...(d.parallel_press_report?[d.parallel_press_report]:[]),...(d.elhasel_named_report?[d.elhasel_named_report]:[]),...(x.reports||[])].filter(r=>!r.threshold&&!r.cashThreshold&&(r.sell||r.buy)),'when');
+  return r?[{...x,name:'الدولار الموازي (أحدث تقرير صحفي موثّق)',url:r.url,fetched_at:r.observed_at||x.fetched_at,sell:r.sell||r.buy,buy:r.sell?r.buy:null,sell_hi:null,buy_hi:null,range_note:r.quote_day?'تاريخ الأسعار بحسب المقال: '+r.quote_day+'؛ وهو غير تاريخ النشر. طريقة الدفع غير محددة.':r.sell?'هذا سعر نقلته الصحف، ونوع الدفع غير مؤكد.':'هذه قراءة شراء فقط؛ لا تُعامل كسعر بيع.',reports:[r]}]:[];
  });
  if(aux.length)h+=`<details class="note"><summary>مراجع منفصلة: مؤشر P2P وتقارير الدولار (ليست السعر الحالي)</summary>${aux.map(x=>fxRow(x)).join('')}</details>`;
  const bd=d.bazaar_daily;
@@ -550,6 +550,7 @@ function spotMarket(v){
 }
 function spotReport(i,g){
  const r=g.reports[0],t=spotTopic(i.name);if(!t||!r)return null;
+ if(t[0]==='جازولين'&&r.url==="https://sudan4news.com/?p=38328")return {topic:t[0],brand:'',places:['الخرطوم'],unit:g.context.endsWith('للجالون')?'gal':'tin:unsized',basis:'informal',day:spotDay(g.at),at:g.at,id:g.key,scope:r.scope,price:r.price_text,source:r.url};
  let scope=r.scope||g.context, full=g.context+' '+scope;
  let basis=r.basis||spotBasis(full);
  let unit=spotUnit(t[0],scope)||spotUnit(t[0],g.context);
@@ -653,6 +654,7 @@ const checkedLocalQuotes=[
 ];
 function localQuoteLabel(g,r){
  if(r.scope)return r.scope;
+ if(g.key.startsWith('الجازولين|')&&r.url.endsWith('/181167/')&&r.price_text.includes('100,000'))return 'جالون جازولين في السوق الموازية؛ لم يحدد المصدر المنطقة';
  if(g.key.startsWith('السكر|')&&r.url.endsWith('/1885511')&&r.price_text.includes('550,000'))return 'جوال السكر في أسواق شمال ولاية شمال كردفان؛ الوزن غير مذكور';
  if(g.key.startsWith('غاز الطبخ|')){
   if(r.url.endsWith('/1887839'))return 'سعر أسطوانة 12.5 كغم في مراكز التوزيع بكسلا';
@@ -880,7 +882,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.21.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.21.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
