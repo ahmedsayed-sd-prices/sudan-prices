@@ -201,7 +201,7 @@ function fxSection(){
  const aux=(d.parallel||[]).filter(x=>x.id!=='bazaar').flatMap(x=>{
   if(x.id!=='elhasel')return [x];
   const r=latestPublished([...(d.parallel_press_report?[d.parallel_press_report]:[]),...(d.elhasel_named_report?[d.elhasel_named_report]:[]),...(x.reports||[])].filter(r=>!r.threshold&&!r.cashThreshold&&(r.sell||r.buy)),'when');
-  return r?[{...x,name:'الدولار الموازي (أحدث تقرير صحفي موثّق)',url:r.url,fetched_at:r.observed_at||x.fetched_at,sell:r.sell||r.buy,buy:r.sell?r.buy:null,sell_hi:null,buy_hi:null,range_note:r.quote_day?'تاريخ الأسعار بحسب المقال: '+r.quote_day+'؛ وهو غير تاريخ النشر. طريقة الدفع غير محددة.':r.sell?'هذا سعر نقلته الصحف، ونوع الدفع غير مؤكد.':'هذه قراءة شراء فقط؛ لا تُعامل كسعر بيع.',reports:[r]}]:[];
+  return r?[{...x,name:'الدولار الموازي (أحدث تقرير صحفي موثّق)',url:r.url,fetched_at:r.observed_at||x.fetched_at,sell:r.sell||r.buy,buy:r.sell?r.buy:null,sell_hi:null,buy_hi:null,range_note:r.quote_day?'تاريخ الأسعار بحسب المقال: '+r.quote_day+(r.quote_session?' · '+r.quote_session:'')+(!r.when.startsWith(r.quote_day)?'؛ وهو غير تاريخ النشر':'')+'. طريقة الدفع غير محددة.':r.sell?'هذا سعر نقلته الصحف، ونوع الدفع غير مؤكد.':'هذه قراءة شراء فقط؛ لا تُعامل كسعر بيع.',reports:[r]}]:[];
  });
  if(aux.length)h+=`<details class="note"><summary>مراجع منفصلة: مؤشر P2P وتقارير الدولار (ليست السعر الحالي)</summary>${aux.map(x=>fxRow(x)).join('')}</details>`;
  const bd=d.bazaar_daily;
@@ -624,6 +624,7 @@ function limitMarketPlace(v,pool){
 // Their URLs, values and publication dates remain paired on the displayed row.
 const fuelStatesSource="https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a";
 const geziraTariffSource='https://aagilenews.net/171241';
+const khartoumSugarSource="https://www.tagpress.net/188408/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%ac%d8%af%d9%8a%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%87%d9%84%d8%a7%d9%83%d9%8a/";
 const checkedLocalQuotes=[
  ['السكر','سعر السوق أم درمان، لـ 50','سكر أم درمان، جوال 50 كغم','17 ديسمبر 2026','520,000','السودان بلس','https://plus.sudanalaan.net/28779','market'],
  ['الدقيق','سعر السوق أم درمان، لـ 25','دقيق أم درمان، جوال 25 كغم','17 ديسمبر 2026','203,000','السودان بلس','https://plus.sudanalaan.net/28779','market'],
@@ -706,11 +707,14 @@ function marketSection(){
  const source=({l,i})=>{const url=i.url||l.url, name=i.src||l.source;return url?link(url,name):esc(name)};
  const savedLocal=commodity.flatMap(it=>it.groups.flatMap(g=>{
   const r=g.reports[0],old=spotReport(it,g);
-  if(r.url===headlineSources.get(reportNorm(it.name))||hasNewerSpot(old,spots))return [];
+  const sharedSugar=it.name==='السكر'&&r.url===khartoumSugarSource&&r.url===headlineSources.get(reportNorm(it.name))&&g.context==='سعر السوق الخرطوم، لـ 10';
+  if((r.url===headlineSources.get(reportNorm(it.name))&&!sharedSugar)||hasNewerSpot(old,spots))return [];
+  // The previous sugar headline did not name a city; it is not a local Market row.
+  if(it.name==='السكر'&&r.url==='https://alghadalsudani.com/36867/')return [];
   // This bulletin's range summarizes the same municipal rows. It is not an extra local quote.
   if(it.name==='غاز الطبخ'&&r.url.endsWith('/181987/')&&g.context==='السعر المعلن للأسطوانة')return [];
   const left=remainingSpotPlaces(old,spots), partial=left&&left.length<old.places.length;
-  return [{name:it.name,g,r,displayLabel:partial?spotLabel(old,left):localQuoteLabel(g,r),searchLabel:partial?spotNames(left):g.context,sameAsReport:r.url===geziraTariffSource&&it.groups.some(x=>x.reports[0].url===headlineSources.get(reportNorm(it.name))&&x.reports[0].source==='راديو دبنقا'&&x.reports[0].price_text.replace(/^بيع /,'')===r.price_text&&spotReport(it,x)?.places.includes('الجزيره'))}];
+  return [{name:it.name,g,r,displayLabel:partial?spotLabel(old,left):localQuoteLabel(g,r),searchLabel:partial?spotNames(left):g.context,sameAsReport:sharedSugar?'khartoum-sugar-10':r.url===geziraTariffSource&&it.groups.some(x=>x.reports[0].url===headlineSources.get(reportNorm(it.name))&&x.reports[0].source==='راديو دبنقا'&&x.reports[0].price_text.replace(/^بيع /,'')===r.price_text&&spotReport(it,x)?.places.includes('الجزيره'))?'gezira-gas':''}];
  }));
  const cats=[...new Set([...display.map(v=>v.i.cat),...(savedLocal.length?['أسعار محلية محفوظة']:[])])].sort((a,b)=>a.localeCompare(b,'ar'));
  let h=`<section data-cat="market"><h2>السوق الشامل</h2><h3>آخر الأسعار المنشورة</h3><div class="meta">آخر سعر متاح لكل صنف في نفس السوق والوحدة ونوع التسعير. يبقى بتاريخ نشره حتى يأتي سعر أحدث. الأسعار بالجنيه السوداني.</div>`;
@@ -721,7 +725,7 @@ function marketSection(){
   h+=`<div data-market-group="${esc(i.cat)}">`+row(fav,[i.name,i.cat,market,i.unit].join(' '),`<b>${esc(i.name)}</b> <span class="meta">/ ${esc(i.unit)}</span>${i.upto?' <span class="tag o">حتى (سقف)</span>':''}${i.range?' <span class="tag o">نطاق</span>':''}${v.l.id==='gas-states'?' <span class="tag c">تسعيرة معلنة</span>':''}${v.carried||isFx(v)?' <span class="tag m">آخر سعر محفوظ</span>':''}<div class="meta">${esc(market)} · ${esc(reported(v))} · ${source(v)}</div>`,price(i))+'</div>';
  }
  for(const {name,g,r,displayLabel,searchLabel,sameAsReport} of savedLocal){const key='rep:'+name+'|'+g.context;
-  h+=`<div class="local-quote" data-market-group="أسعار محلية محفوظة"${sameAsReport?' data-same-report="gezira-gas"':''}>`+row(key,[name,searchLabel,displayLabel,r.source].join(' '),`<b>${esc(name)} · ${esc(displayLabel)}</b> <span class="tag m">آخر سعر لهذا السياق</span><div class="meta">${link(r.url,r.source)} · ${esc(r.date_text)}</div>`,esc(r.price_text.replace(/^بيع /,'')))+'</div>';
+  h+=`<div class="local-quote" data-market-group="أسعار محلية محفوظة"${sameAsReport?' data-same-report="'+sameAsReport+'"':''}>`+row(key,[name,searchLabel,displayLabel,r.source].join(' '),`<b>${esc(name)} · ${esc(displayLabel)}</b> <span class="tag m">آخر سعر لهذا السياق</span><div class="meta">${link(r.url,r.source)} · ${esc(r.date_text)}</div>`,esc(r.price_text.replace(/^بيع /,'')))+'</div>';
  }
  h+=`</div><button type="button" id="ml-more" class="ghost" hidden></button>`;
  const showRefs=(id,title,rows)=>rows.length?`<details id="${id}" class="note market-ref"><summary>${title} (${rows.length})</summary><div class="meta">أسعار محفوظة بتواريخها ومصادرها، لا تحل محل سعر أحدث ولا تدخل في حسابات التطبيق.</div>${rows.map(v=>`<div class="rep" data-s="${esc([v.i.name,v.i.cat,label(v),v.i.unit].join(' '))}"><b>${esc(v.i.name)}</b> · ${price(v.i)} · ${esc(v.i.unit)} · ${esc(label(v))} · ${esc(reported(v))} · ${source(v)}</div>`).join('')}</details>`:'';
@@ -732,11 +736,10 @@ h+=`<details class="market-extra"><summary>أصناف بلا سعر منشور �
 }
 function filterMarket(toks){
  const list=$('#ml-current');if(!list)return false;
- const headline=document.querySelector('[data-gezira-gas-report]');
- const mergedInAll=cat==='all'&&!marketCat&&headline&&toks.every(k=>norm(headline.dataset.s).includes(k));
+ const mergedInAll=new Set(cat==='all'&&!marketCat?[...document.querySelectorAll('[data-report-mirror]')].filter(p=>toks.every(k=>norm(p.dataset.s).includes(k))).map(p=>p.dataset.reportMirror):[]);
  let n=0;
  for(const g of list.children){
-  const match=(!mergedInAll||!g.dataset.sameReport)&&(!marketCat||g.dataset.marketGroup===marketCat)&&toks.every(k=>norm(g.firstElementChild.dataset.s).includes(k));
+  const match=!mergedInAll.has(g.dataset.sameReport)&&(!marketCat||g.dataset.marketGroup===marketCat)&&toks.every(k=>norm(g.firstElementChild.dataset.s).includes(k));
   if(match)n++;
   g.hidden=!match||(!marketExpanded&&!toks.length&&n>12);
  }
@@ -783,12 +786,14 @@ function reportsSection(){
   const key='report-latest:'+reportNorm(name), f=favs.has(key)?'★':'☆';
   const quotes=[...new Map(groups.map(g=>[g.key,g])).values()];
   const gezira=name==='غاز الطبخ'&&pick.source==='راديو دبنقا'&&quotes.some(g=>g.reports[0].price_text.includes('265,000')&&spotReport({name},g)?.places.includes('الجزيره'));
+  const khartoumSugar=name==='السكر'&&pick.url===khartoumSugarSource&&quotes.some(g=>g.context==='سعر السوق الخرطوم، لـ 10');
+  const mirror=gezira?'gezira-gas':khartoumSugar?'khartoum-sugar-10':'';
   const lines=quotes.map(g=>{const p=g.reports[0];let scope=p.scope||g.context;
    if(p.source==='aboutmsr.com'&&name==='البنزين')scope=/10,800/.test(p.price_text)?'لتر البنزين للشركات (سعر معلن)':'لتر البنزين للوكلاء (سعر معلن)';
    if(gezira)scope='أسطوانة غاز في ولاية الجزيرة، بحسب إفادة مواطن';
    return `<div class="rp-line"><span>${esc(scope)}</span><strong class="n">${esc(p.price_text.replace(/^بيع /,''))} جنيه</strong></div>`;
   }).join('');
-  h+=`<article class="row price-report" data-k="${esc(key)}" data-s="${esc([name,pick.source,...quotes.map(g=>g.context),gezira?'الجزيرة أسطوانة':''].join(' '))}"${gezira?' data-gezira-gas-report="1"':''}><button class="star" data-k="${esc(key)}" aria-label="مفضلة">${f}</button><div class="rb"><h3>${esc(name)}</h3><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div><div class="rp-prices">${lines}</div>${gezira?`<div class="meta">الرقم يطابق ${link(geziraTariffSource,'تعميم الولاية لأسطوانة 12.5 كغم بالمركز')}، المنشور في 11 ديسمبر والساري من 10 ديسمبر على الشحنات بالسعر الجديد.</div>`:''}</div></article>`;
+  h+=`<article class="row price-report" data-k="${esc(key)}" data-s="${esc([name,pick.source,...quotes.map(g=>g.context),gezira?'الجزيرة أسطوانة':khartoumSugar?'سكر الخرطوم جوال 10 كغم':''].join(' '))}"${mirror?' data-report-mirror="'+mirror+'"':''}${gezira?' data-gezira-gas-report="1"':''}><button class="star" data-k="${esc(key)}" aria-label="مفضلة">${f}</button><div class="rb"><h3>${esc(name)}</h3><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div><div class="rp-prices">${lines}</div>${gezira?`<div class="meta">الرقم يطابق ${link(geziraTariffSource,'تعميم الولاية لأسطوانة 12.5 كغم بالمركز')}، المنشور في 11 ديسمبر والساري من 10 ديسمبر على الشحنات بالسعر الجديد.</div>`:''}</div></article>`;
  }
  h+=`</section>`;return h;
 }
@@ -882,7 +887,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.21.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.21.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
