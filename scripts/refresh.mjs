@@ -99,9 +99,10 @@ function latestCropLines(lines,unit){
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 12998, buy: null, read_at: '2026-12-21T18:45:00.000Z', page: 'مباشر · السوق الموازي', egp: 232.0, egp_page: 'آخر تحديث منذ 4 دقائق', egp_change: '▲ +2.0 (+0.87%)', egp_range24: 'من 230.0 إلى 232.0', chg24: '▲ +133 (+1.03%)', range24: 'من 12,865 إلى 12,998',
+const BAZAAR = { sell: 13130, buy: null, read_at: '2026-12-22T05:18:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 4 دقائق', egp: 235.0, egp_page: 'آخر تحديث منذ 4 دقائق', egp_change: '▲ +6.0 (+2.62%)', egp_range24: 'من 229.0 إلى 235.0', chg24: '▲ +274 (+2.13%)', range24: 'من 12,856 إلى 13,130',
  daily: [
-  { d: '2026-12-21', v: 12998, c: '+1.3%' },
+  { d: '2026-12-22', v: 13130, c: '+1.4%' },
+  { d: '2026-12-21', v: 12943, c: '+0.8%' },
   { d: '2026-12-20', v: 12836, c: '+0.1%' },
   { d: '2026-12-19', v: 12824, c: '0.0%' },
   { d: '2026-12-18', v: 12826, c: '0.0%' },
@@ -114,7 +115,6 @@ const BAZAAR = { sell: 12998, buy: null, read_at: '2026-12-21T18:45:00.000Z', pa
   { d: '2026-12-11', v: 12380, c: '+0.1%' },
   { d: '2026-12-10', v: 12372, c: '+0.2%' },
   { d: '2026-12-09', v: 12350, c: '+1.2%' },
-  { d: '2026-12-08', v: 12198, c: '+0.8%' },
 ] };
 data.bazaar_daily=old.bazaar_daily||null;
 data.bazaar_egp=old.bazaar_egp||null;
@@ -332,7 +332,7 @@ const parallelReports=(data.parallel||[]).find(x=>x.id==='elhasel')?.reports||[]
 const candidates=[...(old.elhasel_named_report?[old.elhasel_named_report]:[]),...parallelReports].filter(r=>!r.threshold&&!r.cashThreshold&&(r.buy||r.sell));
 data.elhasel_named_report=latestPublished(candidates,'when');
 // Independently checked press report. Publication and the quotation’s day are different.
-const CHECKED_PARALLEL_PRESS={"source":"المشهد","url":"https://www.almashhad.com/article/174515324408726-economy/740579427411979-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-21122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/","when":"21 ديسمبر 2026 في 2:03 م","quote_day":"21 ديسمبر 2026","quote_session":"التعاملات الصباحية","observed_at":"2026-12-21T18:45:00.000Z","buy":12700,"sell":12900,"threshold":false,"cashThreshold":false};
+const CHECKED_PARALLEL_PRESS={"source":"سودان لايف","url":"https://sdnlive.com/%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b9%d9%85%d9%84%d8%a7%d8%aa-%d9%85%d9%82%d8%a7%d8%a8%d9%84-%d8%a7%d9%84%d8%ac%d9%86%d9%8a%d9%87-%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a-%d8%a7-4/","when":"22 ديسمبر 2026 في 4:25 ص","quote_day":"22 ديسمبر 2026","quote_session":"حتى فجر الثلاثاء، متوسطان استرشاديان للشراء والبيع","observed_at":"2026-12-22T05:18:00.000Z","buy":13080,"sell":13261,"threshold":false,"cashThreshold":false};
 data.parallel_press_report=latestPublished([old.parallel_press_report,CHECKED_PARALLEL_PRESS].filter(Boolean),'when');
 const CHECKED_SAR={"code":"SAR","name":"الريال السعودي","rate":3420,"buy":3384.68,"rate_hi":null,"range_note":"التعاملات الصباحية في 21 ديسمبر بحسب التقرير.","url":"https://www.almashhad.com/article/174515324408726-economy/740579427411979-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-21122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/","fetched_at":"2026-12-21T18:45:00.000Z","priced_at":"2026-12-21T12:03:37.000Z","report":{"source":"المشهد","url":"https://www.almashhad.com/article/174515324408726-economy/740579427411979-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-21122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/","when":"21 ديسمبر 2026 في 2:03 م"},"source_side":"sell"};
 if(!data.cross.some(x=>x.code==='SAR'&&Date.parse(x.priced_at)>=Date.parse(CHECKED_SAR.priced_at)))data.cross=[...data.cross.filter(x=>x.code!=='SAR'),CHECKED_SAR];
