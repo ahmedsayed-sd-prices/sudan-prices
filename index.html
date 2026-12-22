@@ -145,7 +145,10 @@ function commodityParts(topic,context,source){
 }
 function visibleCommodityReports(items){
  return (items||[]).map(it=>{
+ const latestPetrolTariff="https://www.dabangasudan.org/ar/all-news/article/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d9%86%d9%81%d8%b7-%d8%a7%d9%84%d8%a3%d8%b3%d8%a8%d9%82-%d9%82%d8%b1%d8%a7%d8%b1-%d8%ae%d9%81%d8%b6-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%82";
+ const hasPetrolTariff=it.name==='البنزين'&&(it.groups||[]).some(g=>(g.reports||[]).some(r=>r.url===latestPetrolTariff));
   const top=new Map();for(const g of it.groups||[])for(const r of g.reports||[]){
+   if(hasPetrolTariff&&(r.url.startsWith('https://aboutmsr.com/')||r.url==='https://sudantribune.net/article/322439')&&/^بيع (?:10,800|10,950)$/.test(r.price_text))continue;
    const at=reportStamp(r.date_text);if(!at||!r.source||!/^https?:\/\//.test(r.url)||!/\d/.test(r.price_text))continue;
    for(const part of commodityParts(it.name,g.context,r.source)){
     const prev=top.get(part.key);if(!prev||prev.at<at)top.set(part.key,{...g,...part,at,reports:[r]});
@@ -887,7 +890,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.22.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.22.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
