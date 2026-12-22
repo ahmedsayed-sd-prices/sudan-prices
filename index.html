@@ -568,6 +568,8 @@ function spotReport(i,g){
  }
  if(t[0]==='بنزين'&&/16,809|75,640/.test(r.price_text)&&/1883371|1887839|181455/.test(r.url))full='النيل الأبيض';
  if(t[0]==='بنزين'&&r.url.endsWith('/572831')&&g.context.includes('كسلا')&&r.price_text.includes('75,000'))unit='gal';
+ if(t[0]==='دقيق'&&r.url===bakeryFlourSource&&r.price_text==='464,000')return {topic:t[0],brand:'',places:['الخرطوم'],unit:'kg:50',basis:'bakery-supply',day:20261221,at:g.at,id:g.key,scope,price:r.price_text,source:r.url};
+ if(t[0]==='دقيق'&&r.url.endsWith('/1881953')&&r.price_text.includes('430,000'))return {topic:t[0],brand:'',places:['الخرطوم'],unit:'kg:50',basis:'bakery-supply',day:spotDay(g.at),at:g.at,id:g.key,scope,price:r.price_text,source:r.url};
  if(t[0]==='دقيق'&&r.url.endsWith('/1881817')&&r.price_text.includes('175,000'))unit='kg:25';
  if(r.url.endsWith('/1885665')){if(t[0]==='سكر')unit='kg:50';if(t[0]==='دقيق')unit='kg:25';if(t[0]==='بنزين'&&r.price_text.includes('76,000')){unit='gal';basis='some-stations';scope='بنزين في بعض محطات أم درمان للجالون';}}
  if(r.url===fuelStatesSource&&r.basis){full=scope.replace('في ولاية نهر النيل','');}
@@ -628,6 +630,7 @@ function limitMarketPlace(v,pool){
 const fuelStatesSource="https://www.dabangasudan.org/ar/all-news/article/%d8%a7%d9%86%d8%ae%d9%81%d8%a7%d8%b6-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%a8%d9%86%d8%b2%d9%8a%d9%86-%d9%81%d9%8a-%d9%88%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a";
 const geziraTariffSource='https://aagilenews.net/171241';
 const khartoumSugarSource="https://www.tagpress.net/188408/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%ac%d8%af%d9%8a%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%87%d9%84%d8%a7%d9%83%d9%8a/";
+const eveningRay="https://sudaray.com/174230", bakeryFlourSource="https://ultrasudan.ultrasawt.com/%D8%A7%D9%84%D8%AF%D9%82%D9%8A%D9%82-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D9%85%D8%AA%D9%84%D8%A7%D8%AD%D9%82%D8%A9-%D9%88%D9%85%D8%AE%D8%A7%D9%88%D9%81-%D9%85%D9%86-%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D9%85/%D8%B1%D8%B4%D8%A7-%D8%AD%D8%B3%D9%86/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF", omdurmanGasSource="https://ultrasudan.ultrasawt.com/%D8%A3%D8%B2%D9%85%D8%A9-%D8%BA%D8%A7%D8%B2-%D8%B7%D9%87%D9%8A-%D8%AD%D8%A7%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AE%D8%B1%D8%B7%D9%88%D9%85-%D8%AA%D8%AF%D9%81%D8%B9-%D8%A7%D9%84%D8%B3%D9%83%D8%A7%D9%86-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%AD%D8%B7%D8%A8-%D9%88%D8%A7%D9%84%D9%81%D8%AD%D9%85/%D8%B9%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D9%85%D8%B6%D9%88%D9%8A/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1";
 const checkedLocalQuotes=[
  ['السكر','سعر السوق أم درمان، لـ 50','سكر أم درمان، جوال 50 كغم','17 ديسمبر 2026','520,000','السودان بلس','https://plus.sudanalaan.net/28779','market'],
  ['الدقيق','سعر السوق أم درمان، لـ 25','دقيق أم درمان، جوال 25 كغم','17 ديسمبر 2026','203,000','السودان بلس','https://plus.sudanalaan.net/28779','market'],
@@ -710,14 +713,20 @@ function marketSection(){
  const source=({l,i})=>{const url=i.url||l.url, name=i.src||l.source;return url?link(url,name):esc(name)};
  const savedLocal=commodity.flatMap(it=>it.groups.flatMap(g=>{
   const r=g.reports[0],old=spotReport(it,g);
-  const sharedSugar=it.name==='السكر'&&r.url===khartoumSugarSource&&r.url===headlineSources.get(reportNorm(it.name))&&g.context==='سعر السوق الخرطوم، لـ 10';
-  if((r.url===headlineSources.get(reportNorm(it.name))&&!sharedSugar)||hasNewerSpot(old,spots))return [];
+  const isHeadline=r.url===headlineSources.get(reportNorm(it.name));
+  const sharedSugar=isHeadline&&it.name==='السكر'&&((r.url===eveningRay&&/^سعر السوق الخرطوم، لـ (10|50)$/.test(g.context))||(r.url===khartoumSugarSource&&g.context==='سعر السوق الخرطوم، لـ 10'));
+  const sharedFlour=isHeadline&&it.name==='الدقيق'&&r.url===eveningRay;
+  const sharedGas=isHeadline&&it.name==='غاز الطبخ'&&r.url===omdurmanGasSource;
+  const sameKey=sharedSugar?'khartoum-sugar-bags':sharedFlour?'khartoum-evening-flour':sharedGas?'omdurman-evening-gas':'';
+  if((isHeadline&&!sameKey)||hasNewerSpot(old,spots))return [];
+  // The former Gezira headline repeats the original distribution tariff already shown in Market.
+  if(!isHeadline&&it.name==='غاز الطبخ'&&r.source==='راديو دبنقا'&&r.price_text.includes('265,000')&&old?.places.includes('الجزيره'))return [];
   // The previous sugar headline did not name a city; it is not a local Market row.
   if(it.name==='السكر'&&r.url==='https://alghadalsudani.com/36867/')return [];
   // This bulletin's range summarizes the same municipal rows. It is not an extra local quote.
   if(it.name==='غاز الطبخ'&&r.url.endsWith('/181987/')&&g.context==='السعر المعلن للأسطوانة')return [];
   const left=remainingSpotPlaces(old,spots), partial=left&&left.length<old.places.length;
-  return [{name:it.name,g,r,displayLabel:partial?spotLabel(old,left):localQuoteLabel(g,r),searchLabel:partial?spotNames(left):g.context,sameAsReport:sharedSugar?'khartoum-sugar-10':r.url===geziraTariffSource&&it.groups.some(x=>x.reports[0].url===headlineSources.get(reportNorm(it.name))&&x.reports[0].source==='راديو دبنقا'&&x.reports[0].price_text.replace(/^بيع /,'')===r.price_text&&spotReport(it,x)?.places.includes('الجزيره'))?'gezira-gas':''}];
+  return [{name:it.name,g,r,displayLabel:partial?spotLabel(old,left):localQuoteLabel(g,r),searchLabel:partial?spotNames(left):g.context,sameAsReport:sameKey|| (r.url===geziraTariffSource&&it.groups.some(x=>x.reports[0].url===headlineSources.get(reportNorm(it.name))&&x.reports[0].source==='راديو دبنقا'&&x.reports[0].price_text.replace(/^بيع /,'')===r.price_text&&spotReport(it,x)?.places.includes('الجزيره'))?'gezira-gas':'')}];
  }));
  const cats=[...new Set([...display.map(v=>v.i.cat),...(savedLocal.length?['أسعار محلية محفوظة']:[])])].sort((a,b)=>a.localeCompare(b,'ar'));
  let h=`<section data-cat="market"><h2>السوق الشامل</h2><h3>آخر الأسعار المنشورة</h3><div class="meta">آخر سعر متاح لكل صنف في نفس السوق والوحدة ونوع التسعير. يبقى بتاريخ نشره حتى يأتي سعر أحدث. الأسعار بالجنيه السوداني.</div>`;
@@ -789,14 +798,16 @@ function reportsSection(){
   const key='report-latest:'+reportNorm(name), f=favs.has(key)?'★':'☆';
   const quotes=[...new Map(groups.map(g=>[g.key,g])).values()];
   const gezira=name==='غاز الطبخ'&&pick.source==='راديو دبنقا'&&quotes.some(g=>g.reports[0].price_text.includes('265,000')&&spotReport({name},g)?.places.includes('الجزيره'));
-  const khartoumSugar=name==='السكر'&&pick.url===khartoumSugarSource&&quotes.some(g=>g.context==='سعر السوق الخرطوم، لـ 10');
-  const mirror=gezira?'gezira-gas':khartoumSugar?'khartoum-sugar-10':'';
+  const khartoumSugar=name==='السكر'&&(pick.url===eveningRay||pick.url===khartoumSugarSource)&&quotes.some(g=>g.context==='سعر السوق الخرطوم، لـ 10');
+  const eveningFlour=name==='الدقيق'&&pick.url===eveningRay;
+  const eveningGas=name==='غاز الطبخ'&&pick.url===omdurmanGasSource;
+  const mirror=gezira?'gezira-gas':khartoumSugar?'khartoum-sugar-bags':eveningFlour?'khartoum-evening-flour':eveningGas?'omdurman-evening-gas':'';
   const lines=quotes.map(g=>{const p=g.reports[0];let scope=p.scope||g.context;
    if(p.source==='aboutmsr.com'&&name==='البنزين')scope=/10,800/.test(p.price_text)?'لتر البنزين للشركات (سعر معلن)':'لتر البنزين للوكلاء (سعر معلن)';
    if(gezira)scope='أسطوانة غاز في ولاية الجزيرة، بحسب إفادة مواطن';
    return `<div class="rp-line"><span>${esc(scope)}</span><strong class="n">${esc(p.price_text.replace(/^بيع /,''))} جنيه</strong></div>`;
   }).join('');
-  h+=`<article class="row price-report" data-k="${esc(key)}" data-s="${esc([name,pick.source,...quotes.map(g=>g.context),gezira?'الجزيرة أسطوانة':khartoumSugar?'سكر الخرطوم جوال 10 كغم':''].join(' '))}"${mirror?' data-report-mirror="'+mirror+'"':''}${gezira?' data-gezira-gas-report="1"':''}><button class="star" data-k="${esc(key)}" aria-label="مفضلة">${f}</button><div class="rb"><h3>${esc(name)}</h3><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div><div class="rp-prices">${lines}</div>${gezira?`<div class="meta">الرقم يطابق ${link(geziraTariffSource,'تعميم الولاية لأسطوانة 12.5 كغم بالمركز')}، المنشور في 11 ديسمبر والساري من 10 ديسمبر على الشحنات بالسعر الجديد.</div>`:''}</div></article>`;
+  h+=`<article class="row price-report" data-k="${esc(key)}" data-s="${esc([name,pick.source,...quotes.flatMap(g=>[g.context,g.reports[0].scope||'']),gezira?'الجزيرة أسطوانة':khartoumSugar?'سكر الخرطوم جوال 10 كغم':''].join(' '))}"${mirror?' data-report-mirror="'+mirror+'"':''}${gezira?' data-gezira-gas-report="1"':''}><button class="star" data-k="${esc(key)}" aria-label="مفضلة">${f}</button><div class="rb"><h3>${esc(name)}</h3><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div><div class="rp-prices">${lines}</div>${gezira?`<div class="meta">الرقم يطابق ${link(geziraTariffSource,'تعميم الولاية لأسطوانة 12.5 كغم بالمركز')}، المنشور في 11 ديسمبر والساري من 10 ديسمبر على الشحنات بالسعر الجديد.</div>`:''}</div></article>`;
  }
  h+=`</section>`;return h;
 }
@@ -890,7 +901,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.22.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.22.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
