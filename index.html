@@ -509,6 +509,8 @@ function spotTopic(text){
  if(/غاز الطبخ|غاز الطهي|اسطوانه 12\.5/.test(n))return ['غاز الطبخ',''];
  if(/^(?:السكر|سكر|جوال السكر)(?:$|\s|\s*\()/.test(n))return ['سكر',/المستورد/.test(n)?'مستورد':''];
  if(/^(?:الدقيق|دقيق|جوال دقيق)(?:$|\s|\s*\()/.test(n))return ['دقيق',/زادنا/.test(n)?'زادنا':/الاول/.test(n)?'الاول':/روتانا/.test(n)?'روتانا':/سيقا/.test(n)?'سيقا':''];
+ // Exact generic lamb kilo quotes only; do not compare specialty cuts or other meats.
+ if(/^(?:لحم ضان|الضان)(?:$|[ ·])/.test(n))return ['لحم ضأن',''];
  if(/^(?:الخبز|خبز)(?:$|\s)/.test(n))return ['خبز',''];
  return null;
 }
@@ -540,6 +542,7 @@ function marketUpperDay(v){
 function spotMarket(v){
  const {l,i}=v,t=spotTopic(i.name);if(!t||!marketUpperDay(v)||i.upto)return null;
  const places=spotPlaces(i.name), ms=spotPlaces(l.market);
+ if(t[0]==='لحم ضأن'&&l.id==='khartoum-veg'&&i.name==='لحم ضأن')places.push(...ms); // this older record covered the two markets together
  let basis='market';if(['fuel-states','gas-states'].includes(l.id))basis='announced';
  if(l.id==='fuel-states'&&i.name.includes('النيل الأبيض ('))places.splice(0,places.length,'النيل الابيض'); // statewide base in the source; the latest source details extra transport fees
  if(l.id==='gas-states'&&(i.name.includes('الدامر')||i.name.includes('البحيرة'))){const j=places.indexOf('نهر النيل');if(j>=0)places.splice(j,1);}
@@ -621,7 +624,7 @@ function limitMarketPlace(v,pool){
  const old=spotMarket(v),left=remainingSpotPlaces(old,pool);
  if(!left||left.length===old.places.length)return [v];
  if(!left.length)return [];
- const name=old.topic+' · '+spotLabel(old,left);
+ const name=old.topic+' · '+spotLabel(old,left)+(old.topic==='لحم ضأن'&&v.l.id==='khartoum-veg'?' (رصد مشترك سابق)':'');
  return [{...v,locality:spotNames(left),i:{...v.i,name}}];
 }
 
@@ -904,7 +907,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.23.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.23.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
