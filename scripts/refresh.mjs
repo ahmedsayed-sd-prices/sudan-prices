@@ -99,9 +99,10 @@ function latestCropLines(lines,unit){
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 13110, buy: null, read_at: '2026-12-22T18:52:00.000Z', page: 'مباشر · السوق الموازي', egp: 236.0, egp_page: 'آخر تحديث منذ 8 دقائق', egp_change: '▲ +4.0 (+1.72%)', egp_range24: 'من 232.0 إلى 236.0', chg24: '▲ +104 (+0.80%)', range24: 'من 13,006 إلى 13,110',
+const BAZAAR = { sell: 13061, buy: null, read_at: '2026-12-23T05:24:00.000Z', page: 'مباشر · السوق الموازي · آخر تحديث منذ 5 دقائق', egp: 235.0, egp_page: 'آخر تحديث منذ 5 دقائق', egp_change: 'بدون تغيير يُذكر', egp_range24: 'من 235.0 إلى 235.0', chg24: '▼ −58 (−0.44%)', range24: 'من 13,119 إلى 13,061',
  daily: [
-  { d: '2026-12-22', v: 13110, c: '+1.3%' },
+  { d: '2026-12-23', v: 13061, c: '0.0%' },
+  { d: '2026-12-22', v: 13064, c: '+0.9%' },
   { d: '2026-12-21', v: 12943, c: '+0.8%' },
   { d: '2026-12-20', v: 12836, c: '+0.1%' },
   { d: '2026-12-19', v: 12824, c: '0.0%' },
@@ -114,7 +115,6 @@ const BAZAAR = { sell: 13110, buy: null, read_at: '2026-12-22T18:52:00.000Z', pa
   { d: '2026-12-12', v: 12305, c: '−0.6%' },
   { d: '2026-12-11', v: 12380, c: '+0.1%' },
   { d: '2026-12-10', v: 12372, c: '+0.2%' },
-  { d: '2026-12-09', v: 12350, c: '+1.2%' },
 ] };
 data.bazaar_daily=old.bazaar_daily||null;
 data.bazaar_egp=old.bazaar_egp||null;
@@ -507,17 +507,17 @@ try {
   if (!crops.length) throw new Error('crops lines missing');
   // Dated Gedaref market bulletin as published by MIB's market monitor.
   // Use published low/high, never a midpoint or a transaction when arrivals are zero.
-  const gedaref={day:'20 ديسمبر 2026',url:'https://souq.mib-sd.com/bulletin/2026-12-20',source:'نشرة أسواق القضارف (MIB)'};
+  const gedaref={day:'22 ديسمبر 2026',url:'https://souq.mib-sd.com/bulletin/2026-12-22',source:'نشرة أسواق القضارف (MIB)'};
   for(const [id,name,unitName,variety,lo,hi,arrivals] of [
-    ['sorghum','الذرة','للأردب','دبر',2300000,2400000,133],
-    ['sorghum','الذرة','للأردب','فتريتة',1950000,1970000,2590],
-    ['sorghum','الذرة','للأردب','عكر',1930000,1950000,2395],
-    ['sorghum','الذرة','للأردب','المقد',1950000,2000000,0],
-    ['sorghum','الذرة','للأردب','ود باكو',1900000,2000000,115],
-    ['sorghum','الذرة','للأردب','حريراي',2000000,2100000,0],
-    ['millet','الدخن','للأردب',null,2450000,2750000,1810],
-    ['sesame','السمسم','للقنطار',null,830000,855000,3810],
-    ['watermelon-seeds','التسالي','للطن',null,8500000,9000000,100],
+    ["sorghum","الذرة","للأردب","دبر",2100000,2200000,72],
+    ["sorghum","الذرة","للأردب","فتريتة",1950000,2000000,3433],
+    ["sorghum","الذرة","للأردب","عكر",1950000,2000000,245],
+    ["millet","الدخن","للأردب",null,2300000,2600000,1003],
+    ["sorghum","الذرة","للأردب","المقد",1800000,1900000,0],
+    ["sorghum","الذرة","للأردب","ود باكو",1900000,2000000,150],
+    ["sorghum","الذرة","للأردب","حريراي",1900000,2000000,0],
+    ["watermelon-seeds","التسالي","للطن",null,9000000,10000000,524],
+    ["sesame","السمسم","للقنطار",null,800000,860000,2609],
   ]){
     let item=crops.find(x=>x.item===id);
     if(!item){item={item:id,name,groups:[]};crops.push(item);}
