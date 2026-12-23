@@ -5,28 +5,28 @@
   "source": "vetogate.com",
   "day": "20 ديسمبر"
  },
- "generated_at": "2026-12-23T16:00:25.668Z",
+ "generated_at": "2026-12-23T19:01:37.910Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 13120,
+   "sell": 13170,
    "buy": null,
-   "fetched_at": "2026-12-23T11:18:00.000Z",
-   "note": "وقت قراءة المصدر أدناه · الصفحة تقول: مباشر · السوق الموازي · آخر تحديث منذ 7 دقائق",
-   "pub_chg": "▲ +80 (+0.61%)",
-   "pub_range": "من 13,040 إلى 13,120"
+   "fetched_at": "2026-12-23T18:55:00.000Z",
+   "note": "وقت قراءة المصدر أدناه · الصفحة تقول: مباشر · السوق الموازي (لم تعرض الصفحة مدة منذ تحديث الرقم وقت القراءة)",
+   "pub_chg": "▲ +63 (+0.48%)",
+   "pub_range": "من 13,107 إلى 13,170"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13291.5,
-   "buy": 13170,
-   "fetched_at": "2026-12-23T16:00:25.668Z",
-   "note": "رصدهم 2026-12-23 15:56 UTC · يتحدث كل ساعة"
+   "sell": 13257,
+   "buy": 13170.01,
+   "fetched_at": "2026-12-23T19:01:37.910Z",
+   "note": "رصدهم 2026-12-23 19:01 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": 13100,
    "buy": 12700,
    "buy_hi": 12750,
-   "fetched_at": "2026-12-23T16:00:25.668Z",
-   "note": "آخر سعر عندهم قبل 6 ساعات",
+   "fetched_at": "2026-12-23T19:01:37.910Z",
+   "note": "آخر سعر عندهم قبل 10 ساعات",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -196,7 +196,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-23T16:00:25.668Z",
+  "fetched_at": "2026-12-23T19:01:37.910Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5659,13 +5659,13 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2026-12-23T11:18:00.000Z",
+  "read_at": "2026-12-23T18:55:00.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
     "d": "2026-12-23",
-    "v": 13120,
-    "c": "+0.4%"
+    "v": 13170,
+    "c": "+0.8%"
    },
    {
     "d": "2026-12-22",
@@ -5736,10 +5736,10 @@
  },
  "bazaar_egp": {
   "rate": 238,
-  "change": "▲ +4.0 (+1.71%)",
-  "range24": "من 234.0 إلى 238.0",
+  "change": "▲ +2.0 (+0.85%)",
+  "range24": "من 236.0 إلى 238.0",
   "page": "آخر تحديث منذ 3 دقائق",
-  "read_at": "2026-12-23T11:18:00.000Z",
+  "read_at": "2026-12-23T18:55:00.000Z",
   "url": "https://bazaar.sd/exchange-rate/sdg-to-egp"
  },
  "cross_extra": [
@@ -5749,7 +5749,7 @@
    "rate": 238,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2026-12-23T11:18:00.000Z"
+   "fetched_at": "2026-12-23T18:55:00.000Z"
   }
  ],
  "bank_coverage": {
@@ -5834,7 +5834,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-23T16:00:25.668Z",
+  "fetched_at": "2026-12-23T19:01:37.910Z",
   "items": [
    {
     "name": "البنزين",
@@ -8118,7 +8118,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-23T16:00:25.668Z",
+  "fetched_at": "2026-12-23T19:01:37.910Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8136,7 +8136,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-23T16:00:25.668Z",
+  "fetched_at": "2026-12-23T19:01:37.910Z",
   "items": [
    {
     "item": "sorghum",
@@ -8242,10 +8242,10 @@
         "variety": "حريراي",
         "lo": 1900000,
         "hi": 2000000,
-        "arrivals": 0,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "arrivals": 92,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -8257,10 +8257,10 @@
         "variety": "فتريتة",
         "lo": 1950000,
         "hi": 2000000,
-        "arrivals": 3433,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "arrivals": 3774,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -8272,10 +8272,10 @@
         "variety": "دبر",
         "lo": 2100000,
         "hi": 2200000,
-        "arrivals": 72,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "arrivals": 233,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -8288,9 +8288,9 @@
         "lo": 1800000,
         "hi": 1900000,
         "arrivals": 0,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -8302,10 +8302,10 @@
         "variety": "ود باكو",
         "lo": 1900000,
         "hi": 2000000,
-        "arrivals": 150,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "arrivals": 37,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -8317,10 +8317,10 @@
         "variety": "عكر",
         "lo": 1950000,
         "hi": 2000000,
-        "arrivals": 245,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "arrivals": 1453,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -8439,10 +8439,10 @@
         "variety": null,
         "lo": 2300000,
         "hi": 2600000,
-        "arrivals": 1003,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "arrivals": 1533,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -8628,10 +8628,10 @@
         "variety": null,
         "lo": 9000000,
         "hi": 10000000,
-        "arrivals": 524,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "arrivals": 342,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -8654,10 +8654,10 @@
         "variety": null,
         "lo": 800000,
         "hi": 860000,
-        "arrivals": 2609,
-        "day": "22 ديسمبر 2026",
-        "src_when": "22 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-22",
+        "arrivals": 2556,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
         "src": "نشرة أسواق القضارف (MIB)",
         "basis": "market-bulletin",
         "transfer": false,
@@ -10696,10 +10696,19 @@
    "etcurrency": 13291.5,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-23T19:01:37.910Z",
+   "bazaar": 13170,
+   "bazaar_read_at": "2026-12-23T18:55:00.000Z",
+   "elhasel": null,
+   "etcurrency": 13257,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-23T16:00:25.668Z",
+  "fetched_at": "2026-12-23T19:01:37.910Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
@@ -15857,6 +15866,108 @@
       "cat": "هواتف محمولة",
       "unit": "للجهاز؛ جديد حسب الإعلان",
       "price": 2500000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291669116",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أركويت، الخرطوم",
+    "date": "19 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291669116",
+    "items": [
+     {
+      "name": "طقم COSRX للحلزون",
+      "cat": "عناية شخصية",
+      "unit": "للطقم المصوّر: غسول، سيروم، كريم عيون ومرطب",
+      "price": 250000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291523752",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "16 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291523752",
+    "items": [
+     {
+      "name": "جهاز إزالة الشعر FT Yes",
+      "cat": "عناية شخصية",
+      "unit": "للجهاز؛ سعر الإعلان دون تصديق ادعاءات الأداء",
+      "price": 40000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-290113844",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "ود مدني",
+    "date": "15 نوفمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/290113844",
+    "items": [
+     {
+      "name": "طقم عناية للرضع",
+      "cat": "للطفل",
+      "unit": "طقم 5 قطع: فرشاة ومشط ومقص وقصّاصة ومبرد",
+      "price": 25000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-290048500",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "14 نوفمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/290048500",
+    "items": [
+     {
+      "name": "شيالة بيبي 3D كود 201",
+      "cat": "للطفل",
+      "unit": "للقطعة؛ سعر الإعلان، لا حكم على ملاءمة الاستخدام",
+      "price": 110000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-290859010",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أبو آدم، الخرطوم",
+    "date": "1 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/290859010",
+    "items": [
+     {
+      "name": "ماكينة غسيل سيارات مستعملة Nicolini / UDOR",
+      "cat": "معدات الورش",
+      "unit": "للماكينة؛ 4 حصان، 140 بار، طرمبة PKC 11/14 S، دون مسدس الرش",
+      "price": 390650,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-289515938",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "بورتسودان",
+    "date": "2 نوفمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/289515938",
+    "items": [
+     {
+      "name": "طقم مفتاح صدمات هوائي BOSS جديد",
+      "cat": "معدات الورش",
+      "unit": "للطقم 17 قطعة؛ قياس 1/2 بوصة",
+      "price": 700000,
       "quote_kind": "seller-ask"
      }
     ]
