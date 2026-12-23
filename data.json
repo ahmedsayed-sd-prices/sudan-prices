@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "20 ديسمبر"
  },
- "generated_at": "2026-12-23T05:26:59.448Z",
+ "generated_at": "2026-12-23T06:26:27.942Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13199,
-   "buy": 13073.15,
-   "fetched_at": "2026-12-23T05:26:59.448Z",
-   "note": "رصدهم 2026-12-23 05:26 UTC · يتحدث كل ساعة"
+   "sell": 13199.5,
+   "buy": 13131.39,
+   "fetched_at": "2026-12-23T06:26:27.942Z",
+   "note": "رصدهم 2026-12-23 06:26 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": 13093,
    "buy": 12462,
    "buy_hi": 12700,
-   "fetched_at": "2026-12-23T05:26:59.448Z",
-   "note": "آخر سعر عندهم قبل 19 ساعة",
+   "fetched_at": "2026-12-23T06:26:27.942Z",
+   "note": "آخر سعر عندهم قبل 20 ساعة",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -195,7 +195,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-23T05:26:59.448Z",
+  "fetched_at": "2026-12-23T06:26:27.942Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5833,7 +5833,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-23T05:26:59.448Z",
+  "fetched_at": "2026-12-23T06:26:27.942Z",
   "items": [
    {
     "name": "البنزين",
@@ -8117,7 +8117,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-23T05:26:59.448Z",
+  "fetched_at": "2026-12-23T06:26:27.942Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8135,7 +8135,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-23T05:26:59.448Z",
+  "fetched_at": "2026-12-23T06:26:27.942Z",
   "items": [
    {
     "item": "sorghum",
@@ -10592,10 +10592,18 @@
    "etcurrency": 13199,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-23T06:26:27.942Z",
+   "bazaar": null,
+   "elhasel": null,
+   "etcurrency": 13199.5,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-23T05:26:59.448Z",
+  "fetched_at": "2026-12-23T06:26:27.942Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
@@ -14046,6 +14054,1574 @@
       "src": "almashhad.com",
       "url": "https://elhasel.com/prices",
       "range": false
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-1",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "الضعين",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 3000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "زجاجة",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "ملوة",
+      "price": 24000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "رطل",
+      "price": 2800,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 2500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 24000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 40000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 2000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 3000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 18000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن بتحويل بنكك",
+      "price": 4800000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن نقداً",
+      "price": 3700000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 8400000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-2",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "نيالا",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 2000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 7500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "زجاجة",
+      "price": 11500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 13000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 19000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 11500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 2000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 18000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 25000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 50000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 3000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 3800,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 11000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 5700000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 10460000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-3",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "عطبرة",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 8000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 20000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 16000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 15000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 1700,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 54000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 100000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 30000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 3000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 8000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 2500000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 13500000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-4",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "أم درمان",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 5000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 13000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 11000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 13000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 20000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 1500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 40000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 65000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 30000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 3000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 6000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 7000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 3000000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 12700000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-5",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "الجزيرة",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 4000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 30000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 11500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 23000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 2250,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 60000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 80000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 75000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 6000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 3300000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 11500000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-6",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "الدويم",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 6000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 11000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 24000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 15000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 28000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 1500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 50000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 70000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 35000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 3000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 8000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 9000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 3100000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 13650000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-7",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "بورتسودان",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 7000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 20000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 16000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "كيلو",
+      "price": 18000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 1600,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 50000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 74000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 25000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 2000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 1900000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 11000000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-8",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "كسلا",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 6500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 18000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 15000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 15000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 8000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 1500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 55000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 75000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 30000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 2000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 5000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 12000000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-9",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "القضارف",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 4500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 32000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 1500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 48000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 60000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 23000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 1000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 4000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 8000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 2250000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 12000000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-10",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "كادقلي",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 5000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 16000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 20000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 16000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 15000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 48000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 3000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 48000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 60000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 5000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 4200000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 9000000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-11",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "الأبيض",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "سكر",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 12000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 20000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دقيق",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 33000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 2000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "الضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 60000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 25000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 2500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 9000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "الأسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 3200000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 13500000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "atar150-goods-12",
+    "title": "نشرة أتر لأسعار السلع، العدد 150",
+    "market": "سنار",
+    "date": "17 ديسمبر 2026",
+    "source": "أتر، نشرة السوق 150",
+    "url": "https://atarnetwork.com/wp-content/uploads/2026/12/ATAR-%D9%86%D8%B4%D8%B1%D8%A9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-17-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B126-150.pdf",
+    "items": [
+     {
+      "name": "لبن",
+      "cat": "ألبان",
+      "unit": "رطل",
+      "price": 3500,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "زيت",
+      "cat": "زيوت",
+      "unit": "رطل",
+      "price": 15000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 14000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أرز",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "كيلو",
+      "price": 11000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بصل",
+      "cat": "خضروات",
+      "unit": "ملوة",
+      "price": 30000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بيض",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الحبة",
+      "price": 2000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم عجالي",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "كيلو؛ القطعية غير مذكورة",
+      "price": 44000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "لحم ضأن",
+      "cat": "لحوم ودواجن وأسماك وبيض",
+      "unit": "الكيلوجرام",
+      "price": 65000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "إنسولين",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "فتيل؛ النوع والتركيز غير مذكورين",
+      "price": 25000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "بندول",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ التركيز وعدد الأقراص غير مذكورين",
+      "price": 6000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "دواء ملاريا",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "شريط؛ اسم الدواء والتركيز غير مذكورين",
+      "price": 8000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "درب وريدي",
+      "cat": "أدوية وإسعاف أساسي",
+      "unit": "درب؛ النوع والحجم غير مذكورين",
+      "price": 10000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "أسمنت",
+      "cat": "مواد بناء",
+      "unit": "الطن",
+      "price": 3200000,
+      "quote_kind": "weekly-survey"
+     },
+     {
+      "name": "سيخ (4 لينية)",
+      "cat": "مواد بناء",
+      "unit": "الطن؛ المنشأ غير مذكور",
+      "price": 13000000,
+      "quote_kind": "weekly-survey"
+     }
+    ]
+   },
+   {
+    "id": "obeid-market-dec15",
+    "title": "مؤشرات سوق الأبيض",
+    "market": "الأبيض",
+    "date": "15 ديسمبر 2026",
+    "source": "كردفان ميديا، إسماعيل جبال",
+    "url": "https://nksnews.net/2026/12/15/%d8%a3%d8%a8%d8%b1%d8%b2-%d9%85%d8%a4%d8%b4%d8%b1%d8%a7%d8%aa-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d8%a8%d8%b3%d9%88%d9%82-%d8%a7%d9%84%d8%a3%d8%a8%d9%8a%d8%b6-%d8%ae%d9%84/",
+    "items": [
+     {
+      "name": "سكر للمستهلك",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "جوال 50 كجم؛ بلد المنشأ غير محدد",
+      "price": 560000
+     },
+     {
+      "name": "زيت تحمير دون علامة",
+      "cat": "زيوت",
+      "unit": "4 لترات",
+      "price": 380000
+     },
+     {
+      "name": "جركانة زيت",
+      "cat": "زيوت",
+      "unit": "36 رطلاً؛ النوع غير مذكور",
+      "price": 620000
+     },
+     {
+      "name": "جركانة زيت تحمير",
+      "cat": "زيوت",
+      "unit": "17 لتراً",
+      "price": 380000
+     },
+     {
+      "name": "أرز كبسة",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "20 كجم",
+      "price": 185000
+     },
+     {
+      "name": "عدس تات",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "20 كجم",
+      "price": 260000
+     },
+     {
+      "name": "لبن سعودي",
+      "cat": "ألبان",
+      "unit": "جوال 25 كجم",
+      "price": 1850000
+     },
+     {
+      "name": "دقيق مراكز التوزيع",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "جوال 25 كجم؛ نطاق مراكز التوزيع",
+      "price": "224,000 – 225,000",
+      "range": true
+     },
+     {
+      "name": "دقيق غير محدد الماركة",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "جوال 25 كجم؛ سعر السوق",
+      "price": 228000
+     }
+    ]
+   },
+   {
+    "id": "gezira-lentil-dec18",
+    "title": "رصد أسواق ولاية الجزيرة",
+    "market": "الجزيرة",
+    "date": "18 ديسمبر 2026",
+    "source": "راديو دبنقا",
+    "url": "https://www.dabangasudan.org/ar/all-news/article/%D8%AA%D8%A8%D8%A7%D9%8A%D9%86-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B3%D9%84%D8%B9-%D8%A8%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D9%88%D9%84%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1",
+    "items": [
+     {
+      "name": "عدس",
+      "cat": "دقيق وسكر وحبوب وبقوليات",
+      "unit": "جوال 20 كغم؛ إفادة من السوق",
+      "price": 250000
+     }
+    ]
+   },
+   {
+    "id": "alsoug-2116608",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "بحري، شارع المعونة",
+    "date": "20 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2116608",
+    "items": [
+     {
+      "name": "غسالة LG حوضين جديدة 9 كغم",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ جديدة حسب الإعلان",
+      "price": 4200000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "alsoug-2116092",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · بحري · أم درمان",
+    "date": "14 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2116092",
+    "items": [
+     {
+      "name": "فريزر ليبهر 14 قدم",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ الحالة غير مذكورة",
+      "price": 5650000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "alsoug-2114962",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: أم درمان · بحري · الخرطوم",
+    "date": "2 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/en/adverts/2114962",
+    "items": [
+     {
+      "name": "بطارية طاقة شمسية GSB 100 أمبير",
+      "cat": "طاقة شمسية",
+      "unit": "للبطارية؛ دفع نقداً أو تحويل",
+      "price": 1700000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "بطارية طاقة شمسية GSB 200 أمبير",
+      "cat": "طاقة شمسية",
+      "unit": "للبطارية؛ دفع نقداً أو تحويل",
+      "price": 3100000,
+      "quote_kind": "seller-ask"
      }
     ]
    },
