@@ -203,7 +203,7 @@ function fxSection(){
  for(const x of p)h+=fxRow(x);
  const aux=(d.parallel||[]).filter(x=>x.id!=='bazaar').flatMap(x=>{
   if(x.id!=='elhasel')return [x];
-  const r=latestPublished([...(d.parallel_press_report?[d.parallel_press_report]:[]),...(d.elhasel_named_report?[d.elhasel_named_report]:[]),...(x.reports||[])].filter(r=>!r.threshold&&!r.cashThreshold&&!r.secondary_report&&(r.sell||r.buy)),'when');
+  const r=d.parallel_press_report||latestPublished([...(d.elhasel_named_report?[d.elhasel_named_report]:[]),...(x.reports||[])].filter(r=>!r.threshold&&!r.cashThreshold&&!r.secondary_report&&(r.sell||r.buy)),'when');
   return r?[{...x,name:'الدولار الموازي (أحدث تقرير صحفي موثّق)',url:r.url,displaySource:r.source,fetched_at:r.observed_at||x.fetched_at,sell:r.sell||r.buy,buy:r.sell?r.buy:null,sell_hi:null,buy_hi:null,range_note:r.quote_day?'تاريخ الأسعار بحسب المقال: '+r.quote_day+(r.quote_session?' · '+r.quote_session:'')+(!r.when.startsWith(r.quote_day)?'؛ وهو غير تاريخ النشر':'')+'. طريقة الدفع غير محددة.':r.sell?'هذا سعر نقلته الصحف، ونوع الدفع غير مؤكد.':'هذه قراءة شراء فقط؛ لا تُعامل كسعر بيع.',reports:[r]}]:[];
  });
  if(aux.length)h+=`<details class="note"><summary>مراجع منفصلة: مؤشر P2P وتقارير الدولار (ليست السعر الحالي)</summary>${aux.map(x=>fxRow(x)).join('')}</details>`;
@@ -281,6 +281,7 @@ function fxSection(){
  if(c.length){h+=`<h3>العملات الأخرى (سوق موازي)</h3>`;
   for(const x of c){const egp=x.src==='bazaar.sd',r=x.report;
    h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span>${x.rate_hi?' <span class="tag o">نطاق</span>':''} ${egp?`<span class="tag m">قراءتنا ${ago(x.priced_at)}</span>`:fresh(x.priced_at)}<div class="meta">${egp?link(x.url,x.src)+' · قراءتنا: '+when(x.priced_at):link(r.url,r.source)+' · '+esc(r.when)+(x.url===r.url?'':' · عبر '+link(x.url,'الحاصل'))}${egp&&d.bazaar_egp?.change?' · تغيّر 24 ساعة عند بازار: '+esc(d.bazaar_egp.change)+(d.bazaar_egp.range24?' · '+esc(d.bazaar_egp.range24):'')+(d.bazaar_egp.page?' · وقت القراءة، قال المصدر: '+esc(d.bazaar_egp.page):''):''}${x.buy?' · شراء '+fmt(x.buy,2)+' · الرقم الكبير للبيع':''}${x.range_note?'<br>'+esc(x.range_note):''}</div>`,fmt(x.rate,2)+(x.rate_hi?' – '+fmt(x.rate_hi,2):''));
+   if(egp){const r=(d.cross||[]).find(q=>q.code==='EGP'&&q.report?.url&&q.source_side==='sell'&&q.buy&&q.rate);if(r)h+=`<details id="egp-press" class="note"><summary>الجنيه المصري: مرجع صحفي منفصل</summary><div class="rep">شراء <b>${fmt(r.buy,2)}</b> · بيع <b>${fmt(r.rate,2)}</b> جنيه سوداني، ${link(r.report.url,r.report.source)} · ${esc(r.report.when)}. ${esc(r.range_note||'')} لا يدخل في المحوّل.</div></details>`;}
    if(egp&&d.bazaar_egp?.rows?.length>1){
     const rows=d.bazaar_egp.rows, day=r=>new Date(r.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}), pts=rows.slice().reverse().map(r=>({l:day(r),v:r.v}));
     h+=`<details id="bazaar-egp-daily" class="note"><summary>سجل بازار للجنيه المصري · ${rows.length} يوماً</summary><div class="meta">جنيه سوداني لكل جنيه مصري. التغيّر في كل صف عن اليوم السابق، وليس بالضرورة حركة آخر 24 ساعة.</div>${spark(pts,v=>fmt(v,1))}${rows.map(r=>`<div class="rep egp-day"><span class="n">${fmt(r.v,1)}</span> · ${esc(day(r))} · ${esc(r.c)}</div>`).join('')}<div class="meta">جدول نشره ${link(x.url,'بازار')} · قرأناه: ${when(x.priced_at)}. أرقام الأيام السابقة من جدول الموقع، وقد تختلف عن القراءات التي سجّلناها في وقتها.</div></details>`;
@@ -928,7 +929,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.24.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.24.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
