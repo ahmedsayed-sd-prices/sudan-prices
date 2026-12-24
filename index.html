@@ -32,7 +32,7 @@ button{font:inherit;background:var(--ac);color:var(--bg);border:0;border-radius:
 details{margin:2px 0}summary{cursor:pointer;font-size:13px;color:var(--ac)}
 .mk{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-top:1px dashed var(--bd)}
 .rep{font-size:12px;color:var(--mut);padding:4px 0;border-top:1px dashed var(--bd)}.rep q{display:block;font-size:12px}
-.price-report{display:block;padding:11px 0}.price-report .rb{width:100%}.price-report .star{float:left;margin-inline-start:10px}.price-report h3{margin:0 0 3px}.price-report .rp-line{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:5px 0;border-top:1px solid var(--bd)}.price-report .rp-line strong{white-space:nowrap;font-size:1.07em}.price-report .rp-prices{margin-top:6px;clear:both}
+.price-report{display:block;padding:11px 0}.price-report .rb{width:100%}.price-report .star{float:left;margin-inline-start:10px}.price-report h3{margin:0 0 3px}.price-report .rp-line{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:5px 0;border-top:1px solid var(--bd)}.price-report .rp-line strong{white-space:nowrap;font-size:1.07em}.price-report .rp-line.rp-approx{display:grid;gap:4px}.price-report .rp-line.rp-approx strong{white-space:normal}.price-report .rp-prices{margin-top:6px;clear:both}
 .empty{color:var(--mut);font-size:14px;padding:8px}
 .f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.f input{width:120px}
 svg.ch{width:100%;height:110px;display:block;margin-top:4px}
@@ -199,7 +199,7 @@ function fxSection(){
  const d=data,{par:p,off,bank}=rates(),o=d.official||[],c=allCross();
  let h=`<section data-cat="fx"><h2>العملات</h2><h3>الدولار - السوق الموازي <span class="tag o">غير رسمي</span></h3><div class="meta">قراءة واحدة موثّقة لكل نوع سعر، مع مصدرها وتاريخها. لا يحلّ مؤشر أو سعر تحويل محل سعر السوق.</div>`;
  if(!p.length)h+=`<div class="meta">لا توجد قراءة حالياً.</div>`;
- const fxRow=x=>row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:x.id==='elhasel'?`<span class="tag m">تقارير مؤرّخة</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span>${x.id==='elhasel'?'':' · '}`:''}${x.id==='elhasel'?(x.reports?.length?'':'لم يظهر تاريخ تقرير مطابق من المصدر.'):esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}${(x.reports||(x.report?[x.report]:[])).map(r=>`<br>التقرير: ${link(r.url,r.source)} · ${esc(r.when)}${x.sell_hi&&r.buy?` · شراء <span class="n">${fmt(r.buy)}</span>`:''}${x.sell_hi&&r.sell?` · ${r.cashThreshold?'تجاوز نقداً':r.threshold?'تجاوز هذا الحدّ (ليس سعر بيع):':'بيع'} <span class="n">${fmt(r.sell)}</span>`:''}`).join('')}<br>المصدر: ${link(x.url,x.displaySource||x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>${(()=>{const delta=x.sell_hi||x.error||x.id==='elhasel'?'':chg(x.id,x.sell);return delta?`<div class="meta">مقارنة بسجل التطبيق: ${delta}</div>`:''})()}${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span>${x.pub_range?` · ${esc(x.pub_range)}`:''}</div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
+ const fxRow=x=>row('fx:'+x.id,x.name+' دولار موازي',`<b>${esc(x.name)}</b> ${(x.error&&((Date.now()-new Date(x.fetched_at))/36e5)>24)?`<span class="tag s">آخر قراءة ${ago(x.fetched_at)} - قديمة</span>`:x.id==='elhasel'?`<span class="tag m">تقارير مؤرّخة</span>`:x.id==='bazaar'?`<span class="tag m">قراءتنا ${ago(x.fetched_at)}</span>`:fresh(x.fetched_at)}${x.error?`<span class="tag s">${esc(x.error)}</span>`:''}<div class="meta">${x.buy?`شراء <span class="n">${fmt(x.buy)}${x.buy_hi?' – '+fmt(x.buy_hi):''}</span>${x.id==='elhasel'?'':' · '}`:''}${x.id==='elhasel'?(x.reports?.length?'':'لم يظهر تاريخ تقرير مطابق من المصدر.'):esc(x.note||'')}${x.range_note?`<br>${esc(x.range_note)}`:''}${(x.reports||(x.report?[x.report]:[])).map(r=>`<br>التقرير: ${link(r.url,r.source)} · ${esc(r.when)}${x.sell_hi&&r.buy?` · شراء <span class="n">${fmt(r.buy)}</span>`:''}${x.sell_hi&&r.sell?` · ${r.cashThreshold?'تجاوز نقداً':r.threshold?'تجاوز هذا الحدّ (ليس سعر بيع):':'بيع'} <span class="n">${fmt(r.sell)}</span>`:''}`).join('')}<br>المصدر: ${link(x.url,x.displaySource||x.url.replace('https://',''))} · جُلب: ${when(x.fetched_at)}</div>${(()=>{const delta=x.sell_hi||x.error||x.id==='elhasel'?'':chg(x.id,x.sell);return delta?`<div class="meta">مقارنة بسجل التطبيق: ${delta}</div>`:''})()}${x.pub_chg?`<div class="meta">تغيّر بازار المنشور خلال 24 ساعة: <span class="n">${esc(x.pub_chg)}</span>${x.pub_range?` · ${esc(x.pub_range)}`:''}</div>`:''}`,x.sell_hi?fmt(x.sell)+' – '+fmt(x.sell_hi):fmt(x.sell));
  for(const x of p)h+=fxRow(x);
  const aux=(d.parallel||[]).filter(x=>x.id!=='bazaar').flatMap(x=>{
   if(x.id!=='elhasel')return [x];
@@ -280,7 +280,11 @@ function fxSection(){
  h+=`<div class="f"><select id="al-s">${opts}</select><select id="al-d"><option value="above">أعلى من</option><option value="below">أقل من</option></select><input id="al-v" type="number" inputmode="decimal" placeholder="الرقم"><button id="al-b">إضافة</button></div><div class="note">التنبيه يظهر عند فتح التطبيق فقط، ويعمل على الأسعار المفردة لا النطاقات. إذا تحوّل سعر إلى نطاق يتوقف تنبيهه حتى يعود سعراً مفرداً.</div>`;
  if(c.length){h+=`<h3>العملات الأخرى (سوق موازي)</h3>`;
   for(const x of c){const egp=x.src==='bazaar.sd',r=x.report;
-   h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span>${x.rate_hi?' <span class="tag o">نطاق</span>':''} ${fresh(x.priced_at)}<div class="meta">${egp?link(x.url,x.src)+' · قراءة: '+when(x.priced_at):link(r.url,r.source)+' · '+esc(r.when)+(x.url===r.url?'':' · عبر '+link(x.url,'الحاصل'))}${egp&&d.bazaar_egp?.change?' · تغيّر 24 ساعة عند بازار: '+esc(d.bazaar_egp.change)+(d.bazaar_egp.range24?' · '+esc(d.bazaar_egp.range24):'')+(d.bazaar_egp.page?' · وقت القراءة، قال المصدر: '+esc(d.bazaar_egp.page):''):''}${x.buy?' · شراء '+fmt(x.buy,2)+' · الرقم الكبير للبيع':''}${x.range_note?'<br>'+esc(x.range_note):''}</div>`,fmt(x.rate,2)+(x.rate_hi?' – '+fmt(x.rate_hi,2):''));
+   h+=row('cur:'+x.code,x.name+' '+x.code,`<b>${esc(x.name)}</b> <span class="meta">${esc(x.code)}</span>${x.rate_hi?' <span class="tag o">نطاق</span>':''} ${egp?`<span class="tag m">قراءتنا ${ago(x.priced_at)}</span>`:fresh(x.priced_at)}<div class="meta">${egp?link(x.url,x.src)+' · قراءتنا: '+when(x.priced_at):link(r.url,r.source)+' · '+esc(r.when)+(x.url===r.url?'':' · عبر '+link(x.url,'الحاصل'))}${egp&&d.bazaar_egp?.change?' · تغيّر 24 ساعة عند بازار: '+esc(d.bazaar_egp.change)+(d.bazaar_egp.range24?' · '+esc(d.bazaar_egp.range24):'')+(d.bazaar_egp.page?' · وقت القراءة، قال المصدر: '+esc(d.bazaar_egp.page):''):''}${x.buy?' · شراء '+fmt(x.buy,2)+' · الرقم الكبير للبيع':''}${x.range_note?'<br>'+esc(x.range_note):''}</div>`,fmt(x.rate,2)+(x.rate_hi?' – '+fmt(x.rate_hi,2):''));
+   if(egp&&d.bazaar_egp?.rows?.length>1){
+    const rows=d.bazaar_egp.rows, day=r=>new Date(r.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}), pts=rows.slice().reverse().map(r=>({l:day(r),v:r.v}));
+    h+=`<details id="bazaar-egp-daily" class="note"><summary>سجل بازار للجنيه المصري · ${rows.length} يوماً</summary><div class="meta">جنيه سوداني لكل جنيه مصري. التغيّر في كل صف عن اليوم السابق، وليس بالضرورة حركة آخر 24 ساعة.</div>${spark(pts,v=>fmt(v,1))}${rows.map(r=>`<div class="rep egp-day"><span class="n">${fmt(r.v,1)}</span> · ${esc(day(r))} · ${esc(r.c)}</div>`).join('')}<div class="meta">جدول نشره ${link(x.url,'بازار')} · قرأناه: ${when(x.priced_at)}. أرقام الأيام السابقة من جدول الموقع، وقد تختلف عن القراءات التي سجّلناها في وقتها.</div></details>`;
+   }
   }
  }
  const xr=(d.cross_references||[]).filter(x=>!c.some(y=>y.code===x.code));
@@ -501,7 +505,7 @@ function replacedByCommodityReport(v,selected){
 // A source's wording determines the item. Keep prices for different places,
 // products, package sizes, quote tiers and schedules from replacing each other.
 const spotPlaceAliases=[['ام درمان','ام درمان'],['وادي حلفا','وادي حلفا'],['ود مدني','ود مدني'],['الخرطوم','الخرطوم'],['بورتسودان','بورتسودان'],['كوستي','كوستي'],['القضارف','القضارف'],['كسلا','كسلا'],['الجزيره','الجزيره'],['بربر','بربر'],['الدامر','الدامر'],['عطبره','عطبره'],['القطينه','القطينه'],['تندلتي','تندلتي'],['ام رمته','ام رمته'],['الجبلين','الجبلين'],['السلام','السلام'],['ربك','ربك'],['الدويم','الدويم'],['ابو حمد','ابوحمد'],['ابوحمد','ابوحمد'],['شندي','شندي'],['المتمه','المتمه'],['مروي','مروي'],['البحيره','البحيره'],['الابيض','الابيض'],['نيالا','نيالا'],['زالنجي','زالنجي'],['الدبه','الدبه'],['الشماليه','الشماليه'],['النيل الابيض','النيل الابيض'],['نهر النيل','نهر النيل'],['الزيداب','الزيداب'],['العبيديه','العبيديه'],['التضامن','التضامن'],['النيه','النيه'],['الغابه','الغابه']];
-const spotPlaces=text=>{const s=' '+reportNorm(text)+' ';return [...new Set(spotPlaceAliases.filter(([k])=>new RegExp('(^|[\\s(و])'+k+'(?=$|[\\s)\\-])').test(s)).map(([,v])=>v))];};
+const spotPlaces=text=>{const s=' '+reportNorm(text)+' ';return [...new Set(spotPlaceAliases.filter(([k])=>new RegExp('(^|[\\s(و])'+k+'(?=$|[\\s)\\-])').test(k==='الابيض'?s.replace(/النيل الابيض/g,' '):s)).map(([,v])=>v))];};
 function spotTopic(text){
  const n=reportNorm(text);
  if(/(?:^|\s)(?:البنزين|بنزين)(?:$|\s)/.test(n))return ['بنزين',''];
@@ -726,6 +730,8 @@ function marketSection(){
   if((isHeadline&&!sameKey)||hasNewerSpot(old,spots))return [];
   // The former Gezira headline repeats the original distribution tariff already shown in Market.
   if(!isHeadline&&it.name==='غاز الطبخ'&&r.source==='راديو دبنقا'&&r.price_text.includes('265,000')&&old?.places.includes('الجزيره'))return [];
+  // The old bread headline did not identify a market; do not present it as a local quote.
+  if(it.name==='الخبز'&&r.url==='https://bluefornews.net/?p=36719')return [];
   // The previous sugar headline did not name a city; it is not a local Market row.
   if(it.name==='السكر'&&r.url==='https://alghadalsudani.com/36867/')return [];
   // This bulletin's range summarizes the same municipal rows. It is not an extra local quote.
@@ -747,9 +753,13 @@ function marketSection(){
  h+=`</div><button type="button" id="ml-more" class="ghost" hidden></button>`;
  const showRefs=(id,title,rows)=>rows.length?`<details id="${id}" class="note market-ref"><summary>${title} (${rows.length})</summary><div class="meta">أسعار محفوظة بتواريخها ومصادرها، لا تحل محل سعر أحدث ولا تدخل في حسابات التطبيق.</div>${rows.map(v=>`<div class="rep" data-s="${esc([v.i.name,v.i.cat,label(v),v.i.unit].join(' '))}"><b>${esc(v.i.name)}</b> · ${price(v.i)} · ${esc(v.i.unit)} · ${esc(label(v))} · ${esc(reported(v))} · ${source(v)}</div>`).join('')}</details>`:'';
  h+=showRefs('ml-held-ref','أسعار محفوظة لم نتأكد من ترتيبها',held.filter(v=>(!isFx(v)||!canReplaceMarketRow(v,context))&&!hasNewerSpot(spotMarket(v),spots)).flatMap(v=>limitMarketPlace(v,spots)));
-h+=`<details class="market-extra"><summary>أصناف بلا سعر منشور والوحدات</summary><div class="meta">لم نجد لهذه الأصناف سعراً منشوراً بمصدر موثوق. لن نضع رقماً قبل توفر مصدر.</div>`;
- for(const u of (m.unpriced||[]))h+=`<div class="rep"><b>${esc(u.cat)}</b><div class="meta">${u.names.map(esc).join(' · ')}</div></div>`;
- h+=`<div class="note">${(m.units||[]).map(u=>'<b>'+esc(u[0])+'</b>: '+esc(u[1])).join('<br>')}</div></details></section>`;return h;
+ const gapAliases={
+  'حفاضات أطفال':'حفاض حفاظات بامبرز مامي مقاس', 'حليب أطفال':'لبن اطفال حليب رضّع بيبيلاك', 'سماد يوريا':'يوريا urea اسمدة', 'بذور':'تقاوي تقاوى',
+  'كفر سيارة':'إطار اطار إطارات اطارات تاير tire', 'بطارية سيارة':'بطاريات بطارية عربيات سيارات', 'زيت محرك':'زيت ماكينة زيت موتور'
+ };
+ h+=`<details id="ml-gaps" class="market-extra"><summary>أصناف بلا سعر موثّق والوحدات</summary><div class="meta" id="ml-gap-note">هذه أصناف نبحث عن أسعار محلية موثّقة لها. لا نضع رقماً غير مؤكد، وقد تتوفر أسعار لأصناف أو مقاسات أخرى.</div>`;
+ for(const u of (m.unpriced||[]))h+=`<div class="rep ml-gap-group" data-gap-category="${esc(u.cat)}"><b>${esc(u.cat)}</b><ul class="meta">${u.names.map(n=>`<li data-gap="${esc([n,gapAliases[n]||''].join(' '))}">${esc(n)}</li>`).join('')}</ul></div>`;
+ h+=`<div class="note" id="ml-gap-units">${(m.units||[]).map(u=>'<b>'+esc(u[0])+'</b>: '+esc(u[1])).join('<br>')}</div></details></section>`;return h;
 }
 function filterMarket(toks){
  const list=$('#ml-current');if(!list)return false;
@@ -766,7 +776,17 @@ function filterMarket(toks){
  $('#ml-count').textContent=n?n+' سعراً متاحاً':'لا توجد أسعار مطابقة';
  let refMatch=false;
  for(const d of document.querySelectorAll('.market-ref')){let hits=0;for(const r of d.querySelectorAll('[data-s]')){const shown=(!marketPlace||norm(r.dataset.s).includes(norm(marketPlace)))&&toks.every(k=>norm(r.dataset.s).includes(k));r.hidden=!shown;if(shown)hits++;}d.hidden=(toks.length>0||Boolean(marketPlace))&&!hits;if(toks.length&&hits){d.open=true;refMatch=true;}}
- return n>0||refMatch;
+ let gapHits=0;const gaps=$('#ml-gaps');
+ if(gaps){
+  const hasQuery=toks.length>0, showGap=hasQuery&&!n&&!refMatch;
+  for(const group of gaps.querySelectorAll('.ml-gap-group')){let hits=0;for(const item of group.querySelectorAll('[data-gap]')){const ok=!hasQuery||(showGap&&(toks.every(k=>norm(item.dataset.gap).includes(k))||toks.join(' ')===norm(group.dataset.gapCategory)));item.hidden=!ok;if(ok)hits++;}group.hidden=!hits;gapHits+=hits;}
+  gaps.hidden=hasQuery&&!gapHits;
+  $('#ml-gap-units').hidden=hasQuery;
+  $('#ml-gap-note').textContent=hasQuery?'لم نجد سعراً محلياً موثّقاً يطابق بحثك. هذا لا يعني أن السلعة غير متوفرة.':'هذه أصناف نبحث عن أسعار محلية موثّقة لها. لا نضع رقماً غير مؤكد، وقد تتوفر أسعار لأصناف أو مقاسات أخرى.';
+  if(showGap&&gapHits&&!gaps.open){gaps.open=true;gaps.dataset.auto='yes';}
+  else if((!showGap||!gapHits)&&gaps.dataset.auto){gaps.open=false;delete gaps.dataset.auto;}
+ }
+ return n>0||refMatch||Boolean(toks.length&&gapHits);
 }
 function srcSection(){
  const d=data,g=d.goods||{},r=d.reports||{};const e=(d.errors||[]);
@@ -810,6 +830,7 @@ function reportsSection(){
   const lines=quotes.map(g=>{const p=g.reports[0];let scope=p.scope||g.context;
    if(p.source==='aboutmsr.com'&&name==='البنزين')scope=/10,800/.test(p.price_text)?'لتر البنزين للشركات (سعر معلن)':'لتر البنزين للوكلاء (سعر معلن)';
    if(gezira)scope='أسطوانة غاز في ولاية الجزيرة، بحسب إفادة مواطن';
+   if(p.basis==='market-approximation')return `<div class="rp-line rp-approx"><span>${esc(scope)}</span><strong>${esc(p.price_text)} جنيه</strong></div>`;
    return `<div class="rp-line"><span>${esc(scope)}</span><strong class="n">${esc(p.price_text.replace(/^بيع /,''))} جنيه</strong></div>`;
   }).join('');
   h+=`<article class="row price-report" data-k="${esc(key)}" data-s="${esc([name,pick.source,...quotes.flatMap(g=>[g.context,g.reports[0].scope||'']),gezira?'الجزيرة أسطوانة':khartoumSugar?'سكر الخرطوم جوال 10 كغم':''].join(' '))}"${mirror?' data-report-mirror="'+mirror+'"':''}${gezira?' data-gezira-gas-report="1"':''}><button class="star" data-k="${esc(key)}" aria-label="مفضلة">${f}</button><div class="rb"><h3>${esc(name)}</h3><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div><div class="rp-prices">${lines}</div>${gezira?`<div class="meta">الرقم يطابق ${link(geziraTariffSource,'تعميم الولاية لأسطوانة 12.5 كغم بالمركز')}، المنشور في 11 ديسمبر والساري من 10 ديسمبر على الشحنات بالسعر الجديد.</div>`:''}</div></article>`;
@@ -907,7 +928,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.23.5',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.24.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
