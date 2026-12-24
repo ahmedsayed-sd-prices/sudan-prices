@@ -5,57 +5,57 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-24T10:02:10.594Z",
+ "generated_at": "2026-12-24T11:28:37.086Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 13153,
+   "sell": 13045,
    "buy": null,
-   "fetched_at": "2026-12-24T05:26:18.000Z",
-   "note": "وقت قراءة المصدر أدناه · الصفحة تقول: مباشر · السوق الموازي · آخر تحديث منذ 6 دقائق",
-   "pub_chg": "▲ +92 (+0.70%)",
-   "pub_range": "من 13,061 إلى 13,153"
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "note": "وقت قراءة المصدر أدناه · الصفحة تقول: مباشر · السوق الموازي (لم تعرض الصفحة مدة منذ تحديث الرقم وقت القراءة)",
+   "pub_chg": "▼ −75 (−0.57%)",
+   "pub_range": "من 13,120 إلى 13,045"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13142.37,
-   "buy": 13037.76,
-   "fetched_at": "2026-12-24T10:02:10.594Z",
-   "note": "رصدهم 2026-12-24 10:01 UTC · يتحدث كل ساعة"
+   "sell": 13154,
+   "buy": 13066.78,
+   "fetched_at": "2026-12-24T11:28:37.086Z",
+   "note": "رصدهم 2026-12-24 11:26 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 13060,
-   "sell_hi": 13100,
-   "buy": 12700,
-   "buy_hi": 12750,
-   "fetched_at": "2026-12-24T10:02:10.594Z",
-   "note": "آخر سعر عندهم قبل يوم الدولار",
+   "sell": 13083,
+   "sell_hi": 13360,
+   "buy": 12785,
+   "buy_hi": 13060,
+   "fetched_at": "2026-12-24T11:28:37.086Z",
+   "note": "آخر سعر عندهم قبل ساعتين الدولار",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
      "source": "خليجيون",
-     "url": "https://www.khaligyoun.com/741654/",
-     "when": "23 ديسمبر في 11:31 ص",
-     "buy": 12700,
-     "sell": 13060,
+     "url": "https://www.khaligyoun.com/741999/",
+     "when": "24 ديسمبر في 11:56 ص",
+     "buy": 13060,
+     "sell": 13083,
      "threshold": false,
      "cashThreshold": false,
      "secondary_report": true
     },
     {
      "source": "almashhad.com",
-     "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-     "when": "22 ديسمبر في 6:01 م",
-     "buy": 12750,
-     "sell": 13100,
+     "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+     "when": "24 ديسمبر في 3:08 ص",
+     "buy": 12785,
+     "sell": 13360,
      "threshold": false,
      "cashThreshold": false
     }
@@ -65,129 +65,140 @@
  "official": [],
  "cross": [
   {
-   "code": "AED",
-   "name": "الدرهم الإماراتي",
-   "rate": 3540,
-   "rate_hi": null,
-   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-   "fetched_at": "2026-12-23T07:26:25.441Z",
-   "priced_at": "2026-12-23T06:53:30.000Z",
-   "report": {
-    "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-    "when": "23 ديسمبر 2026 في 8:53 ص"
-   },
-   "high_report": null,
-   "buy": null,
-   "source_side": "unspecified"
-  },
-  {
-   "code": "EGP",
-   "name": "الجنيه المصري",
-   "rate": 240,
-   "rate_hi": null,
-   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-   "fetched_at": "2026-12-23T07:26:25.441Z",
-   "priced_at": "2026-12-23T06:53:30.000Z",
-   "report": {
-    "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-    "when": "23 ديسمبر 2026 في 8:53 ص"
-   },
-   "high_report": null,
-   "buy": null,
-   "source_side": "unspecified"
-  },
-  {
-   "code": "EUR",
-   "name": "اليورو",
-   "rate": 13874,
-   "rate_hi": null,
-   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-   "fetched_at": "2026-12-23T07:26:25.441Z",
-   "priced_at": "2026-12-23T06:53:30.000Z",
-   "report": {
-    "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-    "when": "23 ديسمبر 2026 في 8:53 ص"
-   },
-   "high_report": null,
-   "buy": null,
-   "source_side": "unspecified"
-  },
-  {
-   "code": "QAR",
-   "name": "الريال القطري",
-   "rate": 3571,
-   "rate_hi": null,
-   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-   "fetched_at": "2026-12-23T07:26:25.441Z",
-   "priced_at": "2026-12-23T06:53:30.000Z",
-   "report": {
-    "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-    "when": "23 ديسمبر 2026 في 8:53 ص"
-   },
-   "high_report": null,
-   "buy": null,
-   "source_side": "unspecified"
-  },
-  {
-   "code": "KWD",
-   "name": "الدينار الكويتي",
-   "rate": 40981,
-   "rate_hi": null,
-   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-   "fetched_at": "2026-12-23T07:26:25.441Z",
-   "priced_at": "2026-12-23T06:53:30.000Z",
-   "report": {
-    "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-    "when": "23 ديسمبر 2026 في 8:53 ص"
-   },
-   "high_report": null,
-   "buy": null,
-   "source_side": "unspecified"
-  },
-  {
-   "code": "OMR",
-   "name": "الريال العماني",
-   "rate": 32995,
-   "rate_hi": null,
-   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-   "fetched_at": "2026-12-23T07:26:25.441Z",
-   "priced_at": "2026-12-23T06:53:30.000Z",
-   "report": {
-    "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-    "when": "23 ديسمبر 2026 في 8:53 ص"
-   },
-   "high_report": null,
-   "buy": null,
-   "source_side": "unspecified"
-  },
-  {
    "code": "SAR",
    "name": "الريال السعودي",
    "rate": 3464.63,
    "buy": 3384.68,
    "rate_hi": null,
-   "range_note": "التعاملات الجارية في 23 ديسمبر بحسب التقرير؛ طريقة الدفع غير محددة.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-   "fetched_at": "2026-12-23T11:20:00.000Z",
-   "priced_at": "2026-12-23T06:53:30.000Z",
+   "range_note": "التعاملات الجارية في 24 ديسمبر بحسب التقرير؛ طريقة الدفع غير محددة.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "priced_at": "2026-12-24T09:08:35.000Z",
    "report": {
     "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-    "when": "23 ديسمبر 2026 في 8:53 ص"
+    "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+    "when": "24 ديسمبر 2026 في 11:08 ص"
    },
    "source_side": "sell"
+  },
+  {
+   "code": "EUR",
+   "name": "اليورو",
+   "rate": 13874,
+   "buy": null,
+   "rate_hi": null,
+   "source_side": "unspecified",
+   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "priced_at": "2026-12-24T09:08:35.000Z",
+   "report": {
+    "source": "المشهد",
+    "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+    "when": "24 ديسمبر 2026 في 11:08 ص"
+   }
+  },
+  {
+   "code": "GBP",
+   "name": "الجنيه الإسترليني",
+   "rate": 16587,
+   "buy": null,
+   "rate_hi": null,
+   "source_side": "unspecified",
+   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "priced_at": "2026-12-24T09:08:35.000Z",
+   "report": {
+    "source": "المشهد",
+    "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+    "when": "24 ديسمبر 2026 في 11:08 ص"
+   }
+  },
+  {
+   "code": "AED",
+   "name": "الدرهم الإماراتي",
+   "rate": 3540,
+   "buy": null,
+   "rate_hi": null,
+   "source_side": "unspecified",
+   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "priced_at": "2026-12-24T09:08:35.000Z",
+   "report": {
+    "source": "المشهد",
+    "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+    "when": "24 ديسمبر 2026 في 11:08 ص"
+   }
+  },
+  {
+   "code": "KWD",
+   "name": "الدينار الكويتي",
+   "rate": 40981,
+   "buy": null,
+   "rate_hi": null,
+   "source_side": "unspecified",
+   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "priced_at": "2026-12-24T09:08:35.000Z",
+   "report": {
+    "source": "المشهد",
+    "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+    "when": "24 ديسمبر 2026 في 11:08 ص"
+   }
+  },
+  {
+   "code": "QAR",
+   "name": "الريال القطري",
+   "rate": 3571,
+   "buy": null,
+   "rate_hi": null,
+   "source_side": "unspecified",
+   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "priced_at": "2026-12-24T09:08:35.000Z",
+   "report": {
+    "source": "المشهد",
+    "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+    "when": "24 ديسمبر 2026 في 11:08 ص"
+   }
+  },
+  {
+   "code": "OMR",
+   "name": "الريال العُماني",
+   "rate": 32995,
+   "buy": null,
+   "rate_hi": null,
+   "source_side": "unspecified",
+   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "priced_at": "2026-12-24T09:08:35.000Z",
+   "report": {
+    "source": "المشهد",
+    "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+    "when": "24 ديسمبر 2026 في 11:08 ص"
+   }
+  },
+  {
+   "code": "EGP",
+   "name": "الجنيه المصري",
+   "rate": 240,
+   "buy": null,
+   "rate_hi": null,
+   "source_side": "unspecified",
+   "range_note": "رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+   "fetched_at": "2026-12-24T11:22:24.000Z",
+   "priced_at": "2026-12-24T09:08:35.000Z",
+   "report": {
+    "source": "المشهد",
+    "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+    "when": "24 ديسمبر 2026 في 11:08 ص"
+   }
   }
  ],
  "goods": {
@@ -196,7 +207,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-24T10:02:10.594Z",
+  "fetched_at": "2026-12-24T11:28:37.086Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5659,13 +5670,13 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2026-12-24T05:26:18.000Z",
+  "read_at": "2026-12-24T11:22:24.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
     "d": "2026-12-24",
-    "v": 13153,
-    "c": "+0.2%"
+    "v": 13045,
+    "c": "−0.6%"
    },
    {
     "d": "2026-12-23",
@@ -5735,16 +5746,16 @@
   ]
  },
  "bazaar_egp": {
-  "rate": 237,
-  "change": "▲ +2.0 (+0.85%)",
-  "range24": "من 235.0 إلى 237.0",
+  "rate": 236,
+  "change": "▼ −2.0 (−0.84%)",
+  "range24": "من 238.0 إلى 236.0",
   "page": "آخر تحديث منذ 6 دقائق",
-  "read_at": "2026-12-24T05:26:18.000Z",
+  "read_at": "2026-12-24T11:22:24.000Z",
   "rows": [
    {
     "d": "2026-12-24",
-    "v": 237,
-    "c": "−0.4%"
+    "v": 236,
+    "c": "−0.8%"
    },
    {
     "d": "2026-12-23",
@@ -5818,10 +5829,10 @@
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 237,
+   "rate": 236,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2026-12-24T05:26:18.000Z"
+   "fetched_at": "2026-12-24T11:22:24.000Z"
   }
  ],
  "bank_coverage": {
@@ -5840,22 +5851,22 @@
  "banks": null,
  "elhasel_named_report": {
   "source": "almashhad.com",
-  "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-  "when": "22 ديسمبر في 6:01 م",
-  "buy": 12750,
-  "sell": 13100,
+  "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+  "when": "24 ديسمبر في 3:08 ص",
+  "buy": 12785,
+  "sell": 13360,
   "threshold": false,
   "cashThreshold": false
  },
  "parallel_press_report": {
   "source": "المشهد",
-  "url": "https://www.almashhad.com/article/174515324408726-economy/548229102125043-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B7%D9%84%D8%A8-%D8%AA%D8%AF%D8%B9%D9%85-%D8%B9%D9%85%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9/",
-  "when": "23 ديسمبر 2026 في 8:53 ص",
-  "quote_day": "23 ديسمبر 2026",
+  "url": "https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/",
+  "when": "24 ديسمبر 2026 في 11:08 ص",
+  "quote_day": "24 ديسمبر 2026",
   "quote_session": "سعر السوق الموازية كما نشره المشهد، لا مؤشر بازار",
-  "observed_at": "2026-12-23T11:20:00.000Z",
-  "buy": 12750,
-  "sell": 13100,
+  "observed_at": "2026-12-24T11:22:24.000Z",
+  "buy": 12785,
+  "sell": 13360,
   "threshold": false,
   "cashThreshold": false
  },
@@ -5866,9 +5877,9 @@
    "url": "https://fib-sd.com/en/",
    "buy": 8300,
    "sell": 8362.25,
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "time": null,
-   "priced_at": "2026-12-22T22:00:00.000Z"
+   "priced_at": "2026-12-23T22:00:00.000Z"
   },
   {
    "key": "ucb-bulletin",
@@ -5888,9 +5899,9 @@
    "url": "https://fib-sd.com/en/",
    "buy": 8300,
    "sell": 8362.25,
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "time": null,
-   "priced_at": "2026-12-22T22:00:00.000Z"
+   "priced_at": "2026-12-23T22:00:00.000Z"
   },
   {
    "key": "ucb-bulletin",
@@ -5906,7 +5917,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-24T10:02:10.594Z",
+  "fetched_at": "2026-12-24T11:28:37.086Z",
   "items": [
    {
     "name": "البنزين",
@@ -8017,6 +8028,22 @@
     "category": "خبز وسلع",
     "groups": [
      {
+      "context": "السعر المعلن سنجة، لـ 3",
+      "status": "تقرير موثّق",
+      "reports": [
+       {
+        "scope": "تسعيرة إدارة التجارة في سنجة: 3 أرغفة، 60 غراماً للرغيف؛ سعر معلن وليس رصداً بيعياً",
+        "basis": "announced",
+        "source": "المسار نيوز",
+        "url": "https://almasarnews.com/70382-2/",
+        "date_text": "24 ديسمبر 2026",
+        "price_text": "2,000"
+       }
+      ],
+      "key": "الخبز|السعر المعلن|سنجه|ل 3|",
+      "at": 1798063200000
+     },
+     {
       "context": "سعر السوق النيل الأبيض، للقطعة",
       "status": "تقرير موثّق",
       "reports": [
@@ -8208,7 +8235,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-24T10:02:10.594Z",
+  "fetched_at": "2026-12-24T11:28:37.086Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8226,7 +8253,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-24T10:02:10.594Z",
+  "fetched_at": "2026-12-24T11:28:37.086Z",
   "items": [
    {
     "item": "sorghum",
@@ -10844,10 +10871,19 @@
    "etcurrency": 13142.37,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-24T11:28:37.086Z",
+   "bazaar": 13045,
+   "bazaar_read_at": "2026-12-24T11:22:24.000Z",
+   "elhasel": null,
+   "etcurrency": 13154,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-24T10:02:10.594Z",
+  "fetched_at": "2026-12-24T11:28:37.086Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
@@ -16107,6 +16143,23 @@
       "cat": "معدات الورش",
       "unit": "للطقم 17 قطعة؛ قياس 1/2 بوصة",
       "price": 700000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-289882062",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أركويت، الخرطوم",
+    "date": "10 نوفمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/289882062",
+    "items": [
+     {
+      "name": "فرشة مكنسة سودانية، مقاس وسط",
+      "cat": "منزل وتنظيف",
+      "unit": "للدستة (12 فرشة)",
+      "price": 100000,
       "quote_kind": "seller-ask"
      }
     ]
