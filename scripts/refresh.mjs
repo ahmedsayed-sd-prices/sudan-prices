@@ -99,9 +99,9 @@ function latestCropLines(lines,unit){
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 13045, buy: null, read_at: '2026-12-24T11:22:24.000Z', page: 'مباشر · السوق الموازي (لم تعرض الصفحة مدة منذ تحديث الرقم وقت القراءة)', egp: 236.0, egp_page: 'آخر تحديث منذ 6 دقائق', egp_change: '▼ −2.0 (−0.84%)', egp_range24: 'من 238.0 إلى 236.0', chg24: '▼ −75 (−0.57%)', range24: 'من 13,120 إلى 13,045',
+const BAZAAR = { sell: 13071, buy: null, read_at: '2026-12-24T18:50:18.000Z', page: 'آخر تحديث منذ دقيقتين', egp: 236.0, egp_page: 'آخر تحديث منذ دقيقتين', egp_change: '▼ −2.0 (−0.84%)', egp_range24: 'من 238.0 إلى 236.0', chg24: '▼ −99 (−0.75%)', range24: 'من 13,170 إلى 13,071',
  daily: [
-  {"d":"2026-12-24","v":13045,"c":"−0.6%"},
+  {"d":"2026-12-24","v":13071,"c":"−0.4%"},
   {"d":"2026-12-23","v":13130,"c":"+0.5%"},
   {"d":"2026-12-22","v":13064,"c":"+0.9%"},
   {"d":"2026-12-21","v":12943,"c":"+0.8%"},
@@ -346,7 +346,7 @@ try {
 } catch (e) { data.errors.push('wfp: ' + e.message); }
 
 // Separate a reported average and headline index from a single matched pair.
-const secondaryPressUrls=new Set(['https://www.khaligyoun.com/741654/','https://www.khaligyoun.com/741999/']);
+const secondaryPressUrls=new Set(['https://www.khaligyoun.com/741654/','https://www.khaligyoun.com/741999/','https://thesudantimes.com/sudan/sudanese-pound-falls-past-13000-dollar/']);
 for(const report of (data.parallel||[]).find(x=>x.id==='elhasel')?.reports||[]){
  if(secondaryPressUrls.has(report.url))report.secondary_report=true;
 }
@@ -354,18 +354,23 @@ const parallelReports=(data.parallel||[]).find(x=>x.id==='elhasel')?.reports||[]
 const candidates=[...(old.elhasel_named_report?[old.elhasel_named_report]:[]),...parallelReports].filter(r=>!r.threshold&&!r.cashThreshold&&!r.secondary_report&&!secondaryPressUrls.has(r.url)&&(r.buy||r.sell));
 data.elhasel_named_report=latestPublished(candidates,'when');
 // Independently checked press report. Publication and the quotation’s day are different.
-const CHECKED_PARALLEL_PRESS={"source":"المشهد","url":"https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/","when":"24 ديسمبر 2026 في 11:08 ص","quote_day":"24 ديسمبر 2026","quote_session":"سعر السوق الموازية كما نشره المشهد، لا مؤشر بازار","observed_at":"2026-12-24T11:22:24.000Z","buy":12785,"sell":13360,"threshold":false,"cashThreshold":false};
+const CHECKED_PARALLEL_PRESS={"source":"المحقق","url":"https://almohagig.com/46071/","when":"24 ديسمبر 2026 في 2:14 م","quote_day":"24 ديسمبر 2026","quote_session":"تداولات الخميس، كما أفاد متعاملون للمحقق، لا مؤشر بازار","observed_at":"2026-12-24T18:50:18.000Z","buy":13100,"sell":13200,"threshold":false,"cashThreshold":false};
 data.parallel_press_report=latestPublished([old.parallel_press_report,CHECKED_PARALLEL_PRESS].filter(Boolean),'when');
-const CHECKED_SAR={"code":"SAR","name":"الريال السعودي","rate":3464.63,"buy":3384.68,"rate_hi":null,"range_note":"التعاملات الجارية في 24 ديسمبر بحسب التقرير؛ طريقة الدفع غير محددة.","url":"https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/","fetched_at":"2026-12-24T11:22:24.000Z","priced_at":"2026-12-24T09:08:35.000Z","report":{"source":"المشهد","url":"https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/","when":"24 ديسمبر 2026 في 11:08 ص"},"source_side":"sell"};
-if(!data.cross.some(x=>x.code==='SAR'&&x.report?.url!==CHECKED_SAR.url&&Date.parse(x.priced_at)>Date.parse(CHECKED_SAR.priced_at)))data.cross=[...data.cross.filter(x=>x.code!=='SAR'),CHECKED_SAR];
-
+const CHECKED_MASHHAD_REFERENCE={"url":"https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/","fetched_at":"2026-12-24T11:22:24.000Z","priced_at":"2026-12-24T09:08:35.000Z","report":{"source":"المشهد","url":"https://www.almashhad.com/article/174515324408726-economy/275100042863547-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D8%AF-%D8%A7%D9%84%D8%A3%D8%AC%D9%86%D8%A8%D9%8A-%D8%AA%D8%AA%D9%81%D8%A7%D9%82%D9%85/","when":"24 ديسمبر 2026 في 11:08 ص"}};
 const CHECKED_MASHHAD_OTHER={"EUR":13874,"GBP":16587,"AED":3540,"KWD":40981,"QAR":3571,"OMR":32995,"EGP":240};
 const CHECKED_OTHER_NAMES={"EUR":"اليورو","GBP":"الجنيه الإسترليني","AED":"الدرهم الإماراتي","KWD":"الدينار الكويتي","QAR":"الريال القطري","OMR":"الريال العُماني","EGP":"الجنيه المصري"};
 for(const [code,rate] of Object.entries(CHECKED_MASHHAD_OTHER)){
   const prev=data.cross.find(x=>x.code===code);
-  if(prev?.report?.url!==CHECKED_SAR.url&&Date.parse(prev?.priced_at)>Date.parse(CHECKED_SAR.priced_at))continue;
-  const row={code,name:CHECKED_OTHER_NAMES[code],rate,buy:null,rate_hi:null,source_side:'unspecified',range_note:'رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.',url:CHECKED_SAR.url,fetched_at:CHECKED_SAR.fetched_at,priced_at:CHECKED_SAR.priced_at,report:CHECKED_SAR.report};
+  if(prev?.report?.url!==CHECKED_MASHHAD_REFERENCE.url&&Date.parse(prev?.priced_at)>Date.parse(CHECKED_MASHHAD_REFERENCE.priced_at))continue;
+  const row={code,name:CHECKED_OTHER_NAMES[code],rate,buy:null,rate_hi:null,source_side:'unspecified',range_note:'رقم استرشادي كما نشره التقرير؛ لم يحدد شراءً أو بيعاً.',url:CHECKED_MASHHAD_REFERENCE.url,fetched_at:CHECKED_MASHHAD_REFERENCE.fetched_at,priced_at:CHECKED_MASHHAD_REFERENCE.priced_at,report:CHECKED_MASHHAD_REFERENCE.report};
   data.cross=[...data.cross.filter(x=>x.code!==code),row];
+}
+
+const VERIFIED_TRADER_QUOTES={"SAR":{"code":"SAR","name":"الريال السعودي","rate":3450,"buy":3400,"rate_hi":null,"source_side":"sell","range_note":"كما أفاد متعاملون للمحقق. لم يحدد التقرير المدينة أو طريقة الدفع.","url":"https://almohagig.com/46071/","fetched_at":"2026-12-24T18:50:18.000Z","priced_at":"2026-12-24T12:14:28.000Z","report":{"source":"المحقق","url":"https://almohagig.com/46071/","when":"24 ديسمبر 2026 في 2:14 م"}},"AED":{"code":"AED","name":"الدرهم الإماراتي","rate":3620,"buy":3600,"rate_hi":null,"source_side":"sell","range_note":"كما أفاد متعاملون للمحقق. لم يحدد التقرير المدينة أو طريقة الدفع.","url":"https://almohagig.com/46071/","fetched_at":"2026-12-24T18:50:18.000Z","priced_at":"2026-12-24T12:14:28.000Z","report":{"source":"المحقق","url":"https://almohagig.com/46071/","when":"24 ديسمبر 2026 في 2:14 م"}},"EUR":{"code":"EUR","name":"اليورو","rate":14200,"buy":14000,"rate_hi":null,"source_side":"sell","range_note":"كما أفاد متعاملون للمحقق. لم يحدد التقرير المدينة أو طريقة الدفع.","url":"https://almohagig.com/46071/","fetched_at":"2026-12-24T18:50:18.000Z","priced_at":"2026-12-24T12:14:28.000Z","report":{"source":"المحقق","url":"https://almohagig.com/46071/","when":"24 ديسمبر 2026 في 2:14 م"}},"EGP":{"code":"EGP","name":"الجنيه المصري","rate":238,"buy":231,"rate_hi":null,"source_side":"sell","range_note":"كما أفاد متعاملون للمحقق. لم يحدد التقرير المدينة أو طريقة الدفع.","url":"https://almohagig.com/46071/","fetched_at":"2026-12-24T18:50:18.000Z","priced_at":"2026-12-24T12:14:28.000Z","report":{"source":"المحقق","url":"https://almohagig.com/46071/","when":"24 ديسمبر 2026 في 2:14 م"}}};
+for(const row of Object.values(VERIFIED_TRADER_QUOTES)){
+  const prev=data.cross.find(x=>x.code===row.code);
+  if(prev?.report?.url!==row.url&&prev?.report?.url!==CHECKED_MASHHAD_REFERENCE.url&&!secondaryPressUrls.has(prev?.report?.url)&&prev?.buy&&prev?.source_side==='sell'&&Date.parse(prev.priced_at)>Date.parse(row.priced_at))continue;
+  data.cross=[...data.cross.filter(x=>x.code!==row.code),row];
 }
 
 // Direct dated bulletins go in their own rows, never in a market comparison or median.
