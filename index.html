@@ -504,7 +504,7 @@ function replacedByCommodityReport(v,selected){
 }
 // A source's wording determines the item. Keep prices for different places,
 // products, package sizes, quote tiers and schedules from replacing each other.
-const spotPlaceAliases=[['ام درمان','ام درمان'],['وادي حلفا','وادي حلفا'],['ود مدني','ود مدني'],['الخرطوم','الخرطوم'],['بورتسودان','بورتسودان'],['كوستي','كوستي'],['القضارف','القضارف'],['كسلا','كسلا'],['الجزيره','الجزيره'],['بربر','بربر'],['الدامر','الدامر'],['عطبره','عطبره'],['القطينه','القطينه'],['تندلتي','تندلتي'],['ام رمته','ام رمته'],['الجبلين','الجبلين'],['السلام','السلام'],['ربك','ربك'],['الدويم','الدويم'],['ابو حمد','ابوحمد'],['ابوحمد','ابوحمد'],['شندي','شندي'],['المتمه','المتمه'],['مروي','مروي'],['البحيره','البحيره'],['الابيض','الابيض'],['نيالا','نيالا'],['زالنجي','زالنجي'],['الدبه','الدبه'],['الشماليه','الشماليه'],['النيل الابيض','النيل الابيض'],['نهر النيل','نهر النيل'],['الزيداب','الزيداب'],['العبيديه','العبيديه'],['التضامن','التضامن'],['النيه','النيه'],['الغابه','الغابه']];
+const spotPlaceAliases=[['ام درمان','ام درمان'],['وادي حلفا','وادي حلفا'],['ود مدني','ود مدني'],['الخرطوم','الخرطوم'],['بورتسودان','بورتسودان'],['كوستي','كوستي'],['القضارف','القضارف'],['سنجه','سنجه'],['كسلا','كسلا'],['الجزيره','الجزيره'],['بربر','بربر'],['الدامر','الدامر'],['عطبره','عطبره'],['القطينه','القطينه'],['تندلتي','تندلتي'],['ام رمته','ام رمته'],['الجبلين','الجبلين'],['السلام','السلام'],['ربك','ربك'],['الدويم','الدويم'],['ابو حمد','ابوحمد'],['ابوحمد','ابوحمد'],['شندي','شندي'],['المتمه','المتمه'],['مروي','مروي'],['البحيره','البحيره'],['الابيض','الابيض'],['نيالا','نيالا'],['زالنجي','زالنجي'],['الدبه','الدبه'],['الشماليه','الشماليه'],['النيل الابيض','النيل الابيض'],['نهر النيل','نهر النيل'],['الزيداب','الزيداب'],['العبيديه','العبيديه'],['التضامن','التضامن'],['النيه','النيه'],['الغابه','الغابه']];
 const spotPlaces=text=>{const s=' '+reportNorm(text)+' ';return [...new Set(spotPlaceAliases.filter(([k])=>new RegExp('(^|[\\s(و])'+k+'(?=$|[\\s)\\-])').test(k==='الابيض'?s.replace(/النيل الابيض/g,' '):s)).map(([,v])=>v))];};
 function spotTopic(text){
  const n=reportNorm(text);
@@ -526,7 +526,7 @@ function spotUnit(topic,text){
  if(/غير مذكور|غير واضح|غير موكد/.test(n))return '';
  if(/غالون|جالون/.test(n))return 'gal';if(/لتر/.test(n))return 'l';if(/كيلو/.test(n))return 'kg:1';
  if(/جوال/.test(n))return 'sack';
- if(topic==='خبز'){const b=n.match(/(?:لـ?\s*)?(\d+)\s*(?:قطع|ارغفه)?$/);if(b)return 'pieces:'+b[1];if(/قطعه|رغيف/.test(n))return 'pieces:1';}
+ if(topic==='خبز'){const pack=n.match(/(\d+)\s*(?:ارغفه|ارغاف|قطع)[^\d]*(\d+)\s*(?:غرام|جرام)/);if(pack)return 'pieces:'+Number(pack[1])+':'+Number(pack[2])+'g';const b=n.match(/(?:لـ?\s*)?(\d+)\s*(?:قطع|ارغفه)?$/);if(b)return 'pieces:'+b[1];if(/قطعه|رغيف/.test(n))return 'pieces:1';}
  return '';
 }
 function spotBasis(text,fallback='market'){
@@ -688,7 +688,7 @@ function mergeLocalQuotes(items){
  return (items||[]).map(i=>({...i,groups:[...i.groups,...checkedLocalQuotes.filter(x=>x[0]===i.name).map(([,context,scope,date_text,price_text,source,url,basis])=>({context,reports:[{scope,date_text,price_text,source,url,basis}]}))]}));
 }
 
-const localityLabels=['أم درمان','وادي حلفا','ود مدني','الخرطوم','بورتسودان','كوستي','القضارف','كسلا','الجزيرة','بربر','الدامر','عطبرة','القطينة','ربك','الدويم','أبو حمد','شندي','المتمة','مروي','البحيرة','الأبيض','نيالا','زالنجي','الدبة','الشمالية','النيل الأبيض','نهر النيل','الزيداب','العبيدية','التضامن','النية','الغابة'];
+const localityLabels=['سنجة','أم درمان','وادي حلفا','ود مدني','الخرطوم','بورتسودان','كوستي','القضارف','كسلا','الجزيرة','بربر','الدامر','عطبرة','القطينة','ربك','الدويم','أبو حمد','شندي','المتمة','مروي','البحيرة','الأبيض','نيالا','زالنجي','الدبة','الشمالية','النيل الأبيض','نهر النيل','الزيداب','العبيدية','التضامن','النية','الغابة'];
 const localeByKey=new Map(localityLabels.map(x=>[reportNorm(x).replace(/^ابو حمد$/,'ابوحمد'),x]));
 function marketPlaceLabel(v){
  if(v.locality)return v.locality;
@@ -748,7 +748,7 @@ function marketSection(){
   h+=`<div data-market-group="${esc(i.cat)}" data-market-locations="${esc(marketFilterPlaces(market).join('|'))}">`+row(fav,[i.name,i.cat,market,i.unit].join(' '),`<b>${esc(i.name)}</b> <span class="meta">/ ${esc(i.unit)}</span>${i.upto?' <span class="tag o">حتى (سقف)</span>':''}${i.range?' <span class="tag o">نطاق</span>':''}${i.quote_kind==='seller-ask'?' <span class="tag m">سعر إعلان</span>':''}${v.l.id==='gas-states'?' <span class="tag c">تسعيرة معلنة</span>':''}${v.carried||isFx(v)?' <span class="tag m">آخر سعر محفوظ</span>':''}<div class="meta">${esc(market)} · ${esc(reported(v))} · ${source(v)}</div>`,price(i))+'</div>';
  }
  for(const {name,g,r,displayLabel,searchLabel,sameAsReport} of savedLocal){const key='rep:'+name+'|'+g.context;
-  h+=`<div class="local-quote" data-market-group="أسعار محلية محفوظة" data-market-locations="${esc(spotNames(spotPlaces(g.context)).replace(/،\s*/g,'|'))}"${sameAsReport?' data-same-report="'+sameAsReport+'"':''}>`+row(key,[name,searchLabel,displayLabel,r.source].join(' '),`<b>${esc(name)} · ${esc(displayLabel)}</b> <span class="tag m">آخر سعر لهذا السياق</span><div class="meta">${link(r.url,r.source)} · ${esc(r.date_text)}</div>`,esc(r.price_text.replace(/^بيع /,'')))+'</div>';
+  h+=`<div class="local-quote" data-market-group="أسعار محلية محفوظة" data-market-locations="${esc(spotNames(spotPlaces(g.context)).replace(/،\s*/g,'|'))}"${sameAsReport?' data-same-report="'+sameAsReport+'"':''}>`+row(key,[name,searchLabel,displayLabel,r.source].join(' '),`<b>${esc(name)} · ${esc(displayLabel)}</b> <span class="tag m">${r.basis==='market-approximation'?'تقدير للتقرير، لا سعر بيع':'آخر سعر لهذا السياق'}</span><div class="meta">${link(r.url,r.source)} · ${esc(r.date_text)}</div>`,esc(r.price_text.replace(/^بيع /,'')))+'</div>';
  }
  h+=`</div><button type="button" id="ml-more" class="ghost" hidden></button>`;
  const showRefs=(id,title,rows)=>rows.length?`<details id="${id}" class="note market-ref"><summary>${title} (${rows.length})</summary><div class="meta">أسعار محفوظة بتواريخها ومصادرها، لا تحل محل سعر أحدث ولا تدخل في حسابات التطبيق.</div>${rows.map(v=>`<div class="rep" data-s="${esc([v.i.name,v.i.cat,label(v),v.i.unit].join(' '))}"><b>${esc(v.i.name)}</b> · ${price(v.i)} · ${esc(v.i.unit)} · ${esc(label(v))} · ${esc(reported(v))} · ${source(v)}</div>`).join('')}</details>`:'';
@@ -928,7 +928,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.24.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.24.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
