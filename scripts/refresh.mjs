@@ -99,9 +99,9 @@ function latestCropLines(lines,unit){
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 13095, buy: null, read_at: '2026-12-25T11:21:30.000Z', page: 'آخر تحديث منذ 5 دقائق', egp: 236.0, egp_page: 'آخر تحديث منذ 5 دقائق', egp_change: 'بدون تغيير يُذكر', egp_range24: 'من 236.0 إلى 236.0 (0.00%)', chg24: '▲ +47 (+0.36%)', range24: 'من 13,048 إلى 13,095',
+const BAZAAR = { sell: 13013, buy: null, read_at: '2026-12-25T18:16:37.000Z', page: 'آخر تحديث منذ 3 دقائق', egp: 236.0, egp_page: 'آخر تحديث منذ 3 دقائق', egp_change: '▼ −1.0 (−0.42%)', egp_range24: 'من 237.0 إلى 236.0', chg24: '▼ −97 (−0.74%)', range24: 'من 13,110 إلى 13,013',
  daily: [
-  {"d":"2026-12-25","v":13095,"c":"0.0%"},
+  {"d":"2026-12-25","v":13013,"c":"−0.7%"},
   {"d":"2026-12-24","v":13101,"c":"−0.2%"},
   {"d":"2026-12-23","v":13130,"c":"+0.5%"},
   {"d":"2026-12-22","v":13064,"c":"+0.9%"},
@@ -151,6 +151,16 @@ try {
   data.cross_extra = [{ code: 'EGP', name: 'الجنيه المصري', rate: BAZAAR.egp, src: 'bazaar.sd', url: 'https://bazaar.sd/exchange-rate/sdg-to-egp', fetched_at: BAZAAR.read_at }];
   }
 } catch (e) { data.errors.push('bazaar: ' + e.message); }
+
+// Store only actual readings; the provider's daily closes are never backfill.
+const egpReadingSeed=[{"read_at":"2026-12-25T05:30:25.000Z","rate":234,"change":"▼ −3.0 (−1.27%)","range24":"من 237.0 إلى 234.0","page":"آخر تحديث منذ 10 دقائق"},{"read_at":"2026-12-25T11:21:30.000Z","rate":236,"change":"بدون تغيير يُذكر","range24":"من 236.0 إلى 236.0 (0.00%)","page":"آخر تحديث منذ 5 دقائق"}];
+const egpPoint=x=>({read_at:x?.read_at,rate:x?.rate,change:x?.change,range24:x?.range24,page:x?.page});
+const egpReadings=new Map();
+for(const r of [...egpReadingSeed,...(Array.isArray(old.bazaar_egp_history)?old.bazaar_egp_history:[]),egpPoint(old.bazaar_egp),egpPoint(data.bazaar_egp)]){
+ const t=Date.parse(r?.read_at);
+ if(Number.isFinite(t)&&t<=Date.parse(now)+300000&&Number.isFinite(r.rate)&&r.rate>0)egpReadings.set(t,egpPoint(r));
+}
+data.bazaar_egp_history=[...egpReadings].sort((a,b)=>b[0]-a[0]).slice(0,42).map(([,r])=>r);
 
 // 1b) etcurrency.com parallel USD (P2P indicative, hourly)
 try {
