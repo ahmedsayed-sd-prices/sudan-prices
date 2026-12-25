@@ -210,6 +210,7 @@ function fxSection(){
  const bd=d.bazaar_daily;
  if(bd&&bd.rows&&bd.rows.length){const r0=bd.rows[0],r7=bd.rows[7]||null;
   h+=`<details><summary>سجل بازار اليومي · ${bd.rows.length} يوماً</summary>`;
+  if(p[0]?.sell&&r0.v!==p[0].sell)h+=`<div class="meta">عند القراءة: السعر المباشر ${fmt(p[0].sell)}، وصف اليوم في جدول بازار ${fmt(r0.v)}. ننقل كليهما كما نشرهما الموقع.</div>`;
   for(const r of bd.rows){const dt=new Date(r.d+'T12:00:00Z');const lab=dt.toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'});h+=`<div class="rep"><span class="n">${fmt(r.v)}</span> · ${esc(lab)}${r.c?' · '+esc(r.c):''}${r.o?' <span class="tag c">قراءتنا</span>':''}</div>`};
   h+=`<div class="meta">جدول "آخر 14 يوم" كما ينشره ${link(bd.url,'bazaar.sd')} · قُرئ: ${when(bd.read_at)}. الصفوف المعلّمة «قراءتنا» قرأناها بأنفسنا من الصفحة بوقتها؛ بازار قد يعدّل رقم اليوم لاحقاً فيختلف عن قراءتنا، والباقي كما نشره الموقع.</div>`;
   if(r7){const l0=new Date(r0.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}),l7=new Date(r7.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'});h+=`<div class="meta">محسوب: من ${esc(l7)} (${fmt(r7.v)}) إلى ${esc(l0)} (${fmt(r0.v)}) = ${r0.v-r7.v>0?'+':''}${fmt(r0.v-r7.v)} جنيه (${fmt((r0.v/r7.v-1)*100,1)}٪).</div>`};
@@ -284,7 +285,7 @@ function fxSection(){
    if(egp){const r=(d.cross||[]).find(q=>q.code==='EGP'&&q.report?.url&&q.source_side==='sell'&&q.buy&&q.rate);if(r)h+=`<details id="egp-press" class="note"><summary>الجنيه المصري: مرجع صحفي منفصل</summary><div class="rep">شراء <b>${fmt(r.buy,2)}</b> · بيع <b>${fmt(r.rate,2)}</b> جنيه سوداني، ${link(r.report.url,r.report.source)} · ${esc(r.report.when)}. ${esc(r.range_note||'')} لا يدخل في المحوّل.</div></details>`;}
    if(egp&&d.bazaar_egp?.rows?.length>1){
     const rows=d.bazaar_egp.rows, day=r=>new Date(r.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}), pts=rows.slice().reverse().map(r=>({l:day(r),v:r.v}));
-    h+=`<details id="bazaar-egp-daily" class="note"><summary>سجل بازار للجنيه المصري · ${rows.length} يوماً</summary><div class="meta">جنيه سوداني لكل جنيه مصري. التغيّر في كل صف عن اليوم السابق، وليس بالضرورة حركة آخر 24 ساعة.</div>${spark(pts,v=>fmt(v,1))}${rows.map(r=>`<div class="rep egp-day"><span class="n">${fmt(r.v,1)}</span> · ${esc(day(r))} · ${esc(r.c)}</div>`).join('')}<div class="meta">جدول نشره ${link(x.url,'بازار')} · قرأناه: ${when(x.priced_at)}. أرقام الأيام السابقة من جدول الموقع، وقد تختلف عن القراءات التي سجّلناها في وقتها.</div></details>`;
+    h+=`<details id="bazaar-egp-daily" class="note"><summary>سجل بازار للجنيه المصري · ${rows.length} يوماً</summary><div class="meta">جنيه سوداني لكل جنيه مصري. التغيّر في كل صف عن اليوم السابق، وليس بالضرورة حركة آخر 24 ساعة.</div>${rows[0].v!==x.rate?`<div class="meta" id="egp-table-difference">عند القراءة: السعر المباشر ${fmt(x.rate,1)}، وصف اليوم في جدول بازار ${fmt(rows[0].v,1)}. ننقل كليهما كما نشرهما الموقع.</div>`:''}${spark(pts,v=>fmt(v,1))}${rows.map(r=>`<div class="rep egp-day"><span class="n">${fmt(r.v,1)}</span> · ${esc(day(r))} · ${esc(r.c)}</div>`).join('')}<div class="meta">جدول نشره ${link(x.url,'بازار')} · قرأناه: ${when(x.priced_at)}. أرقام الأيام السابقة من جدول الموقع، وقد تختلف عن القراءات التي سجّلناها في وقتها.</div></details>`;
    }
   }
  }
@@ -755,11 +756,11 @@ function marketSection(){
  const showRefs=(id,title,rows)=>rows.length?`<details id="${id}" class="note market-ref"><summary>${title} (${rows.length})</summary><div class="meta">أسعار محفوظة بتواريخها ومصادرها، لا تحل محل سعر أحدث ولا تدخل في حسابات التطبيق.</div>${rows.map(v=>`<div class="rep" data-s="${esc([v.i.name,v.i.cat,label(v),v.i.unit].join(' '))}"><b>${esc(v.i.name)}</b> · ${price(v.i)} · ${esc(v.i.unit)} · ${esc(label(v))} · ${esc(reported(v))} · ${source(v)}</div>`).join('')}</details>`:'';
  h+=showRefs('ml-held-ref','أسعار محفوظة لم نتأكد من ترتيبها',held.filter(v=>(!isFx(v)||!canReplaceMarketRow(v,context))&&!hasNewerSpot(spotMarket(v),spots)).flatMap(v=>limitMarketPlace(v,spots)));
  const gapAliases={
-  'حفاضات أطفال':'حفاض حفاظات بامبرز مامي مقاس', 'حليب أطفال':'لبن اطفال حليب رضّع بيبيلاك', 'سماد يوريا':'يوريا urea اسمدة', 'بذور':'تقاوي تقاوى',
+  'حفاضات أطفال':'حفاض حفاظات بامبرز مامي مقاس', 'حليب أطفال':'لبن اطفال حليب رضّع بيبيلاك', 'سماد يوريا':'يوريا urea اسمدة', 'سماد داب (DAP)':'داب dap سماد فوسفات ثنائي الأمونيوم', 'بذور':'تقاوي تقاوى',
   'كفر سيارة':'إطار اطار إطارات اطارات تاير tire', 'بطارية سيارة':'بطاريات بطارية عربيات سيارات', 'زيت محرك':'زيت ماكينة زيت موتور'
  };
  h+=`<details id="ml-gaps" class="market-extra"><summary>أصناف بلا سعر موثّق والوحدات</summary><div class="meta" id="ml-gap-note">هذه أصناف نبحث عن أسعار محلية موثّقة لها. لا نضع رقماً غير مؤكد، وقد تتوفر أسعار لأصناف أو مقاسات أخرى.</div>`;
- for(const u of (m.unpriced||[]))h+=`<div class="rep ml-gap-group" data-gap-category="${esc(u.cat)}"><b>${esc(u.cat)}</b><ul class="meta">${u.names.map(n=>`<li data-gap="${esc([n,gapAliases[n]||''].join(' '))}">${esc(n)}</li>`).join('')}</ul></div>`;
+ for(const u of (m.unpriced||[]))h+=`<div class="rep ml-gap-group" data-gap-category="${esc(u.cat)}"><b>${esc(u.cat)}</b><ul class="meta">${u.names.map(n=>`<li data-gap="${esc([n,gapAliases[n]||''].join(' '))}">${esc(n)}${/^(?:سماد يوريا|سماد داب \(DAP\))$/.test(n)?`<div class="meta fertilizer-reference">مرجع: ${link('https://cgspace.cgiar.org/server/api/core/bitstreams/18c83cc7-1fa4-47af-95a3-0354068ebb4b/content#page=14','تقرير IFPRI، ص 14')} · متوسطات تجزئة أسبوعية بالجنيه للكيلوغرام حتى نوفمبر 2026، لا سعر آني محلي أو سعر جوال.</div>`:''}</li>`).join('')}</ul></div>`;
  h+=`<div class="note" id="ml-gap-units">${(m.units||[]).map(u=>'<b>'+esc(u[0])+'</b>: '+esc(u[1])).join('<br>')}</div></details></section>`;return h;
 }
 function filterMarket(toks){
@@ -929,7 +930,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.24.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.25.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
