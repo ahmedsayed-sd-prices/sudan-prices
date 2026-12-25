@@ -310,7 +310,7 @@ function convOut(p,off,bank,c){
   if(off)add('سعر منسوب للبنك المركزي عبر الحاصل',off.rate);
   if(bank)add(bank.name,bank.rate);
  }else{
-  const x=c.find(z=>z.code===conv.cur);if(x&&!x.unclassified)add('موازي - '+(x.src||'الحاصل'),x.rate,x.rate_hi);
+  const x=c.find(z=>z.code===conv.cur);if(x&&!x.unclassified)add('موازي - '+(x.report?.source||x.src||'الحاصل'),x.rate,x.rate_hi);
  }
  if(!L.length)return '<div class="meta">لا توجد قراءة مصنّفة تصلح للحساب الآن.</div>';
  const range=(l,h,d)=>fmt(l,d)+(h!==null?' – '+fmt(h,d):'');
@@ -480,7 +480,7 @@ function canReplaceMarketRow(v,context){
  }
  if(i.cat!=='عملات (موازي)'||!/^(?:البيع(?: للريال.*)?|الشراء\s*[–/-]\s*البيع)$/.test(i.unit))return false;
  const newer=code==='USD'?context.usd:context.cross.find(x=>x.code===code&&!x.rate_hi);
- if(!newer||marketDayOf(newer.priced_at||newer.fetched_at)<=day)return false;
+ if(!newer||(code!=='USD'&&newer.source_side!=='sell')||marketDayOf(newer.priced_at||newer.fetched_at)<=day)return false;
  // If an old row explicitly represents buy and sell, do not let a sell-only
  // rate erase the only published buy. USD has a newer sourced buy/sell report.
  if(i.unit.startsWith('البيع')||code==='USD'&&context.usdBuy)return 'both';
@@ -905,7 +905,7 @@ function shareImg(){
  const {par,off,bank}=rates(),c=allCross(),W=1080;const L=[];
  for(const x of par.filter(usdForCalc))L.push([x.name,fmt(x.sell)]);
  if(off)L.push(['الرسمي (كما نقله الحاصل)',fmt(off.rate)]);if(bank)L.push(['وسيط البنوك',fmt(bank.rate)]);
- for(const k of ['SAR','AED','EGP','EUR']){const x=c.find(z=>z.code===k);if(x&&!x.rate_hi)L.push([x.name+' ('+(x.src||'الحاصل')+')',fmt(x.rate,2)])}
+ for(const k of ['SAR','AED','EGP','EUR']){const x=c.find(z=>z.code===k);if(x&&!x.rate_hi)L.push([x.name+' ('+(x.report?.source||x.src||'الحاصل')+')',fmt(x.rate,2)])}
  if(gold){const g21=gold.usd/31.1035*.875;L.push(['جرام عيار 21 بالدولار (محسوب)','$'+fmt(g21,2)])}
  const H=300+L.length*90+130,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.direction='rtl';x.textAlign='right';
  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#0b5d3b';x.fillRect(0,0,W,170);
@@ -922,15 +922,15 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 function shareText(){const {par,off,bank}=rates(),c=allCross();const L=['أسعار اليوم - السودان ('+new Date().toLocaleDateString('ar-EG',{timeZone:tz,dateStyle:'medium'})+')'];
  const range=(lo,hi,d)=>fmt(lo,d)+(hi?' – '+fmt(hi,d):'');
  for(const x of par.filter(usdForCalc))L.push(x.name+': '+range(x.sell,null,0));if(off)L.push('سعر منسوب للبنك المركزي عبر الحاصل: '+fmt(off.rate));if(bank)L.push(bank.name+': '+fmt(bank.rate));
- for(const k of ['SAR','AED','EGP']){const x=c.find(z=>z.code===k);if(x&&!x.unclassified)L.push(x.name+' (موازي - '+(x.src||'الحاصل')+'): '+range(x.rate,x.rate_hi,2))}
- L.push('المصادر: bazaar.sd و elhasel.com. جنيه سوداني. للاطلاع فقط.','https://ahmedsayed-sd-prices.github.io/sudan-prices/');return L.join('\n')}
+ for(const k of ['SAR','AED','EGP']){const x=c.find(z=>z.code===k);if(x&&!x.unclassified)L.push(x.name+' (موازي - '+(x.report?.source||x.src||'الحاصل')+'): '+range(x.rate,x.rate_hi,2))}
+ L.push('المصدر بجانب كل سعر. الأسعار بالجنيه السوداني، للاطلاع فقط.','https://ahmedsayed-sd-prices.github.io/sudan-prices/');return L.join('\n')}
 $('#cp').onclick=async()=>{if(!data)return;const b=$('#cp');try{await navigator.clipboard.writeText(shareText());b.textContent='تم النسخ'}catch{b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ نص',2000)};
 window.__shareText=()=>shareText();
 async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.25.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.25.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
