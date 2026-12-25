@@ -287,6 +287,9 @@ function fxSection(){
     const rows=d.bazaar_egp.rows, day=r=>new Date(r.d+'T12:00:00Z').toLocaleDateString('ar-EG',{timeZone:tz,day:'numeric',month:'long'}), pts=rows.slice().reverse().map(r=>({l:day(r),v:r.v}));
     h+=`<details id="bazaar-egp-daily" class="note"><summary>سجل بازار للجنيه المصري · ${rows.length} يوماً</summary><div class="meta">جنيه سوداني لكل جنيه مصري. التغيّر في كل صف عن اليوم السابق، وليس بالضرورة حركة آخر 24 ساعة.</div>${rows[0].v!==x.rate?`<div class="meta" id="egp-table-difference">عند القراءة: السعر المباشر ${fmt(x.rate,1)}، وصف اليوم في جدول بازار ${fmt(rows[0].v,1)}. ننقل كليهما كما نشرهما الموقع.</div>`:''}${spark(pts,v=>fmt(v,1))}${rows.map(r=>`<div class="rep egp-day"><span class="n">${fmt(r.v,1)}</span> · ${esc(day(r))} · ${esc(r.c)}</div>`).join('')}<div class="meta">جدول نشره ${link(x.url,'بازار')} · قرأناه: ${when(x.priced_at)}. أرقام الأيام السابقة من جدول الموقع، وقد تختلف عن القراءات التي سجّلناها في وقتها.</div></details>`;
    }
+   if(egp&&d.bazaar_egp_history?.length){
+    h+=`<details id="bazaar-egp-readings" class="note"><summary>قراءاتنا من بازار للجنيه المصري · ${d.bazaar_egp_history.length} قراءة</summary><div class="meta">السعر المباشر عند كل قراءة بتوقيت السودان، وليس جدول بازار اليومي. الأحدث أولاً.</div>${d.bazaar_egp_history.map(r=>`<div class="rep egp-reading"><span class="n">${fmt(r.rate,1)}</span> · ${esc(when(r.read_at))}${r.change?' · '+esc(r.change):''}</div>`).join('')}</details>`;
+   }
   }
  }
  const xr=(d.cross_references||[]).filter(x=>!c.some(y=>y.code===x.code));
@@ -930,7 +933,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.25.2',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.25.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
