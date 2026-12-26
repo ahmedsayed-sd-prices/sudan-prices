@@ -824,6 +824,7 @@ function latestArticleByItem(items){
 function reportsSection(){
  const r=data.reports,items=latestArticleByItem(r?.items);if(!items.length)return '';
  let h=`<section data-cat="reports"><h2>أحدث التقارير الموثّقة</h2><div class="meta">تقرير واحد لكل صنف، والسعر تحته من نفس التقرير. عند عدم توفر تقرير أحدث برقم موثّق يبقى آخر تقرير بسعره وتاريخه. الأسعار المحلية الأخرى في السوق الشامل.</div>`;
+ if(r?.source_status==='not_listed')h+=`<div class="note">لم تظهر قائمة السلع في صفحة الحاصل عند التحقق. التقارير أدناه بروابطها الأصلية وتواريخها.</div>`;
  for(const {name,pick,groups} of items){
   const key='report-latest:'+reportNorm(name), f=favs.has(key)?'★':'☆';
   const quotes=[...new Map(groups.map(g=>[g.key,g])).values()];
@@ -933,7 +934,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2026.12.25.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2026.12.26.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
