@@ -99,9 +99,10 @@ function latestCropLines(lines,unit){
 
 // 1) bazaar.sd: Cloudflare challenge (cf-mitigated: challenge) blocks every automated read.
 // A real browser passes it, so the rate below is read by hand in a browser and carries its own timestamp.
-const BAZAAR = { sell: 13013, buy: null, read_at: '2026-12-25T18:16:37.000Z', page: 'آخر تحديث منذ 3 دقائق', egp: 236.0, egp_page: 'آخر تحديث منذ 3 دقائق', egp_change: '▼ −1.0 (−0.42%)', egp_range24: 'من 237.0 إلى 236.0', chg24: '▼ −97 (−0.74%)', range24: 'من 13,110 إلى 13,013',
+const BAZAAR = { sell: 13100, buy: null, read_at: '2026-12-26T05:24:29.000Z', page: 'آخر تحديث منذ 3 دقائق', egp: 237.0, egp_page: 'آخر تحديث منذ 4 دقائق', egp_change: '▲ +3.0 (+1.28%)', egp_range24: 'من 234.0 إلى 237.0', chg24: '▲ +99 (+0.76%)', range24: 'من 13,001 إلى 13,100',
  daily: [
-  {"d":"2026-12-25","v":13013,"c":"−0.7%"},
+  {"d":"2026-12-26","v":13100,"c":"+0.2%"},
+  {"d":"2026-12-25","v":13069,"c":"−0.2%"},
   {"d":"2026-12-24","v":13101,"c":"−0.2%"},
   {"d":"2026-12-23","v":13130,"c":"+0.5%"},
   {"d":"2026-12-22","v":13064,"c":"+0.9%"},
@@ -114,9 +115,9 @@ const BAZAAR = { sell: 13013, buy: null, read_at: '2026-12-25T18:16:37.000Z', pa
   {"d":"2026-12-15","v":12655,"c":"+2.1%"},
   {"d":"2026-12-14","v":12396,"c":"+0.7%"},
   {"d":"2026-12-13","v":12304,"c":"0.0%"},
-  {"d":"2026-12-12","v":12305,"c":"−0.6%"},
 ],
  egp_daily: [
+  {"d":"2026-12-26","v":237.0,"c":"+0.4%"},
   {"d":"2026-12-25","v":236.0,"c":"−0.4%"},
   {"d":"2026-12-24","v":237.0,"c":"−0.4%"},
   {"d":"2026-12-23","v":238.0,"c":"+1.3%"},
@@ -130,7 +131,6 @@ const BAZAAR = { sell: 13013, buy: null, read_at: '2026-12-25T18:16:37.000Z', pa
   {"d":"2026-12-15","v":226.0,"c":"+1.8%"},
   {"d":"2026-12-14","v":222.0,"c":"+0.5%"},
   {"d":"2026-12-13","v":221.0,"c":"0.0%"},
-  {"d":"2026-12-12","v":221.0,"c":"−0.5%"},
 ],
 };
 data.bazaar_daily=old.bazaar_daily||null;
@@ -174,9 +174,12 @@ try {
 } catch (e) { data.errors.push('etcurrency: ' + e.message); data.parallel = (data.parallel || []).map((x) => x.id === 'etcurrency' ? { ...x, error: 'تعذرت القراءة الآلية الآن، والسعر المعروض آخر قراءة ناجحة' } : x); }
 
 const eligibleBanks=new Set();
+let elhaselPricesHtml;
+const elhaselPrices=async()=>elhaselPricesHtml??=await get('https://elhasel.com/prices');
+const isCompletePriceIndex=h=>['p-price','p-days','p-banks','p-all','p-how'].every(id=>h.includes(`id="${id}"`))&&h.includes('</html>');
 // 2) elhasel parallel + official + other currencies
 try {
-  const raw = await get('https://elhasel.com/prices');
+  const raw = await elhaselPrices();
   const t = strip(raw);
   const sellM = t.match(/السوق الموازي \(الأسود\) · سعر البيع ([\d,]+)(?:[\s,]*–\s*([\d,]+))?/), buyM = t.match(/سعر الشراء ([\d,]+)(?:\s*–\s*([\d,]+))?/);
   const sell = sellM && { lo: sellM[1], hi: sellM[2] }, buy = buyM && { lo: buyM[1], hi: buyM[2] };
@@ -422,12 +425,15 @@ data.bank_bulletin_references=[...remembered.values()];
 
 // Recent commodity reports. Preserve each report, its unit/context and original date.
 try {
-  const html = await get('https://elhasel.com/prices');
+  const html = await elhaselPrices();
   const section = html.match(/<section[^>]*id="p-goods"[\s\S]*?<\/section>/)?.[0];
-  if (!section) throw new Error('goods section missing');
+  if (!section && !isCompletePriceIndex(html)) throw new Error('prices page incomplete');
+  if (!section && old.reports?.items?.length) {
+    data.reports={...old.reports, source_status:'not_listed'};
+  } else {
   const clean = t => strip(t).replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
   const items = [];
-  for (const a of section.matchAll(/<article\b[\s\S]*?<\/article>/g)) {
+  for (const a of (section||'').matchAll(/<article\b[\s\S]*?<\/article>/g)) {
     const name = clean(a[0].match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1] || '');
     const groups = [];
     for (const group of a[0].matchAll(/<span class="pcard__what">([\s\S]*?)<\/details>/g)) {
@@ -468,16 +474,17 @@ try {
   for(const it of items){for(const g of it.groups){g.reports=latestReports(g.reports);for(const x of g.reports)delete x.quote;}it.groups=it.groups.filter(g=>g.reports.length);}
   const verified=visibleCommodityReports(items);
   if(!verified.length)throw new Error('no dated commodity reports');
-  data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: now, items: verified };
+  data.reports = { source: 'الحاصل، نقلاً عن التقارير الأصلية', url: 'https://elhasel.com/prices', fetched_at: section?now:(old.reports?.fetched_at||null), source_status:section?'listed':'not_listed', items: verified };
+  }
 } catch(e) { data.reports = old.reports || null; data.errors.push('reports: ' + e.message); }
 
 // Local gold price (elhasel p-gold section, with its named report)
 try {
   const cleanG = t => strip(t).replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
-  const html = await get('https://elhasel.com/prices');
+  const html = await elhaselPrices();
   const g = html.match(/<section[^>]*id="p-gold"[\s\S]*?<\/section>/)?.[0];
   if (!g) {
-    if (!html.includes('id="p-goods"') || !html.includes('id="p-banks"')) throw new Error('prices page incomplete');
+    if (!isCompletePriceIndex(html)) throw new Error('prices page incomplete');
     data.gold_local = old.gold_local || null;
     data.gold_local_status = 'not_listed';
   } else {
@@ -518,7 +525,7 @@ function reconcileCities(next,prior){
 // Per-city dollar: the map has no markers when a city has only an old reading.
 // Use the source's named city records, the separate cash/transfer series and the actual report date.
 try {
-  const html = await get('https://elhasel.com/prices');
+  const html = await elhaselPrices();
   let buf = '';
   for (const m of html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)) buf += JSON.parse(m[1]);
   const payload=buf.match(/"cities":(\[[\s\S]*?\]),"change":/);
@@ -531,7 +538,7 @@ try {
   data.cities = { source: 'الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم', url: 'https://elhasel.com/prices', fetched_at: now, items:reconcileCities(items,remembered) };
 } catch (e) { data.cities = {...old.cities,items:reconcileCities([],reconcileCities(old.cities?.items||[],CITY_REFERENCES))}; data.errors.push('cities: ' + e.message); }
 try {
-  const html = await get('https://elhasel.com/prices');
+  const html = await elhaselPrices();
   const u = html.replace(/\\"/g, '"');
   const heads = [...u.matchAll(/"item":"([a-z-]+)","name":"([^"]+)","markets":(\d+),"ago":"([^"]*)","groups":\[/g)];
   if (!heads.length) throw new Error('crops pattern');
@@ -618,7 +625,8 @@ const EXPANDED_GOODS = [{"id":"atar150-goods-1","title":"نشرة أتر لأس�
 const DEC23_SELLER_QUOTES = [{"id":"seller-goods-2115952","title":"سعر طلب في إعلان بائع","market":"أم درمان","date":"12 ديسمبر 2026","source":"إعلان بائع عبر السوق.كوم","url":"https://www.alsoug.com/en/adverts/2115952","items":[{"name":"عباية شيفون دبل فيس مع طرحة","cat":"ملابس","unit":"للقطعة مع الطرحة؛ مقاس مذكور 58","price":90000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-2115847","title":"سعر طلب في إعلان بائع","market":"التوصيل: الخرطوم · أم درمان · بحري · الكلاكلة · شرق النيل","date":"11 ديسمبر 2026","source":"إعلان بائع عبر السوق.كوم","url":"https://www.alsoug.com/adverts/2115847","items":[{"name":"عباية أحمد الحلاوي نواعم مع طرحة مطرزة","cat":"ملابس","unit":"للقطعة مع الطرحة؛ مقاسات 54، 56، 58، 60 كما في الإعلان","price":137000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-291532216","title":"سعر طلب في إعلان بائع","market":"بحري","date":"16 ديسمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/291532216","items":[{"name":"لابتوب Dell Precision 7550 مستعمل","cat":"حواسيب وملحقاتها","unit":"للجهاز؛ Core i7-10850H، ذاكرة 16GB، تخزين 512GB NVMe","price":6600000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-2116261","title":"سعر طلب في إعلان بائع","market":"التوصيل: الخرطوم · أم درمان · بحري · الكلاكلة · شرق النيل","date":"15 ديسمبر 2026","source":"إعلان بائع عبر السوق.كوم","url":"https://www.alsoug.com/adverts/2116261","items":[{"name":"نقاب أسود مقوّى بكاب مقاس 35","cat":"ملابس","unit":"الدستة (12 قطعة)","price":126000,"quote_kind":"seller-ask"},{"name":"نقاب أسود مقوّى بكاب مقاس 35","cat":"ملابس","unit":"نصف الدستة (6 قطع)","price":60000,"quote_kind":"seller-ask"},{"name":"نقاب أسود مقوّى بكاب مقاس 35","cat":"ملابس","unit":"ربع الدستة (3 قطع)","price":32000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-291819660","title":"سعر طلب في إعلان بائع","market":"أم درمان · عطبرة","date":"22 ديسمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/en/search/291819660","items":[{"name":"هاتف Samsung Galaxy S24 Ultra جديد 512GB","cat":"هواتف محمولة","unit":"للجهاز؛ إعلان يحدد فرعي أم درمان وعطبرة","price":8850000,"quote_kind":"seller-ask"},{"name":"هاتف Samsung Galaxy S24 Ultra جديد 256GB","cat":"هواتف محمولة","unit":"للجهاز؛ إعلان يحدد فرعي أم درمان وعطبرة","price":8600000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-291224498","title":"سعر طلب في إعلان بائع","market":"أم درمان","date":"9 ديسمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/en/search/291224498","items":[{"name":"هاتف Xiaomi 13 Ultra مستعمل 512GB","cat":"هواتف محمولة","unit":"للجهاز؛ نسخة صينية وذاكرة 16GB، سعر البيع في الإعلان","price":4500000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-291172548","title":"سعر طلب في إعلان بائع","market":"بورتسودان","date":"8 ديسمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/en/search/291172548","items":[{"name":"هاتف HONOR X6c جديد 256GB","cat":"هواتف محمولة","unit":"للجهاز؛ جديد حسب الإعلان","price":2500000,"quote_kind":"seller-ask"}]}];
 const EVENING_SPECIALTY_GOODS = [{"id":"seller-goods-291669116","title":"سعر طلب في إعلان بائع","market":"أركويت، الخرطوم","date":"19 ديسمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/291669116","items":[{"name":"طقم COSRX للحلزون","cat":"عناية شخصية","unit":"للطقم المصوّر: غسول، سيروم، كريم عيون ومرطب","price":250000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-291523752","title":"سعر طلب في إعلان بائع","market":"أم درمان","date":"16 ديسمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/291523752","items":[{"name":"جهاز إزالة الشعر FT Yes","cat":"عناية شخصية","unit":"للجهاز؛ سعر الإعلان دون تصديق ادعاءات الأداء","price":40000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-290113844","title":"سعر طلب في إعلان بائع","market":"ود مدني","date":"15 نوفمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/290113844","items":[{"name":"طقم عناية للرضع","cat":"للطفل","unit":"طقم 5 قطع: فرشاة ومشط ومقص وقصّاصة ومبرد","price":25000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-290048500","title":"سعر طلب في إعلان بائع","market":"أم درمان","date":"14 نوفمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/290048500","items":[{"name":"شيالة بيبي 3D كود 201","cat":"للطفل","unit":"للقطعة؛ سعر الإعلان، لا حكم على ملاءمة الاستخدام","price":110000,"quote_kind":"seller-ask"}]},{"id":"seller-goods-290859010","title":"سعر طلب في إعلان بائع","market":"أبو آدم، الخرطوم","date":"1 ديسمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/290859010","items":[{"name":"ماكينة غسيل سيارات مستعملة Nicolini / UDOR","cat":"معدات الورش","unit":"للماكينة؛ 4 حصان، 140 بار، طرمبة PKC 11/14 S، دون مسدس الرش","price":390650,"quote_kind":"seller-ask"}]},{"id":"seller-goods-289515938","title":"سعر طلب في إعلان بائع","market":"بورتسودان","date":"2 نوفمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/289515938","items":[{"name":"طقم مفتاح صدمات هوائي BOSS جديد","cat":"معدات الورش","unit":"للطقم 17 قطعة؛ قياس 1/2 بوصة","price":700000,"quote_kind":"seller-ask"}]}];
 const ARKAWIT_BROOM_QUOTE = {"id":"seller-goods-289882062","title":"سعر طلب في إعلان بائع","market":"أركويت، الخرطوم","date":"10 نوفمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/289882062","items":[{"name":"فرشة مكنسة سودانية، مقاس وسط","cat":"منزل وتنظيف","unit":"للدستة (12 فرشة)","price":100000,"quote_kind":"seller-ask"}]};
+const BAHRI_SOLAR_QUOTES = {"id":"seller-goods-291610666","title":"سعر طلب في إعلان بائع","market":"بحري","date":"18 ديسمبر 2026","source":"إعلان بائع عبر السوق المفتوح","url":"https://sd.opensooq.com/ar/search/291610666","items":[{"name":"منظومة طاقة شمسية 3 كيلو","cat":"طاقة شمسية","unit":"للمنظومة مع التوصيل والتركيب: 3 ألواح 590 واط ثنائية الوجه، محول 3 كيلو، بطارية ليثيوم 2.5 كيلوواط ساعة، حوامل وملحقات","price":14500000,"quote_kind":"seller-ask"},{"name":"منظومة طاقة شمسية Deye 6 كيلو","cat":"طاقة شمسية","unit":"للمنظومة المركّبة: 6 ألواح Jinko ثنائية الوجه 590 واط، محول Deye 6 كيلو، بطارية Deye «5 كيلو» كما في الإعلان، حوامل وملحقات","price":26000000,"quote_kind":"seller-ask"}]};
 const ALMASID_MARKET = {"id":"almasid-dec3-market","title":"رصد أسعار سوق المسيد","market":"سوق المسيد","date":"3 ديسمبر 2026","source":"المسار نيوز","url":"https://almasarnews.com/52470-2/","items":[{"name":"لحم عجالي","cat":"لحوم ودواجن وأسماك وبيض","unit":"للكيلو","price":50000},{"name":"لحم ضأن","cat":"لحوم ودواجن وأسماك وبيض","unit":"للكيلو","price":60000},{"name":"بطاطس","cat":"خضروات","unit":"للجوال؛ الوزن غير مذكور","price":450000},{"name":"باذنجان (أسود)","cat":"خضروات","unit":"للجوال؛ الوزن غير مذكور","price":70000},{"name":"بامية","cat":"خضروات","unit":"للجوال؛ الوزن غير مذكور","price":170000},{"name":"شطة","cat":"خضروات","unit":"للجوال؛ الوزن غير مذكور","price":150000},{"name":"ليمون","cat":"خضروات","unit":"للجوال؛ الوزن غير مذكور","price":65000},{"name":"سكر","cat":"دقيق وسكر وحبوب وبقوليات","unit":"جوال 50 كغم","price":470000},{"name":"سكر","cat":"دقيق وسكر وحبوب وبقوليات","unit":"جوال 10 كغم","price":100000},{"name":"سكر","cat":"دقيق وسكر وحبوب وبقوليات","unit":"جوال 5 كغم","price":50000},{"name":"زيت","cat":"زيوت","unit":"جركانة 36 رطلاً؛ النوع غير مذكور","price":350000},{"name":"دقيق","cat":"دقيق وسكر وحبوب وبقوليات","unit":"لـ25 كغم؛ العلامة غير مذكورة","price":250000},{"name":"عدس","cat":"دقيق وسكر وحبوب وبقوليات","unit":"للجوال؛ الوزن غير مذكور","price":240000},{"name":"أرز","cat":"دقيق وسكر وحبوب وبقوليات","unit":"للجوال؛ الوزن غير مذكور","price":235000},{"name":"صابون","cat":"منظفات وأدوات منزلية وعناية شخصية","unit":"للكرتونة؛ عدد القطع غير مذكور","price":115000},{"name":"شاي","cat":"شاي وقهوة وبهارات وتوابل","unit":"للرطل","price":25000},{"name":"بن","cat":"شاي وقهوة وبهارات وتوابل","unit":"للرطل","price":30000},{"name":"مكرونة","cat":"مكرونة وشعيرية ونودلز","unit":"للكرتونة؛ عدد العبوات غير مذكور","price":110000},{"name":"شعيرية","cat":"مكرونة وشعيرية ونودلز","unit":"للكرتونة؛ عدد العبوات غير مذكور","price":110000}]};
-data.market_lists = { ...MARKET_LISTS, lists:[...MARKET_LISTS.lists,...EXPANDED_GOODS,...DEC23_SELLER_QUOTES,...EVENING_SPECIALTY_GOODS,ARKAWIT_BROOM_QUOTE,ALMASID_MARKET,supplementalMarketList,{"id":"khartoum-food-ray-dec22","title":"رصد السلع الاستهلاكية في الخرطوم","market":"الخرطوم","date":"22 ديسمبر 2026","source":"الرأي السوداني","url":"https://sudaray.com/174230","items":[{"name":"عدس سماسم","cat":"بقوليات","unit":"20 كغم","price":240000},{"name":"لبن كابو","cat":"ألبان","unit":"عبوة 2.25 كغم","price":197000},{"name":"أرز النجم كبسة","cat":"أرز","unit":"20 كغم","price":170000}]},{"id":"khartoum-food-tagpress-dec21","title":"رصد السلع الاستهلاكية في الخرطوم","market":"الخرطوم","date":"21 ديسمبر 2026","source":"تاق برس، نقلاً عن رصد المشهد السوداني","url":"https://www.tagpress.net/188408/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%ac%d8%af%d9%8a%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%87%d9%84%d8%a7%d9%83%d9%8a/","items":[{"name":"زيت مياسم","cat":"زيوت","unit":"عبوة 900 مل","price":256000},{"name":"زيت مهيرة","cat":"زيوت","unit":"عبوة 18 لتر","price":421000},{"name":"زيت كنوز","cat":"زيوت","unit":"عبوة 4 لتر","price":373000},{"name":"عدس سماسم","cat":"دقيق وسكر وحبوب وبقوليات","unit":"20 كغم","price":241000},{"name":"بن البيت","cat":"شاي وقهوة وبهارات وتوابل","unit":"6.75 كغم","price":476000},{"name":"شاي الغزالتين","cat":"شاي وقهوة وبهارات وتوابل","unit":"225 غرام","price":301500}]}], fetched_at: now };
+data.market_lists = { ...MARKET_LISTS, lists:[...MARKET_LISTS.lists,...EXPANDED_GOODS,...DEC23_SELLER_QUOTES,...EVENING_SPECIALTY_GOODS,ARKAWIT_BROOM_QUOTE,BAHRI_SOLAR_QUOTES,ALMASID_MARKET,supplementalMarketList,{"id":"khartoum-food-ray-dec22","title":"رصد السلع الاستهلاكية في الخرطوم","market":"الخرطوم","date":"22 ديسمبر 2026","source":"الرأي السوداني","url":"https://sudaray.com/174230","items":[{"name":"عدس سماسم","cat":"بقوليات","unit":"20 كغم","price":240000},{"name":"لبن كابو","cat":"ألبان","unit":"عبوة 2.25 كغم","price":197000},{"name":"أرز النجم كبسة","cat":"أرز","unit":"20 كغم","price":170000}]},{"id":"khartoum-food-tagpress-dec21","title":"رصد السلع الاستهلاكية في الخرطوم","market":"الخرطوم","date":"21 ديسمبر 2026","source":"تاق برس، نقلاً عن رصد المشهد السوداني","url":"https://www.tagpress.net/188408/%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%ac%d8%af%d9%8a%d8%af-%d9%81%d9%8a-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1-%d8%a7%d9%84%d8%b3%d9%84%d8%b9-%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%87%d9%84%d8%a7%d9%83%d9%8a/","items":[{"name":"زيت مياسم","cat":"زيوت","unit":"عبوة 900 مل","price":256000},{"name":"زيت مهيرة","cat":"زيوت","unit":"عبوة 18 لتر","price":421000},{"name":"زيت كنوز","cat":"زيوت","unit":"عبوة 4 لتر","price":373000},{"name":"عدس سماسم","cat":"دقيق وسكر وحبوب وبقوليات","unit":"20 كغم","price":241000},{"name":"بن البيت","cat":"شاي وقهوة وبهارات وتوابل","unit":"6.75 كغم","price":476000},{"name":"شاي الغزالتين","cat":"شاي وقهوة وبهارات وتوابل","unit":"225 غرام","price":301500}]}], fetched_at: now };
 fs.writeFileSync(OUT, JSON.stringify(data, null, 1));
 console.log(JSON.stringify({ errors: data.errors, parallel: data.parallel, official: data.official, cross: data.cross, goodsMonth: data.goods?.month, n: data.goods?.items.length }, null, 1));
