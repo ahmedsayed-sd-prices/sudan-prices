@@ -5,28 +5,28 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-26T15:47:14.118Z",
+ "generated_at": "2026-12-26T18:18:44.263Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 13100,
+   "sell": 13000,
    "buy": null,
-   "fetched_at": "2026-12-26T11:09:23.000Z",
+   "fetched_at": "2026-12-26T18:08:53.000Z",
    "note": "وقت قراءة المصدر أدناه · لم تعرض الصفحة عمر التحديث",
-   "pub_chg": "▲ +5 (+0.04%)",
-   "pub_range": "من 13,095 إلى 13,100"
+   "pub_chg": "▼ −12 (−0.09%)",
+   "pub_range": "من 13,012 إلى 13,000"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13072,
-   "buy": 12923,
-   "fetched_at": "2026-12-26T15:47:14.118Z",
-   "note": "رصدهم 2026-12-26 15:45 UTC · يتحدث كل ساعة"
+   "sell": 13110.5,
+   "buy": 13006,
+   "fetched_at": "2026-12-26T18:18:44.263Z",
+   "note": "رصدهم 2026-12-26 18:15 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": null,
    "buy": 14107,
    "buy_hi": null,
-   "fetched_at": "2026-12-26T15:47:14.118Z",
-   "note": "آخر سعر عندهم قبل 6 ساعات",
+   "fetched_at": "2026-12-26T18:18:44.263Z",
+   "note": "آخر سعر عندهم قبل 9 ساعات",
    "range_note": "",
    "reports": [
     {
@@ -197,7 +197,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-26T15:47:14.118Z",
+  "fetched_at": "2026-12-26T18:18:44.263Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5660,13 +5660,13 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2026-12-26T11:09:23.000Z",
+  "read_at": "2026-12-26T18:08:53.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
     "d": "2026-12-26",
-    "v": 13100,
-    "c": "+0.2%"
+    "v": 13000,
+    "c": "−0.5%"
    },
    {
     "d": "2026-12-25",
@@ -5736,11 +5736,11 @@
   ]
  },
  "bazaar_egp": {
-  "rate": 237,
-  "change": "▲ +1.0 (+0.42%)",
-  "range24": "من 236.0 إلى 237.0",
-  "page": "آخر تحديث منذ 7 دقائق",
-  "read_at": "2026-12-26T11:09:23.000Z",
+  "rate": 236,
+  "change": "بدون تغيير يُذكر",
+  "range24": "من 236.0 إلى 236.0",
+  "page": "آخر تحديث منذ 5 دقائق",
+  "read_at": "2026-12-26T18:08:53.000Z",
   "rows": [
    {
     "d": "2026-12-26",
@@ -5819,13 +5819,20 @@
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 237,
+   "rate": 236,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2026-12-26T11:09:23.000Z"
+   "fetched_at": "2026-12-26T18:08:53.000Z"
   }
  ],
  "bazaar_egp_history": [
+  {
+   "read_at": "2026-12-26T18:08:53.000Z",
+   "rate": 236,
+   "change": "بدون تغيير يُذكر",
+   "range24": "من 236.0 إلى 236.0",
+   "page": "آخر تحديث منذ 5 دقائق"
+  },
   {
    "read_at": "2026-12-26T11:09:23.000Z",
    "rate": 237,
@@ -8249,7 +8256,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-26T15:47:14.118Z",
+  "fetched_at": "2026-12-26T18:18:44.263Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8267,7 +8274,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-26T15:47:14.118Z",
+  "fetched_at": "2026-12-26T18:18:44.263Z",
   "items": [
    {
     "item": "sorghum",
@@ -11084,10 +11091,19 @@
    "etcurrency": 13072,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-26T18:18:44.263Z",
+   "bazaar": 13000,
+   "bazaar_read_at": "2026-12-26T18:08:53.000Z",
+   "elhasel": 14249,
+   "etcurrency": 13110.5,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-26T15:47:14.118Z",
+  "fetched_at": "2026-12-26T18:18:44.263Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
@@ -16699,6 +16715,142 @@
       "cat": "معدات الورش",
       "unit": "للطقم: مسدسا رش وخرطوم وسلك ومكنسة؛ إيطالية حسب الإعلان",
       "price": 10500000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2115983",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "13 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2115983",
+    "items": [
+     {
+      "name": "فريزر ديجي 16 قدم",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ سحاب زجاجي، ضمان 5 سنوات حسب الإعلان؛ توصيل مجاني للأماكن القريبة",
+      "price": 6320000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2115931",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "12 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2115931",
+    "items": [
+     {
+      "name": "حلة ضغط كهربائية ديزني 6 لتر",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للقطعة؛ شاشة لمس",
+      "price": 380000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2116315",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "16 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2116315",
+    "items": [
+     {
+      "name": "جهاز تخطيط قلب Biocare iE 300 ثلاثي القنوات",
+      "cat": "معدات طبية",
+      "unit": "للجهاز مع طابعة حرارية 80 ملم؛ الحالة غير مذكورة",
+      "price": 6000000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2116246",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "الحاج يوسف",
+    "date": "15 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2116246",
+    "items": [
+     {
+      "name": "ثلاجة ديب فريزر أوشن 12 قدم، مستعملة",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ «شغالة» حسب الإعلان",
+      "price": 2000000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2116256",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "الخرطوم",
+    "date": "15 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2116256",
+    "items": [
+     {
+      "name": "قميص نوم قطن",
+      "cat": "ملابس",
+      "unit": "سعر الإعلان؛ مقاسات M وL وXL",
+      "price": 30000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2116020",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "13 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2116020",
+    "items": [
+     {
+      "name": "طقم نسائي كريب قطعتين",
+      "cat": "ملابس",
+      "unit": "للطقم؛ مقاس حر من 60 إلى 120 كغم",
+      "price": 150000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2116052",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "13 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2116052",
+    "items": [
+     {
+      "name": "حذاء كلاسيك",
+      "cat": "ملابس وأحذية",
+      "unit": "سعر الإعلان؛ المقاسات المذكورة 35 و39 و41، توصيل داخل أم درمان",
+      "price": 85000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2116048",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "13 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2116048",
+    "items": [
+     {
+      "name": "شامبو صبغ الشيب ديكسي",
+      "cat": "عناية شخصية",
+      "unit": "سعر الإعلان؛ الحجم غير مذكور",
+      "price": 35000,
       "quote_kind": "seller-ask"
      }
     ]
