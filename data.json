@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-26T11:17:18.496Z",
+ "generated_at": "2026-12-26T13:03:17.442Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13158,
-   "buy": 13088.5,
-   "fetched_at": "2026-12-26T11:17:18.496Z",
-   "note": "رصدهم 2026-12-26 11:16 UTC · يتحدث كل ساعة"
+   "sell": 13109.99,
+   "buy": 13051.02,
+   "fetched_at": "2026-12-26T13:03:17.442Z",
+   "note": "رصدهم 2026-12-26 13:01 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": null,
    "buy": 14107,
    "buy_hi": null,
-   "fetched_at": "2026-12-26T11:17:18.496Z",
-   "note": "آخر سعر عندهم قبل ساعتين الدولار",
+   "fetched_at": "2026-12-26T13:03:17.442Z",
+   "note": "آخر سعر عندهم قبل 3 ساعات",
    "range_note": "",
    "reports": [
     {
@@ -197,7 +197,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-26T11:17:18.496Z",
+  "fetched_at": "2026-12-26T13:03:17.442Z",
   "items": [
    {
     "commodity": "Millet",
@@ -8249,7 +8249,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-26T11:17:18.496Z",
+  "fetched_at": "2026-12-26T13:03:17.442Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8267,7 +8267,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-26T11:17:18.496Z",
+  "fetched_at": "2026-12-26T13:03:17.442Z",
   "items": [
    {
     "item": "sorghum",
@@ -11068,10 +11068,18 @@
    "etcurrency": 13158,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-26T13:03:17.442Z",
+   "bazaar": null,
+   "elhasel": 14249,
+   "etcurrency": 13109.99,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-26T11:17:18.496Z",
+  "fetched_at": "2026-12-26T13:03:17.442Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
