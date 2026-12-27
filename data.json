@@ -5,47 +5,56 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-27T09:53:07.466Z",
+ "generated_at": "2026-12-27T11:52:15.688Z",
  "errors": [],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 13009,
+   "sell": 12952,
    "buy": null,
-   "fetched_at": "2026-12-27T05:08:50.000Z",
-   "note": "وقت قراءة المصدر أدناه · الصفحة تقول: آخر تحديث منذ 7 دقائق",
-   "pub_chg": "▼ −91 (−0.69%)",
-   "pub_range": "من 13,100 إلى 13,009"
+   "fetched_at": "2026-12-27T11:42:13.000Z",
+   "note": "وقت قراءة المصدر أدناه · الصفحة تقول: آخر تحديث منذ 9 دقائق",
+   "pub_chg": "▼ −137 (−1.05%)",
+   "pub_range": "من 13,089 إلى 12,952"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13038.5,
-   "buy": 12950,
-   "fetched_at": "2026-12-27T09:53:07.466Z",
-   "note": "رصدهم 2026-12-27 09:51 UTC · يتحدث كل ساعة"
+   "sell": 13019.99,
+   "buy": 12930,
+   "fetched_at": "2026-12-27T11:52:15.688Z",
+   "note": "رصدهم 2026-12-27 11:51 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 13500,
-   "sell_hi": null,
-   "buy": 13300,
+   "sell": 13200,
+   "sell_hi": 13330,
+   "buy": 12690,
    "buy_hi": null,
-   "fetched_at": "2026-12-27T09:53:07.466Z",
+   "fetched_at": "2026-12-27T11:52:15.688Z",
    "note": "آخر سعر عندهم قبل ساعتين الدولار",
-   "range_note": "",
+   "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
+     "source": "خليجيون",
+     "url": "https://www.khaligyoun.com/742862/",
+     "when": "27 ديسمبر في 11:38 ص",
+     "buy": 12690,
+     "sell": 13330,
+     "threshold": false,
+     "cashThreshold": false
+    },
+    {
      "source": "almashhad.com",
-     "url": "https://www.almashhad.com/article/174515324408726-economy/120311426044987-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%A4%D9%82%D8%AA-%D8%B9%D9%86%D8%AF-3600-%D8%AC%D9%86%D9%8A%D9%87/",
-     "when": "25 ديسمبر في 6:01 م",
-     "buy": 13300,
-     "sell": 13500,
+     "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+     "when": "27 ديسمبر في 4:47 ص",
+     "buy": null,
+     "sell": 13200,
      "threshold": false,
      "cashThreshold": false
     }
@@ -57,66 +66,66 @@
   {
    "code": "KWD",
    "name": "الدينار الكويتي",
-   "rate": 42903,
+   "rate": 41949.6,
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-27T01:19:26.536Z",
-   "priced_at": "2026-12-25T16:01:00.000Z",
+   "fetched_at": "2026-12-27T11:52:15.688Z",
+   "priced_at": "2026-12-27T02:47:00.000Z",
    "report": {
     "source": "almashhad.com",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/120311426044987-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%A4%D9%82%D8%AA-%D8%B9%D9%86%D8%AF-3600-%D8%AC%D9%86%D9%8A%D9%87/",
-    "when": "25 ديسمبر في 6:01 م"
+    "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+    "when": "27 ديسمبر في 4:47 ص"
    },
    "high_report": null
   },
   {
    "code": "QAR",
    "name": "الريال القطري",
-   "rate": 3710,
+   "rate": 3626.37,
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-27T01:19:26.536Z",
-   "priced_at": "2026-12-25T16:01:00.000Z",
+   "fetched_at": "2026-12-27T11:52:15.688Z",
+   "priced_at": "2026-12-27T02:47:00.000Z",
    "report": {
     "source": "almashhad.com",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/120311426044987-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%A4%D9%82%D8%AA-%D8%B9%D9%86%D8%AF-3600-%D8%AC%D9%86%D9%8A%D9%87/",
-    "when": "25 ديسمبر في 6:01 م"
+    "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+    "when": "27 ديسمبر في 4:47 ص"
    },
    "high_report": null
   },
   {
    "code": "OMR",
    "name": "الريال العماني",
-   "rate": 34554,
+   "rate": 33786.13,
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-27T01:19:26.536Z",
-   "priced_at": "2026-12-25T16:01:00.000Z",
+   "fetched_at": "2026-12-27T11:52:15.688Z",
+   "priced_at": "2026-12-27T02:47:00.000Z",
    "report": {
     "source": "almashhad.com",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/120311426044987-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%A4%D9%82%D8%AA-%D8%B9%D9%86%D8%AF-3600-%D8%AC%D9%86%D9%8A%D9%87/",
-    "when": "25 ديسمبر في 6:01 م"
+    "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+    "when": "27 ديسمبر في 4:47 ص"
    },
    "high_report": null
   },
   {
    "code": "SAR",
    "name": "الريال السعودي",
-   "rate": 3600,
-   "buy": 3545,
+   "rate": 3510,
+   "buy": null,
    "rate_hi": null,
    "source_side": "sell",
-   "range_note": "تداولات صباح السبت كما نشرها المشهد؛ لم يذكر التقرير مدينة أو طريقة دفع.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/120311426044987-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%A4%D9%82%D8%AA-%D8%B9%D9%86%D8%AF-3600-%D8%AC%D9%86%D9%8A%D9%87/",
-   "fetched_at": "2026-12-26T11:09:23.000Z",
-   "priced_at": "2026-12-26T07:45:53.000Z",
+   "range_note": "سعر بيع فقط في تعاملات صباح الأحد كما نشرها المشهد. آخر سعر شراء نشره المشهد 3,545 يوم 26 ديسمبر. لم يذكر التقرير مدينة أو طريقة دفع.",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+   "fetched_at": "2026-12-27T11:42:13.000Z",
+   "priced_at": "2026-12-27T02:47:00.000Z",
    "report": {
     "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/120311426044987-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%A4%D9%82%D8%AA-%D8%B9%D9%86%D8%AF-3600-%D8%AC%D9%86%D9%8A%D9%87/",
-    "when": "26 ديسمبر 2026 في 9:45 ص"
+    "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+    "when": "27 ديسمبر 2026 في 4:47 ص"
    }
   },
   {
@@ -173,18 +182,18 @@
   {
    "code": "GBP",
    "name": "الجنيه الإسترليني",
-   "rate": 17223,
+   "rate": 16863.04,
    "buy": null,
    "rate_hi": null,
    "source_side": "unspecified",
    "range_note": "رقم استرشادي كما نشره المشهد؛ لم يحدد شراءً أو بيعاً.",
-   "url": "https://www.almashhad.com/article/174515324408726-economy/451354052159981-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9%D8%A7%D8%AA-%D9%82%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9-%D8%AA%D8%B1%D8%A8%D9%83-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82/",
-   "fetched_at": "2026-12-25T11:21:30.000Z",
-   "priced_at": "2026-12-25T10:33:28.000Z",
+   "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+   "fetched_at": "2026-12-27T11:42:13.000Z",
+   "priced_at": "2026-12-27T02:47:00.000Z",
    "report": {
     "source": "المشهد",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/451354052159981-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9%D8%A7%D8%AA-%D9%82%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9-%D8%AA%D8%B1%D8%A8%D9%83-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82/",
-    "when": "25 ديسمبر 2026 في 12:33 م"
+    "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+    "when": "27 ديسمبر 2026 في 4:47 ص"
    }
   }
  ],
@@ -194,7 +203,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-27T09:53:07.466Z",
+  "fetched_at": "2026-12-27T11:52:15.688Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5657,13 +5666,13 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2026-12-27T05:08:50.000Z",
+  "read_at": "2026-12-27T11:42:13.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
     "d": "2026-12-27",
-    "v": 13009,
-    "c": "−0.4%"
+    "v": 12952,
+    "c": "−0.8%"
    },
    {
     "d": "2026-12-26",
@@ -5733,16 +5742,16 @@
   ]
  },
  "bazaar_egp": {
-  "rate": 236,
-  "change": "▼ −1.0 (−0.42%)",
-  "range24": "من 237.0 إلى 236.0",
-  "page": "آخر تحديث منذ دقيقتين",
-  "read_at": "2026-12-27T05:08:50.000Z",
+  "rate": 235,
+  "change": "▼ −2.0 (−0.84%)",
+  "range24": "من 237.0 إلى 235.0",
+  "page": "آخر تحديث منذ 4 دقائق",
+  "read_at": "2026-12-27T11:42:13.000Z",
   "rows": [
    {
     "d": "2026-12-27",
-    "v": 236,
-    "c": "−0.4%"
+    "v": 235,
+    "c": "−0.8%"
    },
    {
     "d": "2026-12-26",
@@ -5816,13 +5825,20 @@
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 236,
+   "rate": 235,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2026-12-27T05:08:50.000Z"
+   "fetched_at": "2026-12-27T11:42:13.000Z"
   }
  ],
  "bazaar_egp_history": [
+  {
+   "read_at": "2026-12-27T11:42:13.000Z",
+   "rate": 235,
+   "change": "▼ −2.0 (−0.84%)",
+   "range24": "من 237.0 إلى 235.0",
+   "page": "آخر تحديث منذ 4 دقائق"
+  },
   {
    "read_at": "2026-12-27T05:08:50.000Z",
    "rate": 236,
@@ -5876,7 +5892,7 @@
  "bank_coverage": {
   "listed": 11,
   "bulletins": 5,
-  "eligible": 1,
+  "eligible": 2,
   "url": "https://elhasel.com/prices"
  },
  "transfer_reference": {
@@ -5889,26 +5905,36 @@
  "banks": null,
  "elhasel_named_report": {
   "source": "خليجيون",
-  "url": "https://www.khaligyoun.com/742559/",
-  "when": "26 ديسمبر في 11:45 ص",
-  "buy": 14107,
-  "sell": 14249,
+  "url": "https://www.khaligyoun.com/742862/",
+  "when": "27 ديسمبر في 11:38 ص",
+  "buy": 12690,
+  "sell": 13330,
   "threshold": false,
   "cashThreshold": false
  },
  "parallel_press_report": {
   "source": "المشهد",
-  "url": "https://www.almashhad.com/article/174515324408726-economy/120311426044987-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%A4%D9%82%D8%AA-%D8%B9%D9%86%D8%AF-3600-%D8%AC%D9%86%D9%8A%D9%87/",
-  "when": "26 ديسمبر 2026 في 9:45 ص",
-  "quote_day": "26 ديسمبر 2026",
-  "quote_session": "صباح السبت كما نشرها المشهد؛ لم تُذكر المدينة أو طريقة الدفع، لا مؤشر بازار",
-  "observed_at": "2026-12-26T11:09:23.000Z",
-  "buy": 13300,
-  "sell": 13500,
+  "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+  "when": "27 ديسمبر 2026 في 4:47 ص",
+  "quote_day": "27 ديسمبر 2026",
+  "quote_session": "صباح الأحد كما نشرها المشهد؛ سعر بيع فقط. آخر سعر شراء نشره المشهد 13,300 يوم 26 ديسمبر. لم تُذكر المدينة أو طريقة الدفع، لا مؤشر بازار",
+  "observed_at": "2026-12-27T11:42:13.000Z",
+  "buy": null,
+  "sell": 13200,
   "threshold": false,
   "cashThreshold": false
  },
  "bank_bulletins": [
+  {
+   "key": "faisal-bulletin",
+   "bank": "بنك فيصل الإسلامي",
+   "url": "https://fib-sd.com/en/",
+   "buy": 8300,
+   "sell": 8362.25,
+   "date": "2026-12-27",
+   "time": null,
+   "priced_at": "2026-12-26T22:00:00.000Z"
+  },
   {
    "key": "ucb-bulletin",
    "bank": "بنك المال المتحد",
@@ -5927,9 +5953,9 @@
    "url": "https://fib-sd.com/en/",
    "buy": 8300,
    "sell": 8362.25,
-   "date": "2026-12-24",
+   "date": "2026-12-27",
    "time": null,
-   "priced_at": "2026-12-23T22:00:00.000Z"
+   "priced_at": "2026-12-26T22:00:00.000Z"
   },
   {
    "key": "ucb-bulletin",
@@ -8271,7 +8297,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-27T09:53:07.466Z",
+  "fetched_at": "2026-12-27T11:52:15.688Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8289,7 +8315,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-27T09:53:07.466Z",
+  "fetched_at": "2026-12-27T11:52:15.688Z",
   "items": [
    {
     "item": "sorghum",
@@ -11172,10 +11198,19 @@
    "etcurrency": 13038.5,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-27T11:52:15.688Z",
+   "bazaar": 12952,
+   "bazaar_read_at": "2026-12-27T11:42:13.000Z",
+   "elhasel": null,
+   "etcurrency": 13019.99,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-27T09:53:07.466Z",
+  "fetched_at": "2026-12-27T11:52:15.688Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
@@ -17295,6 +17330,271 @@
       "cat": "أجهزة منزلية وكهربائيات",
       "unit": "للجهاز مع يدين ووصلات",
       "price": 1242000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291917534",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "الأزهري، الخرطوم",
+    "date": "25 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291917534",
+    "items": [
+     {
+      "name": "فرن غاز دنقلاوي، صينيتان، شعلتان",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 1000000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "فرن غاز دنقلاوي، صينيتان، 3 شعلات",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 1200000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "فرن غاز دنقلاوي، 3 صواني، 3 شعلات",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 1300000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "فرن غاز دنقلاوي، 3 صواني، 4 شعلات",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 1400000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "فرن غاز دنقلاوي، 4 صواني، 5 شعلات",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 1800000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "فرن غاز دنقلاوي، 5 صواني، 6 شعلات",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 2000000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "فرن غاز دنقلاوي، 6 صواني، 7 شعلات",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 2400000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "فرن غاز دنقلاوي، 8 صواني، نضج متزامن",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 2900000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "فرن غاز دنقلاوي، 10 صواني، نضج متزامن",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للفرن؛ جديد حسب الإعلان",
+      "price": 3000000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291842128",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "24 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291842128",
+    "items": [
+     {
+      "name": "دولاب مطبخ حديد جديد متر، سطح سيراميك",
+      "cat": "أثاث",
+      "unit": "للدولاب بالمقاس المذكور",
+      "price": 950000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "دولاب مطبخ حديد جديد متر، سطح رخام",
+      "cat": "أثاث",
+      "unit": "للدولاب بالمقاس المذكور",
+      "price": 1300000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "دولاب مطبخ حديد جديد مترين، سطح سيراميك",
+      "cat": "أثاث",
+      "unit": "للدولاب بالمقاس المذكور",
+      "price": 1900000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "دولاب مطبخ حديد جديد مترين، سطح رخام",
+      "cat": "أثاث",
+      "unit": "للدولاب بالمقاس المذكور",
+      "price": 2500000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "دولاب مطبخ حديد جديد 3 أمتار، سطح سيراميك",
+      "cat": "أثاث",
+      "unit": "للدولاب بالمقاس المذكور",
+      "price": 2800000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "دولاب مطبخ حديد جديد 3 أمتار، سطح رخام",
+      "cat": "أثاث",
+      "unit": "للدولاب بالمقاس المذكور",
+      "price": 3300000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291848450",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "23 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291848450",
+    "items": [
+     {
+      "name": "جوز سراير خشب موسكو عرض 100 سم، بدون ملل",
+      "cat": "أثاث",
+      "unit": "للجوز (سريران)؛ توصيل مجاني حسب الإعلان",
+      "price": 850000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "جوز سراير خشب موسكو عرض 100 سم، بالملل",
+      "cat": "أثاث",
+      "unit": "للجوز (سريران)؛ توصيل مجاني حسب الإعلان",
+      "price": 1200000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291831460",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "الرميلة، الخرطوم",
+    "date": "24 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291831460",
+    "items": [
+     {
+      "name": "باب خشب موسكو بالحلق، مقاس 80 أو 100 سم",
+      "cat": "مواد بناء",
+      "unit": "للباب؛ عرض اليوم حسب الإعلان",
+      "price": 1500000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "باب خشب موسكو بالحلق، مقاس 120 سم",
+      "cat": "مواد بناء",
+      "unit": "للباب؛ عرض اليوم حسب الإعلان",
+      "price": 1800000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291789564",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "بحري",
+    "date": "22 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291789564",
+    "items": [
+     {
+      "name": "سخان خزف سعودي 30 لتر",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للقطعة؛ ضمان 5 سنوات حسب الإعلان",
+      "price": 1700000,
+      "quote_kind": "seller-ask"
+     },
+     {
+      "name": "سخان خزف سعودي 50 لتر",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للقطعة؛ ضمان 5 سنوات حسب الإعلان",
+      "price": 1950000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291829254",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "بورتسودان",
+    "date": "23 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291829254",
+    "items": [
+     {
+      "name": "لابتوب Lenovo ThinkPad X1 Yoga، i7-8650U، رام 16، SSD 512، مستعمل",
+      "cat": "حواسيب وملحقاتها",
+      "unit": "للجهاز؛ مع الشاحن، ضمان شهر حسب الإعلان",
+      "price": 3950000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291731190",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "الحاج يوسف، الخرطوم",
+    "date": "21 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291731190",
+    "items": [
+     {
+      "name": "مروحة رذاذ جامبو وارد السعودية",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للقطعة؛ جديدة حسب الإعلان",
+      "price": 3500000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291937194",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "بورتسودان",
+    "date": "25 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291937194",
+    "items": [
+     {
+      "name": "كاميرا مراقبة بالطاقة الشمسية، عدستان وشريحة eSIM",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للكاميرا؛ الإعلان يذكر أيضاً عطبرة وأم درمان",
+      "price": 1000000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-291741592",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "21 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق المفتوح",
+    "url": "https://sd.opensooq.com/ar/search/291741592",
+    "items": [
+     {
+      "name": "خاتم تسبيح ذكي Green Lion",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للقطعة؛ التوصيل 20,000 داخل الخرطوم",
+      "price": 145000,
       "quote_kind": "seller-ask"
      }
     ]
