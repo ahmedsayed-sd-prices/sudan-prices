@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-27T05:13:27.183Z",
+ "generated_at": "2026-12-27T07:15:00.255Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13124,
-   "buy": 13003.65,
-   "fetched_at": "2026-12-27T05:13:27.183Z",
-   "note": "رصدهم 2026-12-27 05:10 UTC · يتحدث كل ساعة"
+   "sell": 13140,
+   "buy": 13015,
+   "fetched_at": "2026-12-27T07:15:00.255Z",
+   "note": "رصدهم 2026-12-27 07:10 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": null,
    "buy": 13300,
    "buy_hi": null,
-   "fetched_at": "2026-12-27T05:13:27.183Z",
-   "note": "آخر سعر عندهم قبل 19 ساعة",
+   "fetched_at": "2026-12-27T07:15:00.255Z",
+   "note": "آخر سعر عندهم قبل 22 ساعة",
    "range_note": "",
    "reports": [
     {
@@ -194,7 +194,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-27T05:13:27.183Z",
+  "fetched_at": "2026-12-27T07:15:00.255Z",
   "items": [
    {
     "commodity": "Millet",
@@ -8260,7 +8260,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-27T05:13:27.183Z",
+  "fetched_at": "2026-12-27T07:15:00.255Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8278,12 +8278,12 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-27T05:13:27.183Z",
+  "fetched_at": "2026-12-27T07:15:00.255Z",
   "items": [
    {
     "item": "sorghum",
     "name": "الذرة",
-    "markets": 5,
+    "markets": 4,
     "ago": "قبل 19 يوماً",
     "groups": [
      {
@@ -8372,6 +8372,67 @@
         "src": "راديو تمازج",
         "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
         "src_when": "8 ديسمبر في 3:16 م"
+       }
+      ]
+     },
+     {
+      "unitName": "الوحدة غير مذكورة في المصدر",
+      "lines": [
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": "حريراي",
+        "transfer": false,
+        "lo": 2100000,
+        "hi": 2100000,
+        "day": "20 نوفمبر",
+        "ago": "قبل 30 يوماً",
+        "stale": true,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/180671/",
+        "src_when": "20 نوفمبر في 6:17 ص"
+       },
+       {
+        "town": "Abu Arifa",
+        "state": "سنار",
+        "variety": "Feterita",
+        "transfer": false,
+        "lo": 125000,
+        "hi": 125000,
+        "day": "8 ديسمبر",
+        "ago": "قبل 11 يوماً",
+        "stale": true,
+        "src": "راديو تمازج",
+        "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
+        "src_when": "8 ديسمبر في 3:16 م"
+       },
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 90000,
+        "hi": 90000,
+        "day": "22 نوفمبر",
+        "ago": "قبل 27 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%ac%d8%af%d9%84-%d9%88%d8%a7%d8%b3%d8%b9-%d8%ad%d9%88%d9%84-%d8%ad%d8%b8%d8%b1-%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%b0%d8%b1%d8%a9-%d9%88%d8%a7%d9%84%d9%82%d9%85%d8%ad-%d9%85%d9%86-%d8%a7%d9%84%d8%ac",
+        "src_when": "22 نوفمبر في 1:06 م"
+       },
+       {
+        "town": "كتم",
+        "state": "شمال دارفور",
+        "variety": null,
+        "transfer": false,
+        "lo": 5000,
+        "hi": 5000,
+        "day": "24 نوفمبر",
+        "ago": "قبل 25 يوماً",
+        "stale": true,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1879228",
+        "src_when": "24 نوفمبر في 4:31 م"
        }
       ]
      },
@@ -8469,74 +8530,13 @@
         "stale": false
        }
       ]
-     },
-     {
-      "unitName": "الوحدة غير مذكورة في المصدر",
-      "lines": [
-       {
-        "town": "القضارف",
-        "state": "القضارف",
-        "variety": "حريراي",
-        "transfer": false,
-        "lo": 2100000,
-        "hi": 2100000,
-        "day": "20 نوفمبر",
-        "ago": "قبل 30 يوماً",
-        "stale": true,
-        "src": "المشهد السوداني",
-        "src_url": "https://almashhadalsudani.com/economic-news/180671/",
-        "src_when": "20 نوفمبر في 6:17 ص"
-       },
-       {
-        "town": "Abu Arifa",
-        "state": "سنار",
-        "variety": "Feterita",
-        "transfer": false,
-        "lo": 125000,
-        "hi": 125000,
-        "day": "8 ديسمبر",
-        "ago": "قبل 11 يوماً",
-        "stale": true,
-        "src": "راديو تمازج",
-        "src_url": "https://www.radiotamazuj.org/en/news/article/sorghum-prices-surge-across-markets-in-sudans-sennar",
-        "src_when": "8 ديسمبر في 3:16 م"
-       },
-       {
-        "town": "دون ذكر بلدة",
-        "state": null,
-        "variety": null,
-        "transfer": false,
-        "lo": 90000,
-        "hi": 90000,
-        "day": "22 نوفمبر",
-        "ago": "قبل 27 يوماً",
-        "stale": true,
-        "src": "راديو دبنقا",
-        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%ac%d8%af%d9%84-%d9%88%d8%a7%d8%b3%d8%b9-%d8%ad%d9%88%d9%84-%d8%ad%d8%b8%d8%b1-%d9%86%d9%82%d9%84-%d8%a7%d9%84%d8%b0%d8%b1%d8%a9-%d9%88%d8%a7%d9%84%d9%82%d9%85%d8%ad-%d9%85%d9%86-%d8%a7%d9%84%d8%ac",
-        "src_when": "22 نوفمبر في 1:06 م"
-       },
-       {
-        "town": "كتم",
-        "state": "شمال دارفور",
-        "variety": null,
-        "transfer": false,
-        "lo": 5000,
-        "hi": 5000,
-        "day": "24 نوفمبر",
-        "ago": "قبل 25 يوماً",
-        "stale": true,
-        "src": "أخبار السودان",
-        "src_url": "https://www.sudanakhbar.com/1879228",
-        "src_when": "24 نوفمبر في 4:31 م"
-       }
-      ]
      }
     ]
    },
    {
     "item": "millet",
     "name": "الدخن",
-    "markets": 5,
+    "markets": 4,
     "ago": "قبل 21 يوماً",
     "groups": [
      {
@@ -8569,26 +8569,6 @@
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1880388",
         "src_when": "27 نوفمبر في 8:07 ص"
-       }
-      ]
-     },
-     {
-      "unitName": "للأردب",
-      "lines": [
-       {
-        "town": "القضارف",
-        "state": "القضارف",
-        "variety": null,
-        "lo": 2300000,
-        "hi": 2600000,
-        "arrivals": 1533,
-        "day": "23 ديسمبر 2026",
-        "src_when": "23 ديسمبر 2026",
-        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
-        "src": "نشرة أسواق القضارف (MIB)",
-        "basis": "market-bulletin",
-        "transfer": false,
-        "stale": false
        }
       ]
      },
@@ -8650,6 +8630,26 @@
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1879228",
         "src_when": "24 نوفمبر في 4:31 م"
+       }
+      ]
+     },
+     {
+      "unitName": "للأردب",
+      "lines": [
+       {
+        "town": "القضارف",
+        "state": "القضارف",
+        "variety": null,
+        "lo": 2300000,
+        "hi": 2600000,
+        "arrivals": 1533,
+        "day": "23 ديسمبر 2026",
+        "src_when": "23 ديسمبر 2026",
+        "src_url": "https://souq.mib-sd.com/bulletin/2026-12-23",
+        "src": "نشرة أسواق القضارف (MIB)",
+        "basis": "market-bulletin",
+        "transfer": false,
+        "stale": false
        }
       ]
      }
@@ -11145,10 +11145,18 @@
    "etcurrency": 13124,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-27T07:15:00.255Z",
+   "bazaar": null,
+   "elhasel": 13500,
+   "etcurrency": 13140,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-27T05:13:27.183Z",
+  "fetched_at": "2026-12-27T07:15:00.255Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
