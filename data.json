@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-28T13:23:15.853Z",
+ "generated_at": "2026-12-28T16:01:24.402Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13145,
-   "buy": 13082.25,
-   "fetched_at": "2026-12-28T13:23:15.853Z",
-   "note": "رصدهم 2026-12-28 13:21 UTC · يتحدث كل ساعة"
+   "sell": 13180,
+   "buy": 13105.35,
+   "fetched_at": "2026-12-28T16:01:24.402Z",
+   "note": "رصدهم 2026-12-28 16:01 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,8 +36,8 @@
    "sell_hi": 13317,
    "buy": 12677,
    "buy_hi": null,
-   "fetched_at": "2026-12-28T13:23:15.853Z",
-   "note": "آخر سعر عندهم قبل ساعتين الدولار",
+   "fetched_at": "2026-12-28T16:01:24.402Z",
+   "note": "آخر سعر عندهم قبل 4 ساعات",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -204,7 +204,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-28T13:23:15.853Z",
+  "fetched_at": "2026-12-28T16:01:24.402Z",
   "items": [
    {
     "commodity": "Millet",
@@ -8405,7 +8405,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-28T13:23:15.853Z",
+  "fetched_at": "2026-12-28T16:01:24.402Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8423,7 +8423,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-28T13:23:15.853Z",
+  "fetched_at": "2026-12-28T16:01:24.402Z",
   "items": [
    {
     "item": "sorghum",
@@ -8728,6 +8728,20 @@
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1880388",
         "src_when": "27 نوفمبر في 8:07 ص"
+       },
+       {
+        "town": "أم درمان",
+        "state": "الخرطوم",
+        "variety": null,
+        "transfer": false,
+        "lo": 367000,
+        "hi": 367000,
+        "day": "8 ديسمبر",
+        "ago": "قبل 20 يوماً",
+        "stale": true,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1885665",
+        "src_when": "8 ديسمبر في 2:25 م"
        }
       ]
      },
@@ -8789,6 +8803,48 @@
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1879228",
         "src_when": "24 نوفمبر في 4:31 م"
+       },
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 30000,
+        "hi": 30000,
+        "day": "17 ديسمبر",
+        "ago": "قبل 11 يوماً",
+        "stale": true,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%81%d9%8a-%d9%85%d9%86%d8%b7%d9%82%d8%a9-%d8%b4%d8%b1%d9%85-%d8%a8%d8%af%d8%a7%d8%b1%d9%81%d9%88%d8%b1-%d9%88%d8%a3%d8%b3",
+        "src_when": "17 ديسمبر في 5:06 م"
+       },
+       {
+        "town": "كوستي",
+        "state": "النيل الأبيض",
+        "variety": null,
+        "transfer": false,
+        "lo": 10000,
+        "hi": 10000,
+        "day": "2 ديسمبر",
+        "ago": "قبل 26 يوماً",
+        "stale": true,
+        "src": "راديو تمازج",
+        "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
+        "src_when": "2 ديسمبر في 11:57 ص"
+       },
+       {
+        "town": "الخرطوم",
+        "state": "الخرطوم",
+        "variety": null,
+        "transfer": false,
+        "lo": 367000,
+        "hi": 367000,
+        "day": "2 ديسمبر",
+        "ago": "قبل 26 يوماً",
+        "stale": true,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/181493/",
+        "src_when": "2 ديسمبر في 3:42 م"
        }
       ]
      },
@@ -8809,108 +8865,6 @@
         "basis": "market-bulletin",
         "transfer": false,
         "stale": false
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "item": "wheat",
-    "name": "القمح",
-    "markets": 1,
-    "ago": "قبل 30 يوماً",
-    "groups": [
-     {
-      "unitName": "الوحدة غير مذكورة في المصدر",
-      "lines": [
-       {
-        "town": "دون ذكر بلدة",
-        "state": null,
-        "variety": null,
-        "transfer": false,
-        "lo": 600000,
-        "hi": 600000,
-        "day": "28 نوفمبر",
-        "ago": "قبل 21 يوماً",
-        "stale": true,
-        "src": "المشهد السوداني",
-        "src_url": "https://almashhadalsudani.com/economic-news/181225/",
-        "src_when": "28 نوفمبر في 3:40 م"
-       },
-       {
-        "town": "دون ذكر بلدة",
-        "state": null,
-        "variety": null,
-        "transfer": false,
-        "lo": 30000,
-        "hi": 30000,
-        "day": "17 ديسمبر",
-        "ago": "قبل 6 أيام",
-        "stale": false,
-        "src": "راديو دبنقا",
-        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%81%d9%8a-%d9%85%d9%86%d8%b7%d9%82%d8%a9-%d8%b4%d8%b1%d9%85-%d8%a8%d8%af%d8%a7%d8%b1%d9%81%d9%88%d8%b1-%d9%88%d8%a3%d8%b3",
-        "src_when": "17 ديسمبر في 5:06 م"
-       },
-       {
-        "town": "كوستي",
-        "state": "النيل الأبيض",
-        "variety": null,
-        "transfer": false,
-        "lo": 10000,
-        "hi": 10000,
-        "day": "2 ديسمبر",
-        "ago": "قبل 21 يوماً",
-        "stale": true,
-        "src": "راديو تمازج",
-        "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
-        "src_when": "2 ديسمبر في 11:57 ص"
-       },
-       {
-        "town": "الخرطوم",
-        "state": "الخرطوم",
-        "variety": null,
-        "transfer": false,
-        "lo": 367000,
-        "hi": 367000,
-        "day": "2 ديسمبر",
-        "ago": "قبل 21 يوماً",
-        "stale": true,
-        "src": "المشهد السوداني",
-        "src_url": "https://almashhadalsudani.com/economic-news/181493/",
-        "src_when": "2 ديسمبر في 3:42 م"
-       }
-      ]
-     },
-     {
-      "unitName": "للجوال",
-      "lines": [
-       {
-        "town": "دون ذكر بلدة",
-        "state": null,
-        "variety": null,
-        "transfer": false,
-        "lo": 600000,
-        "hi": 600000,
-        "day": "27 نوفمبر",
-        "ago": "قبل 22 يوماً",
-        "stale": true,
-        "src": "السودان اليوم",
-        "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/571255",
-        "src_when": "27 نوفمبر في 10:15 ص"
-       },
-       {
-        "town": "أم درمان",
-        "state": "الخرطوم",
-        "variety": null,
-        "transfer": false,
-        "lo": 367000,
-        "hi": 367000,
-        "day": "8 ديسمبر",
-        "ago": "قبل 15 يوماً",
-        "stale": true,
-        "src": "أخبار السودان",
-        "src_url": "https://www.sudanakhbar.com/1885665",
-        "src_when": "8 ديسمبر في 2:25 م"
        }
       ]
      }
@@ -9025,6 +8979,108 @@
         "hi": 367000,
         "day": "8 ديسمبر",
         "ago": "قبل 11 يوماً",
+        "stale": true,
+        "src": "أخبار السودان",
+        "src_url": "https://www.sudanakhbar.com/1885665",
+        "src_when": "8 ديسمبر في 2:25 م"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "item": "wheat",
+    "name": "القمح",
+    "markets": 1,
+    "ago": "قبل 30 يوماً",
+    "groups": [
+     {
+      "unitName": "الوحدة غير مذكورة في المصدر",
+      "lines": [
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 600000,
+        "hi": 600000,
+        "day": "28 نوفمبر",
+        "ago": "قبل 21 يوماً",
+        "stale": true,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/181225/",
+        "src_when": "28 نوفمبر في 3:40 م"
+       },
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 30000,
+        "hi": 30000,
+        "day": "17 ديسمبر",
+        "ago": "قبل 6 أيام",
+        "stale": false,
+        "src": "راديو دبنقا",
+        "src_url": "https://www.dabangasudan.org/ar/all-news/article/%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%81%d9%8a-%d9%85%d9%86%d8%b7%d9%82%d8%a9-%d8%b4%d8%b1%d9%85-%d8%a8%d8%af%d8%a7%d8%b1%d9%81%d9%88%d8%b1-%d9%88%d8%a3%d8%b3",
+        "src_when": "17 ديسمبر في 5:06 م"
+       },
+       {
+        "town": "كوستي",
+        "state": "النيل الأبيض",
+        "variety": null,
+        "transfer": false,
+        "lo": 10000,
+        "hi": 10000,
+        "day": "2 ديسمبر",
+        "ago": "قبل 21 يوماً",
+        "stale": true,
+        "src": "راديو تمازج",
+        "src_url": "https://www.radiotamazuj.org/ar/news/article/%d9%83%d9%88%d8%b3%d8%aa%d9%8a-%d8%aa%d9%88%d8%a7%d8%ac%d9%87-%d8%a3%d8%b2%d9%85%d8%a9-%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d8%a7%d8%af%d8%a9-%d9%88%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9%d8%a7%d9%8b-%d9%81",
+        "src_when": "2 ديسمبر في 11:57 ص"
+       },
+       {
+        "town": "الخرطوم",
+        "state": "الخرطوم",
+        "variety": null,
+        "transfer": false,
+        "lo": 367000,
+        "hi": 367000,
+        "day": "2 ديسمبر",
+        "ago": "قبل 21 يوماً",
+        "stale": true,
+        "src": "المشهد السوداني",
+        "src_url": "https://almashhadalsudani.com/economic-news/181493/",
+        "src_when": "2 ديسمبر في 3:42 م"
+       }
+      ]
+     },
+     {
+      "unitName": "للجوال",
+      "lines": [
+       {
+        "town": "دون ذكر بلدة",
+        "state": null,
+        "variety": null,
+        "transfer": false,
+        "lo": 600000,
+        "hi": 600000,
+        "day": "27 نوفمبر",
+        "ago": "قبل 22 يوماً",
+        "stale": true,
+        "src": "السودان اليوم",
+        "src_url": "https://alsudantoday.com/sudan-news/sudan-now-news/571255",
+        "src_when": "27 نوفمبر في 10:15 ص"
+       },
+       {
+        "town": "أم درمان",
+        "state": "الخرطوم",
+        "variety": null,
+        "transfer": false,
+        "lo": 367000,
+        "hi": 367000,
+        "day": "8 ديسمبر",
+        "ago": "قبل 15 يوماً",
         "stale": true,
         "src": "أخبار السودان",
         "src_url": "https://www.sudanakhbar.com/1885665",
@@ -11420,10 +11476,18 @@
    "etcurrency": 13145,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-28T16:01:24.402Z",
+   "bazaar": null,
+   "elhasel": null,
+   "etcurrency": 13180,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-28T13:23:15.853Z",
+  "fetched_at": "2026-12-28T16:01:24.402Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
