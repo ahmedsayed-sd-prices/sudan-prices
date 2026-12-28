@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-28T07:45:31.784Z",
+ "generated_at": "2026-12-28T10:16:36.939Z",
  "errors": [],
  "parallel": [
   {
@@ -23,10 +23,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13143.75,
-   "buy": 13055.3,
-   "fetched_at": "2026-12-28T07:45:31.784Z",
-   "note": "رصدهم 2026-12-28 07:41 UTC · يتحدث كل ساعة"
+   "sell": 13134.65,
+   "buy": 13059.13,
+   "fetched_at": "2026-12-28T10:16:36.939Z",
+   "note": "رصدهم 2026-12-28 10:15 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,25 +36,25 @@
    "sell_hi": 13330,
    "buy": 12690,
    "buy_hi": null,
-   "fetched_at": "2026-12-28T07:45:31.784Z",
-   "note": "آخر سعر عندهم قبل 22 ساعة",
+   "fetched_at": "2026-12-28T10:16:36.939Z",
+   "note": "آخر سعر عندهم قبل 12 ساعة",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
+    {
+     "source": "almashhad.com",
+     "url": "https://www.almashhad.com/article/174515324408726-economy/867413201637363-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-28122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%B7%D9%81%D9%8A%D9%81-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+     "when": "27 ديسمبر في 6:33 م",
+     "buy": null,
+     "sell": 13200,
+     "threshold": false,
+     "cashThreshold": false
+    },
     {
      "source": "خليجيون",
      "url": "https://www.khaligyoun.com/742862/",
      "when": "27 ديسمبر في 11:38 ص",
      "buy": 12690,
      "sell": 13330,
-     "threshold": false,
-     "cashThreshold": false
-    },
-    {
-     "source": "almashhad.com",
-     "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
-     "when": "27 ديسمبر في 4:47 ص",
-     "buy": null,
-     "sell": 13200,
      "threshold": false,
      "cashThreshold": false
     }
@@ -86,12 +86,12 @@
    "rate_hi": null,
    "range_note": "",
    "url": "https://elhasel.com/prices",
-   "fetched_at": "2026-12-27T11:52:15.688Z",
-   "priced_at": "2026-12-27T02:47:00.000Z",
+   "fetched_at": "2026-12-28T10:16:36.939Z",
+   "priced_at": "2026-12-27T16:33:00.000Z",
    "report": {
     "source": "almashhad.com",
-    "url": "https://www.almashhad.com/article/174515324408726-economy/100205123546142-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
-    "when": "27 ديسمبر في 4:47 ص"
+    "url": "https://www.almashhad.com/article/174515324408726-economy/867413201637363-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-28122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%B7%D9%81%D9%8A%D9%81-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+    "when": "27 ديسمبر في 6:33 م"
    },
    "high_report": null
   },
@@ -203,7 +203,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-28T07:45:31.784Z",
+  "fetched_at": "2026-12-28T10:16:36.939Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5918,11 +5918,11 @@
  },
  "banks": null,
  "elhasel_named_report": {
-  "source": "خليجيون",
-  "url": "https://www.khaligyoun.com/742862/",
-  "when": "27 ديسمبر في 11:38 ص",
-  "buy": 12690,
-  "sell": 13330,
+  "source": "almashhad.com",
+  "url": "https://www.almashhad.com/article/174515324408726-economy/867413201637363-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-28122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%B7%D9%81%D9%8A%D9%81-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
+  "when": "27 ديسمبر في 6:33 م",
+  "buy": null,
+  "sell": 13200,
   "threshold": false,
   "cashThreshold": false
  },
@@ -5945,9 +5945,9 @@
    "url": "https://fib-sd.com/en/",
    "buy": 8300,
    "sell": 8362.25,
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "time": null,
-   "priced_at": "2026-12-26T22:00:00.000Z"
+   "priced_at": "2026-12-27T22:00:00.000Z"
   },
   {
    "key": "ucb-bulletin",
@@ -5967,9 +5967,9 @@
    "url": "https://fib-sd.com/en/",
    "buy": 8300,
    "sell": 8362.25,
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "time": null,
-   "priced_at": "2026-12-26T22:00:00.000Z"
+   "priced_at": "2026-12-27T22:00:00.000Z"
   },
   {
    "key": "ucb-bulletin",
@@ -8407,7 +8407,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-28T07:45:31.784Z",
+  "fetched_at": "2026-12-28T10:16:36.939Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8425,7 +8425,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-28T07:45:31.784Z",
+  "fetched_at": "2026-12-28T10:16:36.939Z",
   "items": [
    {
     "item": "sorghum",
@@ -11397,10 +11397,18 @@
    "etcurrency": 13143.75,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-28T10:16:36.939Z",
+   "bazaar": null,
+   "elhasel": null,
+   "etcurrency": 13134.65,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-28T07:45:31.784Z",
+  "fetched_at": "2026-12-28T10:16:36.939Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
