@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-29T11:46:49.994Z",
+ "generated_at": "2026-12-29T13:17:00.358Z",
  "errors": [],
  "parallel": [
   {
@@ -23,38 +23,29 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13140,
-   "buy": 13098,
-   "fetched_at": "2026-12-29T11:46:49.994Z",
-   "note": "رصدهم 2026-12-29 11:45 UTC · يتحدث كل ساعة"
+   "sell": 13148,
+   "buy": 13082.11,
+   "fetched_at": "2026-12-29T13:17:00.358Z",
+   "note": "رصدهم 2026-12-29 13:16 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 13200,
-   "sell_hi": 13317,
-   "buy": 12677,
+   "sell": 13353,
+   "sell_hi": null,
+   "buy": 12666,
    "buy_hi": null,
-   "fetched_at": "2026-12-29T11:46:49.994Z",
-   "note": "",
-   "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
+   "fetched_at": "2026-12-29T13:17:00.358Z",
+   "note": "آخر سعر عندهم قبل ساعتين الدولار",
+   "range_note": "",
    "reports": [
     {
      "source": "خليجيون",
-     "url": "https://www.khaligyoun.com/743215/",
-     "when": "28 ديسمبر في 12:39 م",
-     "buy": 12677,
-     "sell": 13317,
-     "threshold": false,
-     "cashThreshold": false
-    },
-    {
-     "source": "almashhad.com",
-     "url": "https://www.almashhad.com/article/174515324408726-economy/867413201637363-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-28122026-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%B7%D9%81%D9%8A%D9%81-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/",
-     "when": "27 ديسمبر في 6:33 م",
-     "buy": null,
-     "sell": 13200,
+     "url": "https://www.khaligyoun.com/743532/",
+     "when": "29 ديسمبر في 1:21 م",
+     "buy": 12666,
+     "sell": 13353,
      "threshold": false,
      "cashThreshold": false
     }
@@ -204,7 +195,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-29T11:46:49.994Z",
+  "fetched_at": "2026-12-29T13:17:00.358Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5948,10 +5939,10 @@
  "banks": null,
  "elhasel_named_report": {
   "source": "خليجيون",
-  "url": "https://www.khaligyoun.com/743215/",
-  "when": "28 ديسمبر في 12:39 م",
-  "buy": 12677,
-  "sell": 13317,
+  "url": "https://www.khaligyoun.com/743532/",
+  "when": "29 ديسمبر في 1:21 م",
+  "buy": 12666,
+  "sell": 13353,
   "threshold": false,
   "cashThreshold": false
  },
@@ -6014,7 +6005,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-29T11:46:49.994Z",
+  "fetched_at": "2026-12-29T13:17:00.358Z",
   "source_status": "listed",
   "items": [
    {
@@ -8439,7 +8430,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-29T11:46:49.994Z",
+  "fetched_at": "2026-12-29T13:17:00.358Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8457,7 +8448,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-29T11:46:49.994Z",
+  "fetched_at": "2026-12-29T13:17:00.358Z",
   "items": [
    {
     "item": "sorghum",
@@ -11577,10 +11568,18 @@
    "etcurrency": 13140,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-29T13:17:00.358Z",
+   "bazaar": null,
+   "elhasel": 13353,
+   "etcurrency": 13148,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-29T11:46:49.994Z",
+  "fetched_at": "2026-12-29T13:17:00.358Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
