@@ -5,28 +5,30 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-30T04:08:46.383Z",
- "errors": [],
+ "generated_at": "2026-12-30T05:45:03.733Z",
+ "errors": [
+  "faisal-bulletin: https://fib-sd.com/en/ 504"
+ ],
  "parallel": [
   {
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 13128,
+   "sell": 13112,
    "buy": null,
-   "fetched_at": "2026-12-29T18:08:38.000Z",
+   "fetched_at": "2026-12-30T05:36:11.000Z",
    "note": "وقت قراءة المصدر أدناه · الصفحة تقول: آخر تحديث منذ 8 دقائق",
-   "pub_chg": "▲ +31 (+0.24%)",
-   "pub_range": "من 13,097 إلى 13,128"
+   "pub_chg": "▲ +11 (+0.08%)",
+   "pub_range": "من 13,101 إلى 13,112"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13185,
-   "buy": 13112.16,
-   "fetched_at": "2026-12-30T04:08:46.383Z",
-   "note": "رصدهم 2026-12-30 04:06 UTC · يتحدث كل ساعة"
+   "sell": 13168,
+   "buy": 13112.3,
+   "fetched_at": "2026-12-30T05:45:03.733Z",
+   "note": "رصدهم 2026-12-30 05:40 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -36,7 +38,7 @@
    "sell_hi": null,
    "buy": 12666,
    "buy_hi": null,
-   "fetched_at": "2026-12-30T04:08:46.383Z",
+   "fetched_at": "2026-12-30T05:45:03.733Z",
    "note": "",
    "range_note": "",
    "reports": [
@@ -195,7 +197,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-30T04:08:46.383Z",
+  "fetched_at": "2026-12-30T05:45:03.733Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5658,13 +5660,18 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2026-12-29T18:08:38.000Z",
+  "read_at": "2026-12-30T05:36:11.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
+    "d": "2026-12-30",
+    "v": 13112,
+    "c": "0.0%"
+   },
+   {
     "d": "2026-12-29",
-    "v": 13128,
-    "c": "+0.5%"
+    "v": 13108,
+    "c": "+0.4%"
    },
    {
     "d": "2026-12-28",
@@ -5725,25 +5732,25 @@
     "d": "2026-12-17",
     "v": 12830,
     "c": "+0.6%"
-   },
-   {
-    "d": "2026-12-16",
-    "v": 12759,
-    "c": "+0.8%"
    }
   ]
  },
  "bazaar_egp": {
-  "rate": 239,
-  "change": "▲ +2.0 (+0.84%)",
-  "range24": "من 237.0 إلى 239.0",
-  "page": "آخر تحديث منذ 3 دقائق",
-  "read_at": "2026-12-29T18:08:38.000Z",
+  "rate": 238,
+  "change": "▲ +1.0 (+0.42%)",
+  "range24": "من 237.0 إلى 238.0",
+  "page": "آخر تحديث منذ 8 دقائق",
+  "read_at": "2026-12-30T05:36:11.000Z",
   "rows": [
    {
+    "d": "2026-12-30",
+    "v": 238,
+    "c": "0.0%"
+   },
+   {
     "d": "2026-12-29",
-    "v": 239,
-    "c": "+0.8%"
+    "v": 238,
+    "c": "+0.4%"
    },
    {
     "d": "2026-12-28",
@@ -5804,11 +5811,6 @@
     "d": "2026-12-17",
     "v": 229,
     "c": "+0.4%"
-   },
-   {
-    "d": "2026-12-16",
-    "v": 228,
-    "c": "+0.9%"
    }
   ],
   "url": "https://bazaar.sd/exchange-rate/sdg-to-egp"
@@ -5817,13 +5819,20 @@
   {
    "code": "EGP",
    "name": "الجنيه المصري",
-   "rate": 239,
+   "rate": 238,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2026-12-29T18:08:38.000Z"
+   "fetched_at": "2026-12-30T05:36:11.000Z"
   }
  ],
  "bazaar_egp_history": [
+  {
+   "read_at": "2026-12-30T05:36:11.000Z",
+   "rate": 238,
+   "change": "▲ +1.0 (+0.42%)",
+   "range24": "من 237.0 إلى 238.0",
+   "page": "آخر تحديث منذ 8 دقائق"
+  },
   {
    "read_at": "2026-12-29T18:08:38.000Z",
    "rate": 239,
@@ -6012,7 +6021,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-30T04:08:46.383Z",
+  "fetched_at": "2026-12-30T05:45:03.733Z",
   "source_status": "listed",
   "items": [
    {
@@ -8437,7 +8446,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-30T04:08:46.383Z",
+  "fetched_at": "2026-12-30T05:45:03.733Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8455,7 +8464,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-30T04:08:46.383Z",
+  "fetched_at": "2026-12-30T05:45:03.733Z",
   "items": [
    {
     "item": "sorghum",
@@ -11632,10 +11641,19 @@
    "etcurrency": 13185,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-30T05:45:03.733Z",
+   "bazaar": 13112,
+   "bazaar_read_at": "2026-12-30T05:36:11.000Z",
+   "elhasel": 13353,
+   "etcurrency": 13168,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-30T04:08:46.383Z",
+  "fetched_at": "2026-12-30T05:45:03.733Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
@@ -19567,6 +19585,380 @@
       "cat": "أجهزة منزلية وكهربائيات",
       "unit": "للجهاز",
       "price": 1850000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117180",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "27 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117180",
+    "items": [
+     {
+      "name": "عباية 3 قطع (فستان وحزام)",
+      "cat": "ملابس وأحذية",
+      "unit": "للطقم؛ لوزن 60–90 كغم",
+      "price": 120000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117225",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري",
+    "date": "27 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117225",
+    "items": [
+     {
+      "name": "ثلاجة أكتون 14 قدم استاند",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ شامل التوصيل، ضمان 5 سنوات حسب الإعلان",
+      "price": 4300000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117242",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117242",
+    "items": [
+     {
+      "name": "مكيف البركة 6000 وحدة، حوض 80 لتر",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ التوصيل 30 ألف إضافية",
+      "price": 1600000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117245",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان · بورتسودان · ود مدني",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117245",
+    "items": [
+     {
+      "name": "دولاب قماش 3 ضلف بهيكل معدني",
+      "cat": "أثاث",
+      "unit": "للقطعة",
+      "price": 235000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117246",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان · بورتسودان · ود مدني",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117246",
+    "items": [
+     {
+      "name": "شنطة تخزين ملابس وبطاطين، مقاس كبير",
+      "cat": "منظفات وأدوات منزلية وعناية شخصية",
+      "unit": "للقطعة",
+      "price": 25000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117247",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "شرق النيل",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117247",
+    "items": [
+     {
+      "name": "غسالة LG أوتوماتيك 10 كيلو، شبه جديدة",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ مستعملة",
+      "price": 4500000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117261",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117261",
+    "items": [
+     {
+      "name": "مكيف ماكس كول 6000 وحدة",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز",
+      "price": 1500000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117266",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117266",
+    "items": [
+     {
+      "name": "عباية شيفون دبل فيس",
+      "cat": "ملابس وأحذية",
+      "unit": "للقطعة؛ لوزن 60–80 كغم",
+      "price": 170000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117270",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117270",
+    "items": [
+     {
+      "name": "هيتر لمس Silver Crest",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز",
+      "price": 245000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117272",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117272",
+    "items": [
+     {
+      "name": "طقم شنط نسائية 4 قطع",
+      "cat": "ملابس وأحذية",
+      "unit": "للطقم",
+      "price": 95000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117301",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117301",
+    "items": [
+     {
+      "name": "ماكينة تنعيم dsp 4 في 1",
+      "cat": "منظفات وأدوات منزلية وعناية شخصية",
+      "unit": "للجهاز",
+      "price": 85000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117310",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · عطبرة",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117310",
+    "items": [
+     {
+      "name": "مخور كتان، فري سايز",
+      "cat": "ملابس وأحذية",
+      "unit": "للقطعة؛ لوزن 60–90 كغم",
+      "price": 93000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117313",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · عطبرة",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117313",
+    "items": [
+     {
+      "name": "عباية ملحفة رويال كريب",
+      "cat": "ملابس وأحذية",
+      "unit": "للقطعة؛ لوزن 70–110 كغم",
+      "price": 118000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117314",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "عطبرة",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117314",
+    "items": [
+     {
+      "name": "طقم ترابيز زان بزجاج أو رخام",
+      "cat": "أثاث",
+      "unit": "للطقم",
+      "price": 1450000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117323",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "28 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117323",
+    "items": [
+     {
+      "name": "فستان كتان إسباني بحزام",
+      "cat": "ملابس وأحذية",
+      "unit": "للقطعة",
+      "price": 93000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117329",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "29 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117329",
+    "items": [
+     {
+      "name": "دفاية دبل، مقاس كبير",
+      "cat": "منظفات وأدوات منزلية وعناية شخصية",
+      "unit": "للقطعة",
+      "price": 55000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117396",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: ولاية الخرطوم",
+    "date": "29 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117396",
+    "items": [
+     {
+      "name": "غسالة فريش حوضين 10 كيلو",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز",
+      "price": 2250000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117440",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "الخرطوم",
+    "date": "29 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117440",
+    "items": [
+     {
+      "name": "مكواة شعر صغيرة للكيرلي والفرد",
+      "cat": "منظفات وأدوات منزلية وعناية شخصية",
+      "unit": "للجهاز",
+      "price": 35000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117441",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "29 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117441",
+    "items": [
+     {
+      "name": "هيتر كهربائي سوني 1500 واط",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ الماركة حسب الإعلان",
+      "price": 75000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117442",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "29 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117442",
+    "items": [
+     {
+      "name": "سستة تمارين مزدوجة للأرجل والصدر",
+      "cat": "رياضة",
+      "unit": "للقطعة",
+      "price": 68000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117443",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "29 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117443",
+    "items": [
+     {
+      "name": "سلاقة بيض",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز",
+      "price": 70000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117445",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري",
+    "date": "29 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117445",
+    "items": [
+     {
+      "name": "مكيف سبليت TCL نسمة 18 ألف وحدة",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ توصيل مجاني للأماكن القريبة",
+      "price": 4950000,
       "quote_kind": "seller-ask"
      }
     ]
