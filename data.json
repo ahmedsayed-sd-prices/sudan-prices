@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "23 ديسمبر"
  },
- "generated_at": "2026-12-30T18:34:38.253Z",
+ "generated_at": "2026-12-30T21:27:17.335Z",
  "errors": [
   "faisal-bulletin: https://fib-sd.com/en/ 504"
  ],
@@ -25,10 +25,10 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13176.9,
-   "buy": 13120.28,
-   "fetched_at": "2026-12-30T18:34:38.253Z",
-   "note": "رصدهم 2026-12-30 18:30 UTC · يتحدث كل ساعة"
+   "sell": 13170,
+   "buy": 13128,
+   "fetched_at": "2026-12-30T21:27:17.335Z",
+   "note": "رصدهم 2026-12-30 21:26 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
@@ -38,8 +38,8 @@
    "sell_hi": 13200,
    "buy": 13000,
    "buy_hi": null,
-   "fetched_at": "2026-12-30T18:34:38.253Z",
-   "note": "آخر سعر عندهم قبل 8 ساعات",
+   "fetched_at": "2026-12-30T21:27:17.335Z",
+   "note": "آخر سعر عندهم قبل 11 ساعة",
    "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
@@ -69,7 +69,7 @@
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 13400,
-   "fetched_at": "2026-12-30T18:34:38.253Z"
+   "fetched_at": "2026-12-30T21:27:17.335Z"
   }
  ],
  "cross": [
@@ -213,7 +213,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-30T18:34:38.253Z",
+  "fetched_at": "2026-12-30T21:27:17.335Z",
   "items": [
    {
     "commodity": "Millet",
@@ -8470,7 +8470,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-30T18:34:38.253Z",
+  "fetched_at": "2026-12-30T21:27:17.335Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8488,7 +8488,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-30T18:34:38.253Z",
+  "fetched_at": "2026-12-30T21:27:17.335Z",
   "items": [
    {
     "item": "sorghum",
@@ -11716,10 +11716,18 @@
    "etcurrency": 13176.9,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-30T21:27:17.335Z",
+   "bazaar": null,
+   "elhasel": null,
+   "etcurrency": 13170,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-30T18:34:38.253Z",
+  "fetched_at": "2026-12-30T21:27:17.335Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
