@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "30 ديسمبر"
  },
- "generated_at": "2026-12-31T11:51:57.723Z",
+ "generated_at": "2026-12-31T17:15:55.141Z",
  "errors": [],
  "parallel": [
   {
@@ -23,22 +23,22 @@
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13085,
-   "buy": 13012.01,
-   "fetched_at": "2026-12-31T11:51:57.723Z",
-   "note": "رصدهم 2026-12-31 11:51 UTC · يتحدث كل ساعة"
+   "sell": 13089.7,
+   "buy": 13001.11,
+   "fetched_at": "2026-12-31T17:15:55.141Z",
+   "note": "رصدهم 2026-12-31 17:11 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 13353,
-   "sell_hi": null,
+   "sell": 13200,
+   "sell_hi": 13353,
    "buy": 12717,
-   "buy_hi": null,
-   "fetched_at": "2026-12-31T11:51:57.723Z",
-   "note": "آخر سعر عندهم قبل ساعتين الدولار",
-   "range_note": "",
+   "buy_hi": 13000,
+   "fetched_at": "2026-12-31T17:15:55.141Z",
+   "note": "آخر سعر عندهم قبل 7 ساعات",
+   "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
    "reports": [
     {
      "source": "خليجيون",
@@ -58,7 +58,7 @@
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 13400,
-   "fetched_at": "2026-12-31T11:51:57.723Z"
+   "fetched_at": "2026-12-31T17:15:55.141Z"
   }
  ],
  "cross": [
@@ -202,7 +202,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2026-12-31T11:51:57.723Z",
+  "fetched_at": "2026-12-31T17:15:55.141Z",
   "items": [
    {
     "commodity": "Millet",
@@ -6048,7 +6048,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-31T11:51:57.723Z",
+  "fetched_at": "2026-12-31T17:15:55.141Z",
   "source_status": "listed",
   "items": [
    {
@@ -8473,7 +8473,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-31T11:51:57.723Z",
+  "fetched_at": "2026-12-31T17:15:55.141Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8491,7 +8491,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2026-12-31T11:51:57.723Z",
+  "fetched_at": "2026-12-31T17:15:55.141Z",
   "items": [
    {
     "item": "sorghum",
@@ -11753,10 +11753,18 @@
    "etcurrency": 13085,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2026-12-31T17:15:55.141Z",
+   "bazaar": null,
+   "elhasel": null,
+   "etcurrency": 13089.7,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2026-12-31T11:51:57.723Z",
+  "fetched_at": "2026-12-31T17:15:55.141Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
