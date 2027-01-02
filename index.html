@@ -838,7 +838,7 @@ function reportsSection(){
    if(gezira)scope='أسطوانة غاز في ولاية الجزيرة، بحسب إفادة مواطن';
    if(p.basis==='market-approximation')return `<div class="rp-line rp-approx"><span>${esc(scope)}</span><strong>${esc(p.price_text)} جنيه</strong></div>`;
    return `<div class="rp-line"><span>${esc(scope)}</span><strong class="n">${esc(p.price_text.replace(/^بيع /,''))} جنيه</strong></div>`;
-  }).join('');
+  }).filter((x,k,a)=>a.indexOf(x)===k).join('');
   h+=`<article class="row price-report" data-k="${esc(key)}" data-s="${esc([name,pick.source,...quotes.flatMap(g=>[g.context,g.reports[0].scope||'']),gezira?'الجزيرة أسطوانة':khartoumSugar?'سكر الخرطوم جوال 10 كغم':''].join(' '))}"${mirror?' data-report-mirror="'+mirror+'"':''}${gezira?' data-gezira-gas-report="1"':''}><button class="star" data-k="${esc(key)}" aria-label="مفضلة">${f}</button><div class="rb"><h3>${esc(name)}</h3><div class="meta">${link(pick.url,pick.source)} · ${esc(pick.date_text)}</div><div class="rp-prices">${lines}</div>${gezira?`<div class="meta">الرقم يطابق ${link(geziraTariffSource,'تعميم الولاية لأسطوانة 12.5 كغم بالمركز')}، المنشور في 11 ديسمبر والساري من 10 ديسمبر على الشحنات بالسعر الجديد.</div>`:''}</div></article>`;
  }
  h+=`</section>`;return h;
@@ -934,7 +934,7 @@ async function run(){await Promise.all([loadData(),loadGold()]);render()}
 $('#r').onclick=run;addEventListener('online',run);addEventListener('offline',render);run();
 
 /* updates: version.json is the update manifest. WV = version of this loaded code. */
-const WV='2027.01.01.3',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
+const WV='2027.01.02.1',NATIVE=(window.Android&&Android.versionCode)?Android.versionCode():0;
 async function checkUpdate(){
  try{const m=await (await fetch('version.json?'+Date.now(),{cache:'no-store'})).json();localStorage.setItem('lastCheck',Date.now());
   const seen=localStorage.getItem('seenVersion'),box=$('#upd'),li=a=>Array.isArray(a)&&a.length?'<ul><li>'+esc(a[0])+'</li></ul>':'';
