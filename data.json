@@ -5,7 +5,7 @@
   "source": "vetogate.com",
   "day": "30 ديسمبر"
  },
- "generated_at": "2027-01-02T06:33:08.795Z",
+ "generated_at": "2027-01-02T11:59:56.213Z",
  "errors": [
   "faisal-bulletin: fetch failed"
  ],
@@ -14,40 +14,40 @@
    "id": "bazaar",
    "name": "بازار (السوق الموازي)",
    "url": "https://bazaar.sd/exchange-rate",
-   "sell": 12952,
+   "sell": 12926,
    "buy": null,
-   "fetched_at": "2027-01-02T05:54:48.000Z",
-   "note": "وقت قراءة المصدر أدناه · الصفحة تقول: آخر تحديث منذ 7 دقائق",
-   "pub_chg": "▼ −75 (−0.58%)",
-   "pub_range": "من 13,027 إلى 12,952"
+   "fetched_at": "2027-01-02T11:55:03.000Z",
+   "note": "وقت قراءة المصدر أدناه · الصفحة تقول: آخر تحديث منذ 6 دقائق",
+   "pub_chg": "▼ −60 (−0.46%)",
+   "pub_range": "من 12,986 إلى 12,926"
   },
   {
    "id": "etcurrency",
    "name": "إي تي كارنسي (مؤشر P2P)",
    "url": "https://etcurrency.com/usd-to-sdg-black-market",
-   "sell": 13056,
-   "buy": 12957.18,
-   "fetched_at": "2027-01-02T06:33:08.795Z",
-   "note": "رصدهم 2027-01-02 06:31 UTC · يتحدث كل ساعة"
+   "sell": 13000,
+   "buy": 12925.01,
+   "fetched_at": "2027-01-02T11:59:56.213Z",
+   "note": "رصدهم 2027-01-02 11:56 UTC · يتحدث كل ساعة"
   },
   {
    "id": "elhasel",
    "name": "الحاصل (تقرير مجمّع)",
    "url": "https://elhasel.com/prices",
-   "sell": 13200,
-   "sell_hi": 13353,
-   "buy": 12717,
+   "sell": 13283,
+   "sell_hi": null,
+   "buy": 12605,
    "buy_hi": null,
-   "fetched_at": "2027-01-02T06:33:08.795Z",
-   "note": "",
-   "range_note": "النطاق كما نشره الحاصل. نوع الدفع غير مؤكد لكل طرف؛ لا نقارنه بأسعار النقد ولا نسجله كسعر مفرد.",
+   "fetched_at": "2027-01-02T11:59:56.213Z",
+   "note": "آخر سعر عندهم قبل ساعتين الدولار",
+   "range_note": "",
    "reports": [
     {
      "source": "خليجيون",
-     "url": "https://www.khaligyoun.com/744146/",
-     "when": "31 ديسمبر في 11:54 ص",
-     "buy": 12717,
-     "sell": 13353,
+     "url": "https://www.khaligyoun.com/744672/",
+     "when": "2 يناير في 11:59 ص",
+     "buy": 12605,
+     "sell": 13283,
      "threshold": false,
      "cashThreshold": false
     }
@@ -60,7 +60,7 @@
    "name": "الموازي بالتحويل عبر بنكك (كما نقله الحاصل)",
    "url": "https://elhasel.com/prices",
    "rate": 13400,
-   "fetched_at": "2027-01-02T06:33:08.795Z"
+   "fetched_at": "2027-01-02T11:59:56.213Z"
   }
  ],
  "cross": [
@@ -204,7 +204,7 @@
   "month": "2026-11-15",
   "dataset_modified": "2026-12-13T09:13:59.091307",
   "license": "CC BY-IGO",
-  "fetched_at": "2027-01-02T06:33:08.795Z",
+  "fetched_at": "2027-01-02T11:59:56.213Z",
   "items": [
    {
     "commodity": "Millet",
@@ -5667,13 +5667,13 @@
  "bazaar_daily": {
   "source": "bazaar.sd",
   "url": "https://bazaar.sd/exchange-rate",
-  "read_at": "2027-01-02T05:54:48.000Z",
+  "read_at": "2027-01-02T11:55:03.000Z",
   "label": "آخر 14 يوم",
   "rows": [
    {
     "d": "2027-01-02",
-    "v": 12952,
-    "c": "−0.4%"
+    "v": 12926,
+    "c": "−0.6%"
    },
    {
     "d": "2027-01-01",
@@ -5744,15 +5744,15 @@
  },
  "bazaar_egp": {
   "rate": 234,
-  "change": "▼ −5.0 (−2.09%)",
-  "range24": "من 239.0 إلى 234.0",
-  "page": "آخر تحديث منذ دقيقتين",
-  "read_at": "2027-01-02T05:54:48.000Z",
+  "change": "▼ −3.0 (−1.27%)",
+  "range24": "من 237.0 إلى 234.0",
+  "page": "آخر تحديث منذ دقيقة",
+  "read_at": "2027-01-02T11:55:03.000Z",
   "rows": [
    {
     "d": "2027-01-02",
-    "v": 235,
-    "c": "−1.3%"
+    "v": 234,
+    "c": "−1.7%"
    },
    {
     "d": "2027-01-01",
@@ -5829,10 +5829,17 @@
    "rate": 234,
    "src": "bazaar.sd",
    "url": "https://bazaar.sd/exchange-rate/sdg-to-egp",
-   "fetched_at": "2027-01-02T05:54:48.000Z"
+   "fetched_at": "2027-01-02T11:55:03.000Z"
   }
  ],
  "bazaar_egp_history": [
+  {
+   "read_at": "2027-01-02T11:55:03.000Z",
+   "rate": 234,
+   "change": "▼ −3.0 (−1.27%)",
+   "range24": "من 237.0 إلى 234.0",
+   "page": "آخر تحديث منذ دقيقة"
+  },
   {
    "read_at": "2027-01-02T05:54:48.000Z",
    "rate": 234,
@@ -6012,29 +6019,29 @@
  "bank_coverage": {
   "listed": 12,
   "bulletins": 5,
-  "eligible": 0,
+  "eligible": 2,
   "url": "https://elhasel.com/prices"
  },
  "transfer_reference": null,
  "banks": null,
  "elhasel_named_report": {
-  "source": "المشهد",
-  "url": "https://www.almashhad.com/article/174515324408726-economy/819938502321269-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D9%82%D9%8A%D8%A7%D8%B3%D9%8A/",
-  "when": "31 ديسمبر في 1:43 م",
-  "buy": 13000,
-  "sell": 13200,
+  "source": "خليجيون",
+  "url": "https://www.khaligyoun.com/744672/",
+  "when": "2 يناير في 11:59 ص",
+  "buy": 12605,
+  "sell": 13283,
   "threshold": false,
   "cashThreshold": false
  },
  "parallel_press_report": {
-  "source": "المشهد",
-  "url": "https://www.almashhad.com/article/174515324408726-economy/566186467240346-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%8A%D9%88%D8%A7%D8%AC%D9%87-%D8%A3%D8%B2%D9%85%D8%A9-%D8%AB%D9%82%D8%A9/",
-  "when": "2 يناير 2027 في 5:30 ص",
+  "source": "خليجيون",
+  "url": "https://www.khaligyoun.com/744672/",
+  "when": "2 يناير 2027 في 12:59 م",
   "quote_day": "2 يناير 2027",
-  "quote_session": "صباح السبت كما نشرها المشهد؛ سعر بيع فقط. آخر سعر شراء نشره المشهد 13,000 يوم 31 ديسمبر. لم تُذكر المدينة أو طريقة الدفع، لا مؤشر بازار",
-  "observed_at": "2027-01-02T05:54:48.000Z",
-  "buy": null,
-  "sell": 13200,
+  "quote_session": "ظهر السبت كما نشرها خليجيون. لم تُذكر المدينة أو طريقة الدفع، لا مؤشر بازار",
+  "observed_at": "2027-01-02T11:55:03.000Z",
+  "buy": 12605,
+  "sell": 13283,
   "threshold": false,
   "cashThreshold": false
  },
@@ -6085,7 +6092,7 @@
  "reports": {
   "source": "الحاصل، نقلاً عن التقارير الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2027-01-02T06:33:08.795Z",
+  "fetched_at": "2027-01-02T11:59:56.213Z",
   "source_status": "listed",
   "items": [
    {
@@ -8617,7 +8624,7 @@
  "cities": {
   "source": "الحاصل، نقلاً عن تقارير تذكر كل مدينة بالاسم",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2027-01-02T06:33:08.795Z",
+  "fetched_at": "2027-01-02T11:59:56.213Z",
   "items": [
    {
     "city": "الخرطوم",
@@ -8635,7 +8642,7 @@
  "crops": {
   "source": "الحاصل، نقلاً عن الصحف الأصلية",
   "url": "https://elhasel.com/prices",
-  "fetched_at": "2027-01-02T06:33:08.795Z",
+  "fetched_at": "2027-01-02T11:59:56.213Z",
   "items": [
    {
     "item": "sorghum",
@@ -11990,10 +11997,19 @@
    "etcurrency": 13056,
    "official": null,
    "banks": null
+  },
+  {
+   "t": "2027-01-02T11:59:56.213Z",
+   "bazaar": 12926,
+   "bazaar_read_at": "2027-01-02T11:55:03.000Z",
+   "elhasel": 13283,
+   "etcurrency": 13000,
+   "official": null,
+   "banks": null
   }
  ],
  "market_lists": {
-  "fetched_at": "2027-01-02T06:33:08.795Z",
+  "fetched_at": "2027-01-02T11:59:56.213Z",
   "lists": [
    {
     "id": "usd-parallel-evening-dec7",
@@ -17927,23 +17943,6 @@
     ]
    },
    {
-    "id": "seller-goods-291942442",
-    "title": "سعر طلب في إعلان بائع",
-    "market": "أم درمان",
-    "date": "25 ديسمبر 2026",
-    "source": "إعلان بائع عبر السوق المفتوح",
-    "url": "https://sd.opensooq.com/ar/search/291942442",
-    "items": [
-     {
-      "name": "مكيف موية SKYLINE 6000 وحدة",
-      "cat": "أجهزة منزلية وكهربائيات",
-      "unit": "للجهاز؛ توصيل مجاني",
-      "price": 1400000,
-      "quote_kind": "seller-ask"
-     }
-    ]
-   },
-   {
     "id": "seller-goods-291709738",
     "title": "سعر طلب في إعلان بائع",
     "market": "الصحافة، الخرطوم",
@@ -18854,23 +18853,6 @@
       "cat": "ملابس وأحذية",
       "unit": "للقطعة حسب الإعلان",
       "price": 80000,
-      "quote_kind": "seller-ask"
-     }
-    ]
-   },
-   {
-    "id": "seller-goods-2115660",
-    "title": "سعر طلب في إعلان بائع",
-    "market": "أم درمان",
-    "date": "10 ديسمبر 2026",
-    "source": "إعلان بائع عبر السوق.كوم",
-    "url": "https://www.alsoug.com/adverts/2115660",
-    "items": [
-     {
-      "name": "دفاية ناعمة مقاس كبير",
-      "cat": "أثاث",
-      "unit": "للقطعة حسب الإعلان",
-      "price": 55000,
       "quote_kind": "seller-ask"
      }
     ]
@@ -21979,13 +21961,6 @@
     "url": "https://www.alsoug.com/adverts/2116932",
     "items": [
      {
-      "name": "ثلاجة السكا 12 قدم، بابين",
-      "cat": "أجهزة منزلية وكهربائيات",
-      "unit": "للجهاز",
-      "price": 4300000,
-      "quote_kind": "seller-ask"
-     },
-     {
       "name": "ثلاجة السكا 14 قدم، بابين",
       "cat": "أجهزة منزلية وكهربائيات",
       "unit": "للجهاز",
@@ -22185,6 +22160,227 @@
       "cat": "أثاث ومنزل",
       "unit": "للجوز (قطعتان)",
       "price": 100000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117616",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · بحري · أم درمان",
+    "date": "2 يناير 2027",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117616",
+    "items": [
+     {
+      "name": "ثلاجة أم تي 6 قدم، بابين",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز",
+      "price": 2200000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117617",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · بحري · أم درمان",
+    "date": "2 يناير 2027",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117617",
+    "items": [
+     {
+      "name": "ثلاجة السكا 12 قدم، بابين",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز",
+      "price": 4400000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117628",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "2 يناير 2027",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117628",
+    "items": [
+     {
+      "name": "مكيف موية SKYLINE 6000 وحدة",
+      "cat": "أجهزة منزلية وكهربائيات",
+      "unit": "للجهاز؛ توصيل مجاني",
+      "price": 1550000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117638",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "2 يناير 2027",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117638",
+    "items": [
+     {
+      "name": "شاشة سكاي 43 بوصة",
+      "cat": "هواتف وإلكترونيات",
+      "unit": "للجهاز",
+      "price": 2650000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117635",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "2 يناير 2027",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117635",
+    "items": [
+     {
+      "name": "شملة دخان مبطنة",
+      "cat": "عناية شخصية",
+      "unit": "للقطعة",
+      "price": 75000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117614",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "أم درمان",
+    "date": "2 يناير 2027",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117614",
+    "items": [
+     {
+      "name": "دفاية دبل، مقاس كبير",
+      "cat": "أثاث ومنزل",
+      "unit": "للقطعة",
+      "price": 55000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117571",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "1 يناير 2027",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117571",
+    "items": [
+     {
+      "name": "طقم فناجين قهوة بنقوش ذهبية",
+      "cat": "أثاث ومنزل",
+      "unit": "للطقم؛ عدد القطع غير مذكور",
+      "price": 100000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117487",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري · الكلاكلة · شرق النيل",
+    "date": "30 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117487",
+    "items": [
+     {
+      "name": "توب توتل كامل، كازابلانكا",
+      "cat": "ملابس",
+      "unit": "للقطعة",
+      "price": 158000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117161",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "السودان؛ الإعلان لم يذكر المدينة",
+    "date": "26 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117161",
+    "items": [
+     {
+      "name": "طقم سيراميك EXCO",
+      "cat": "أثاث ومنزل",
+      "unit": "للطقم؛ عدد القطع غير مذكور",
+      "price": 263000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117127",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري · الكلاكلة · شرق النيل",
+    "date": "26 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117127",
+    "items": [
+     {
+      "name": "بيجامة، طقم رجالي أو نسائي",
+      "cat": "ملابس",
+      "unit": "للطقم",
+      "price": 72000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117010",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري · الكلاكلة · شرق النيل",
+    "date": "25 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117010",
+    "items": [
+     {
+      "name": "توب توتل إيطالي",
+      "cat": "ملابس",
+      "unit": "للقطعة",
+      "price": 158000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117012",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري · الكلاكلة · شرق النيل",
+    "date": "25 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117012",
+    "items": [
+     {
+      "name": "توب ربط، حرير مشغول بالسلك",
+      "cat": "ملابس",
+      "unit": "للقطعة",
+      "price": 160000,
+      "quote_kind": "seller-ask"
+     }
+    ]
+   },
+   {
+    "id": "seller-goods-2117021",
+    "title": "سعر طلب في إعلان بائع",
+    "market": "التوصيل: الخرطوم · أم درمان · بحري · الكلاكلة · شرق النيل",
+    "date": "25 ديسمبر 2026",
+    "source": "إعلان بائع عبر السوق.كوم",
+    "url": "https://www.alsoug.com/adverts/2117021",
+    "items": [
+     {
+      "name": "قميص قطن حريمي، فري سايز لوزن 90 كغم",
+      "cat": "ملابس",
+      "unit": "للقطعة",
+      "price": 57000,
       "quote_kind": "seller-ask"
      }
     ]
